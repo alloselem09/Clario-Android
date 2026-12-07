@@ -7,7 +7,7 @@ Object.assign(window.CONTENT,{
 <p>2️⃣ 🔢 <strong>Un code, un schéma ou un mot de passe quand vous allumez le téléphone ?</strong> C’est le code de déverrouillage de l’écran. Il est souvent à 4 ou 6 chiffres, mais ce peut être un dessin (schéma) ou un mot de passe.</p>
 <p>3️⃣ 🔵 <strong>« Compte Google » ou « Se connecter » avec une adresse en @gmail.com ?</strong> C’est le mot de passe de votre compte Google. Sur un Samsung, on peut aussi vous demander le mot de passe de votre <strong>compte Samsung</strong>.</p>
 <p>4️⃣ 🌐 <strong>Le nom d’un site ou d’une application ?</strong> C’est le mot de passe de ce site.</p>
-<p>5️⃣ 💬 <strong>Un code reçu par SMS ?</strong> C’est un code temporaire, valable quelques minutes.</p>
+<p>5️⃣ 💬 <strong>Un code reçu par SMS ?</strong> C’est un code provisoire, qui ne fonctionne que pendant quelques minutes.</p>
 <h2>🎮 À vous de jouer</h2>
 <p>La prochaine fois que le téléphone demande un code, lisez le titre et dites à voix haute : <em>« C’est le code de… »</em></p>
 <details><summary><strong>Mini-quiz :</strong> « Saisissez le mot de passe de votre compte Google », c’est quel code ?</summary><p>C’est le <strong>mot de passe du compte Google</strong>, pas le code qui déverrouille l’écran.</p></details>
@@ -15,12 +15,12 @@ Object.assign(window.CONTENT,{
 <p>Vous hésitez ? <strong>N’essayez pas au hasard</strong> : trop d’essais bloquent le téléphone. Touchez <strong>Annuler</strong> ou le bouton retour ◀, et demandez conseil à un proche en lui lisant le titre de l’écran.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> ne donnez jamais un code à quelqu’un qui vous appelle ou vous écrit, même s’il se dit de votre banque, de Google ou de Samsung.</p></div>`,
 '2':`<p><em>« Je sais que j’ai déjà enregistré ce mot de passe… mais où ? »</em></p>
-<p>Bonne nouvelle : votre téléphone l’a peut-être déjà gardé pour vous, dans le <strong>Gestionnaire de mots de passe Google</strong>. ⏱ <strong>Durée : 3 minutes</strong></p>
+<p>Bonne nouvelle : votre téléphone l’a peut-être déjà gardé pour vous, dans le <strong>Gestionnaire de mots de passe Google (le coffre-fort qui garde vos mots de passe)</strong>. ⏱ <strong>Durée : 3 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> ouvrir le Gestionnaire de mots de passe et y retrouver un mot de passe.</p></div>
 <h2>👣 Pas à pas</h2>
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.</p>
 <p>2️⃣ 🔍 Touchez la <strong>loupe</strong> en haut, puis tapez <strong>« mots de passe »</strong>.</p>
-<p>3️⃣ 🔑 Touchez <strong>Gestionnaire de mots de passe</strong>. Selon la marque, il se trouve aussi dans <strong>Google › Gestionnaire de mots de passe</strong>. Sur Samsung, il peut s’appeler <strong>Mots de passe, clés d’accès et saisie automatique</strong>.</p>
+<p>3️⃣ 🔑 Touchez <strong>Gestionnaire de mots de passe</strong>. Selon la marque, il se trouve aussi dans <strong>Google › Gestionnaire de mots de passe</strong>. Sur Samsung, il peut s’appeler <strong>Mots de passe, clés d’accès et saisie automatique (les informations que le téléphone peut remplir pour vous)</strong>.</p>
 <p>4️⃣ 🔐 Confirmez avec <strong>votre empreinte, votre visage ou votre code</strong>. C’est normal : c’est pour vous protéger.</p>
 <p>5️⃣ 🌐 Touchez la loupe de la liste et tapez le <strong>nom du site</strong> concerné.</p>
 <p>6️⃣ 👁️ Touchez le résultat, puis l’icône en forme d’<strong>œil</strong> pour voir le mot de passe.</p>
@@ -44,7 +44,7 @@ Object.assign(window.CONTENT,{
 <details><summary>Voir la réponse</summary><p><strong>Faux !</strong> Une vraie banque ou un vrai service ne vous demandera jamais ce code. Raccrochez.</p></details>
 <p>Répétez : <em>« C’est moi qui ai demandé. Je ne donne ce code à personne. »</em></p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Le code a expiré ? Retournez dans l’application officielle et demandez-en <strong>un seul</strong> nouveau. N’en demandez pas plusieurs à la suite. Vous ne recevez rien ? Vérifiez que le téléphone a du réseau et que la mémoire des SMS n’est pas pleine.</p>
+<p>Le code a expiré ? Retournez dans l’application officielle et demandez-en <strong>un seul</strong> nouveau. N’en demandez pas plusieurs à la suite. Vous ne recevez rien ? Vérifiez que le téléphone a du réseau et que l’espace réservé aux SMS n’est pas plein.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> un code que vous n’avez pas demandé peut signifier que quelqu’un essaie d’entrer dans votre compte. Ne le communiquez jamais.</p></div>`,
 '4':`<p><em>« Mot de passe incorrect »… encore. Vous avez retapé trois fois, et rien ne marche. 😤</em></p>
 <p>Stop, on s’arrête là ! Dans la plupart des cas, il y a une solution simple. L’essentiel est de <strong>ne pas multiplier les essais</strong>, au risque de bloquer le compte. ⏱ <strong>Durée : 4 minutes</strong></p>
@@ -54,7 +54,7 @@ Object.assign(window.CONTENT,{
 <p>2️⃣ 📧 Vérifiez que l’<strong>adresse e-mail</strong> affichée est bien la vôtre.</p>
 <p>3️⃣ 📶 Vérifiez votre <strong>connexion Internet</strong> et que vous êtes sur le site ou l’application officiels.</p>
 <p>4️⃣ 🔁 Touchez <strong>« Mot de passe oublié ? »</strong>.</p>
-<p>5️⃣ 📬 Suivez les étapes avec votre <strong>adresse e-mail de récupération</strong> ou votre numéro de téléphone.</p>
+<p>5️⃣ 📬 Suivez les étapes avec votre <strong>adresse e-mail de secours, qui peut vous aider à retrouver votre compte</strong> ou votre numéro de téléphone.</p>
 <p>6️⃣ 📝 Une fois dans le compte, notez le <strong>nom du service</strong> et l’endroit sûr où vous gardez le nouveau mot de passe.</p>
 <div class="box"><p><strong>🔵 Cas du compte Google :</strong> allez sur <strong>accounts.google.com</strong>, touchez <strong>« Mot de passe oublié ? »</strong> et suivez les questions. Si on vous demande le dernier mot de passe dont vous vous souvenez, donnez le plus récent qui vous revient en mémoire, même ancien. Essayez de préférence depuis le téléphone ou l’ordinateur que vous utilisez d’habitude. Si vous avez oublié l’adresse elle-même, touchez <strong>« Adresse e-mail oubliée ? »</strong>.</p></div>
 <h2>🎮 À vous de jouer</h2>

@@ -485,3 +485,33 @@ body.onboarding-active .main-content { min-height:100dvh; padding:0; }
 body.dark .onboarding-screen { background:var(--canvas); }
 body.dark .onboarding-option,body.dark .onboarding-level-option,body.dark .onboarding-age-option,body.dark .plan-choice-card,body.dark .onboarding-input,body.dark .onboarding-notice,body.dark .onboarding-summary { background:var(--paper); color:var(--ink); }
 @media(max-width:380px){.onboarding-screen{padding-left:18px;padding-right:18px}.plan-choice-grid{gap:8px}.plan-choice-card{padding:12px 10px}.plan-price{font-size:24px}.plan-feature{font-size:9px}}
+
+/* Catalogue : leçons verrouillées et accès bêta */
+.lesson-link.locked { opacity:.43; filter:grayscale(1); background:rgba(120,130,140,.035); }
+.lesson-link.locked .lesson-name { color:var(--muted); }
+.lesson-link.locked .lesson-index { background:var(--line); color:var(--muted); }
+.lesson-link.locked .lesson-status { color:var(--muted); font-size:15px; }
+.beta-unlock-banner { display:flex; align-items:center; gap:13px; width:100%; margin:0 0 17px; padding:15px 16px; border:1px solid var(--line); border-radius:16px; background:var(--paper); color:var(--ink); text-align:left; box-shadow:var(--shadow); }
+.beta-lock-icon { display:grid; place-items:center; width:39px; height:39px; flex:none; border-radius:12px; background:var(--blue-soft); font-size:19px; }
+.beta-unlock-banner > span:nth-child(2) { display:grid; flex:1; gap:4px; }
+.beta-unlock-banner strong { font-size:12px; }
+.beta-unlock-banner small { color:var(--muted); font-size:10px; }
+.beta-banner-arrow { color:var(--blue); font-size:20px; }
+.beta-unlocked-banner { margin:0 0 17px; padding:12px 14px; border-radius:13px; background:var(--mint); color:var(--green); font-size:12px; font-weight:700; }
+.beta-gate-wrap { max-width:540px; margin:0 auto; padding:10px 0 35px; }
+.beta-gate-card { margin-top:28px; padding:25px 22px; border:1px solid var(--line); border-radius:22px; background:var(--paper); box-shadow:var(--shadow); }
+.beta-gate-icon { display:grid; place-items:center; width:58px; height:58px; margin-bottom:22px; border-radius:18px; background:var(--blue-soft); font-size:26px; }
+.beta-gate-card .page-title { font-size:clamp(25px,6vw,32px); }
+.beta-gate-card .page-subtitle { margin-bottom:22px; }
+.beta-gate-info { display:grid; gap:5px; margin:20px 0; padding:14px; border-radius:13px; background:var(--canvas); }
+.beta-gate-info strong { color:var(--ink); font-size:12px; }
+.beta-gate-info span { color:var(--muted); font-size:11px; line-height:1.5; }
+.beta-code-form { display:grid; gap:10px; }
+.beta-code-form label { color:var(--ink); font-size:12px; font-weight:800; }
+.beta-code-form input { width:100%; min-height:51px; padding:0 14px; border:1px solid var(--line); border-radius:12px; background:var(--canvas); color:var(--ink); font:700 15px/1 "DM Sans",sans-serif; letter-spacing:1.5px; text-transform:uppercase; }
+.beta-code-form input:focus { outline:2px solid var(--blue); outline-offset:2px; }
+.beta-code-error { margin:0; color:#b64747; font-size:11px; }
+.beta-submit { width:100%; margin-top:8px; }
+.beta-gate-footnote { margin:17px 0 0; color:var(--muted); font-size:10px; text-align:center; }
+body.dark .beta-gate-card,body.dark .beta-unlock-banner { background:var(--paper); color:var(--ink); }
+body.dark .beta-code-form input { background:var(--canvas); color:var(--ink); }

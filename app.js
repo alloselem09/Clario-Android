@@ -201,41 +201,45 @@ function buildLessonSteps(content) {
   const addStep = (title, nodes, category = "") => {
     if (nodes.length) steps.push({ title, category, html: htmlOf(nodes) });
   };
+  const splitParagraph = (node) => {
+    if (node.tagName !== "P" || !node.querySelector("br")) return [node];
+    const parts = [];
+    let current = document.createElement("p");
+    Array.from(node.childNodes).forEach((child) => {
+      if (child.nodeName === "BR") {
+        if (current.textContent.trim()) parts.push(current);
+        current = document.createElement("p");
+      } else {
+        current.appendChild(child.cloneNode(true));
+      }
+    });
+    if (current.textContent.trim()) parts.push(current);
+    return parts.length ? parts : [node];
+  };
   const flushSection = () => {
     if (!sectionTitle || !sectionNodes.length) return;
     if (/pas à pas/i.test(sectionTitle)) {
-      const hasSubheadings = sectionNodes.some((node) => node.tagName === "H3");
-      if (hasSubheadings) {
-        let group = [];
-        let groupTitle = sectionTitle;
-        const flushGroup = () => {
-          if (group.length) addStep(groupTitle, group, sectionTitle);
-          group = [];
-        };
-        sectionNodes.forEach((node) => {
-          if (node.tagName === "H3") {
-            flushGroup();
-            groupTitle = node.textContent.trim() || sectionTitle;
-          }
-          group.push(node);
-        });
-        flushGroup();
-      } else {
-        let stepNumber = 0;
-        let current = [];
-        const flushPas = () => {
-          if (!current.length) return;
+      let groupTitle = sectionTitle;
+      let stepNumber = 0;
+      let groupNodes = [];
+      const flushGroup = () => {
+        if (!groupNodes.length) return;
+        const individualNodes = groupNodes.flatMap(splitParagraph);
+        individualNodes.forEach((node) => {
           stepNumber += 1;
-          addStep("Étape " + stepNumber, current, sectionTitle);
-          current = [];
-        };
-        sectionNodes.forEach((node) => {
-          if (node.tagName === "P" && current.length) flushPas();
-          current.push(node);
-          if (node.tagName === "DETAILS" || node.tagName === "UL" || node.tagName === "OL") flushPas();
+          addStep("Étape " + stepNumber, [node], groupTitle);
         });
-        flushPas();
-      }
+        groupNodes = [];
+      };
+      sectionNodes.forEach((node) => {
+        if (node.tagName === "H3") {
+          flushGroup();
+          groupTitle = node.textContent.trim() || sectionTitle;
+        } else {
+          groupNodes.push(node);
+        }
+      });
+      flushGroup();
     } else {
       const headings = sectionNodes.filter((node) => node.tagName === "H3");
       if (!headings.length) {
@@ -346,7 +350,7 @@ function lessonScreen(id, options = {}) {
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
-  const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Messages et gestes essentiels");
+  const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Messages et gestes essentiels") || String(lesson.module).includes("Photos et partage");
   state.lastLesson = lesson.id;
   saveState();
   if (isGuidedModule) {

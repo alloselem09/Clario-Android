@@ -19,15 +19,15 @@ Object.assign(window.CONTENT,{
 <h2>👣 Pas à pas</h2>
 <h3>📏 Voir la place qu’elles prennent</h3>
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres › Stockage</strong>.<br>2️⃣ 🖼️ Regardez la part de l’espace occupée par les <strong>Images</strong> et les <strong>Vidéos</strong>.</p>
-<h3>☁️ Vérifier la sauvegarde dans Google Photos</h3>
+<h3>☁️ Vérifier la copie de sécurité dans Google Photos</h3>
 <p>1️⃣ 🖼️ Ouvrez <strong>Google Photos</strong>.<br>2️⃣ 👤 Regardez en haut : votre photo de profil indique si la <strong>sauvegarde</strong> est activée ou terminée. Touchez-la pour voir l’état.<br>3️⃣ ✅ Pour vérifier une photo précise : ouvrez-la, touchez <strong>⋮ (Plus)</strong>, puis <strong>À propos</strong> (ou faites glisser la photo vers le haut) et regardez la section « Détails ».<br>4️⃣ 💡 Quand tout est sauvegardé, l’option <strong>« Libérer de l’espace sur cet appareil »</strong> (dans le menu de votre profil) supprime du téléphone <strong>uniquement</strong> les photos déjà sauvegardées. Lisez le message avant de valider.</p>
 <h3>🗄️ Les autres fichiers</h3>
 <p>1️⃣ 💻 Transférez-les vers un ordinateur ou un support fiable.<br>2️⃣ 🔎 Vérifiez que les copies s’ouvrent <strong>avant</strong> de supprimer les originaux.</p>
 <h2>🎮 À vous de jouer</h2>
-<p>Ouvrez <strong>Google Photos</strong> et regardez si la sauvegarde est activée. Notez simplement la réponse : c’est l’information la plus importante pour protéger vos souvenirs. 📸</p>
+<p>Ouvrez <strong>Google Photos</strong> et regardez si la copie de sécurité est activée. Notez simplement la réponse : c’est l’information la plus importante pour protéger vos souvenirs. 📸</p>
 <details><summary><strong>Mini-quiz :</strong> une photo visible dans la Galerie est-elle forcément sauvegardée ?</summary><p><strong>Non !</strong> Elle peut n’exister que sur votre téléphone. Si celui-ci est perdu ou cassé, elle disparaît.</p></details>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Vous ne savez pas si la sauvegarde est activée ? <strong>Ne supprimez aucune photo</strong> : la suppression peut se répercuter sur tous vos appareils. Demandez l’aide d’un proche.</p>
+<p>Vous ne savez pas si la copie de sécurité est activée ? <strong>Ne supprimez aucune photo</strong> : la suppression peut se répercuter sur tous vos appareils. Demandez l’aide d’un proche.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> ne supposez jamais qu’une photo est sauvegardée simplement parce qu’elle apparaît dans l’application Photos ou Galerie.</p></div>`,
 '31':`<p><em>Les applications mettent une éternité à s’ouvrir, l’écran répond avec du retard… 🐌</em></p>
 <p>Avant de croire que votre téléphone est « fichu », essayons les <strong>solutions simples</strong>, sans installer la moindre application de nettoyage. ⏱ <strong>Durée : 5 minutes</strong></p>
@@ -39,7 +39,7 @@ Object.assign(window.CONTENT,{
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres › Stockage</strong>.<br>2️⃣ 🧳 L’espace libre est très faible ? Voir les leçons 29 et 30.</p>
 <h3>🔋 Repérer l’application gourmande</h3>
 <p>1️⃣ ⚙️ Dans <strong>Paramètres</strong>, touchez <strong>Batterie</strong> (ou <strong>Utilisation de la batterie</strong>).<br>2️⃣ 📱 Une application consomme anormalement beaucoup ? Fermez-la (leçon 6), puis rouvrez-la. Pensez aussi à vérifier ses mises à jour dans le <strong>Play Store</strong>.</p>
-<p>💡 La lenteur a commencé après une mise à jour ? Laissez le téléphone <strong>branché et en Wi-Fi</strong> quelque temps : il finit parfois son travail en arrière-plan.</p>
+<p>💡 La lenteur a commencé après une mise à jour ? Laissez le téléphone <strong>branché et en Wi-Fi</strong> quelque temps : il finit parfois son travail sans être affichée à l’écran.</p>
 <h2>🎮 À vous de jouer</h2>
 <p>Ce soir, <strong>redémarrez votre téléphone</strong> avant de dormir. Prendre cette habitude de temps en temps suffit souvent à le garder réactif. 🌙</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
@@ -50,11 +50,11 @@ Object.assign(window.CONTENT,{
 <div class="box"><p><strong>🎯 Votre objectif :</strong> faire le tri sans regret.</p></div>
 <h2>👣 Pas à pas</h2>
 <p>1️⃣ 🤔 <strong>Identifiez</strong> l’élément et demandez-vous : « En aurai-je encore besoin ? »<br>2️⃣ 📁 Un <strong>fichier</strong> ? Ouvrez <strong>Fichiers</strong> et vérifiez son nom et son contenu. Ne touchez jamais aux dossiers système, comme « Android ».<br>3️⃣ 📱 Une <strong>application</strong> ? Dans <strong>Paramètres › Applications</strong>, touchez-la et choisissez avec soin :</p>
-<p>🟢 <strong>« Vider le cache »</strong> (dans <strong>Stockage</strong>) : libère de la place et <strong>garde vos données</strong>. C’est le choix prudent.<br>🟠 <strong>« Désactiver »</strong> : pour une application d’origine, elle disparaît sans être supprimée.<br>🔴 <strong>« Désinstaller »</strong> ou <strong>« Effacer les données »</strong> : peut supprimer ses données.</p>
+<p>🟢 <strong>« Vider le cache » (supprimer les fichiers temporaires)</strong> (dans <strong>Stockage</strong>) : libère de la place et <strong>garde vos données</strong>. C’est le choix prudent.<br>🟠 <strong>« Désactiver »</strong> : pour une application d’origine, elle disparaît sans être supprimée.<br>🔴 <strong>« Désinstaller »</strong> ou <strong>« Effacer les données »</strong> : peut supprimer ses données.</p>
 <p>4️⃣ 🖼️ Des <strong>photos ou messages</strong> ? Vérifiez d’abord qu’ils sont sauvegardés (leçon 30).<br>5️⃣ 🧪 Supprimez <strong>un seul élément à la fois</strong>, puis vérifiez que le téléphone fonctionne comme prévu.</p>
 <h2>🎮 À vous de jouer</h2>
 <p>Choisissez une application que vous n’ouvrez jamais et regardez ce que proposent <strong>Stockage</strong> et <strong>Désinstaller</strong>. Lisez simplement l’explication, <strong>sans valider</strong>.</p>
-<details><summary><strong>Mini-quiz :</strong> « Vider le cache » ou « Effacer les données », lequel garde mes données ?</summary><p><strong>« Vider le cache ».</strong> Il supprime seulement des fichiers temporaires. « Effacer les données » remet l’application à zéro.</p></details>
+<details><summary><strong>Mini-quiz :</strong> « Vider le cache » (supprimer les fichiers temporaires) ou « Effacer les données », lequel garde mes données ?</summary><p><strong>« Vider le cache » (supprimer les fichiers temporaires).</strong> Il supprime seulement des fichiers temporaires. « Effacer les données » remet l’application à zéro.</p></details>
 <h2>🆘 Si ça ne fonctionne pas</h2>
 <p>L’élément vous est inconnu ou semble lié à une application importante ? <strong>Ne le supprimez pas à la main</strong>. Demandez conseil d’abord.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> une suppression peut aussi retirer le contenu de votre compte Google et des autres appareils liés (Google Photos, Drive). Prenez le temps de lire les messages.</p></div>`

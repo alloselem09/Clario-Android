@@ -367,3 +367,22 @@ body.dark .step-next {background:linear-gradient(135deg,#315fce,#5279d6);color:#
 .g-face{position:absolute;top:24px;left:50%;width:47px;height:58px;border:1.5px solid #91a9d2;border-radius:45%;translate:-50%;color:#7894c8;font-size:30px;text-align:center}.g-scan{position:absolute;left:22px;right:22px;top:23px;height:2px;background:#668bd6;box-shadow:0 0 7px #668bd6;animation:g-scan 2.5s infinite}.gesture-face .g-check{top:84px;animation-delay:.1s}@keyframes g-scan{0%,100%{top:24px;opacity:.1}50%{top:82px;opacity:1}}
 @media(prefers-reduced-motion:reduce){.gesture-demo *,.gesture-demo *:before{animation:none!important}.gesture-demo .g-menu,.gesture-demo .g-notifs{opacity:1;translate:0 0}.gesture-demo .g-check{opacity:1}}
 body.dark .gesture-demo{background:linear-gradient(145deg,#202a36,#1b2430);border-color:#354252}body.dark .gesture-device{background:#344050;border-color:#526174}body.dark .gesture-screen{background:#202b39}body.dark .gesture-caption{color:#b0bdcd}
+
+/* Short, celebratory completion moment */
+.lesson-celebration{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;opacity:1;transition:opacity .32s ease}
+.lesson-celebration:before{content:"";position:absolute;inset:0;background:rgba(22,35,52,.10);animation:celebration-wash 1.8s ease both}
+.celebration-card{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:176px;padding:22px 28px;border:1px solid rgba(255,255,255,.8);border-radius:23px;background:rgba(255,255,255,.94);box-shadow:0 16px 50px rgba(27,43,65,.16);backdrop-filter:blur(16px);animation:celebration-pop .48s cubic-bezier(.2,.8,.2,1) both}
+.celebration-check{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#e5f4ec;color:#32865d;font-size:23px;font-weight:700}
+.celebration-card strong{font-size:21px;letter-spacing:-.4px;color:#243348}
+.celebration-card>span:last-child{font-size:12px;color:#778496}
+.celebration-confetti{position:absolute;inset:0;overflow:hidden}
+.confetti-piece{position:absolute;top:43%;width:7px;height:11px;border-radius:2px;opacity:0;animation:confetti-burst 1.35s cubic-bezier(.12,.72,.28,1) both}
+.confetti-0{background:#83b8a0}.confetti-1{background:#8aa7e8}.confetti-2{background:#f0c77c}.confetti-3{background:#dca0b0}.confetti-4{background:#b4a1df}
+@keyframes celebration-pop{0%{opacity:0;transform:translateY(12px) scale(.9)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes celebration-wash{0%,100%{opacity:0}20%,75%{opacity:1}}
+@keyframes confetti-burst{0%{opacity:0;transform:translate3d(0,0,0) rotate(0) scale(.7)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--confetti-x),-190px,0) rotate(var(--confetti-rotate)) scale(1)}}
+.lesson-celebration.is-leaving{opacity:0}
+body.dark .celebration-card{background:rgba(32,42,55,.96);border-color:#445165}
+body.dark .celebration-card strong{color:#f1f5fa}
+body.dark .celebration-card>span:last-child{color:#aab7c8}
+@media(prefers-reduced-motion:reduce){.lesson-celebration:before,.celebration-card,.confetti-piece{animation:none!important}.confetti-piece{display:none}.lesson-celebration{transition:none}}

@@ -4,9 +4,9 @@ Object.assign(window.CONTENT,{
 <div class="box"><p><strong>🎯 Votre objectif :</strong> trouver si le souci vient du Wi-Fi ou des données mobiles.</p></div>
 <h2>👣 Pas à pas</h2>
 <h3>🧪 Le test</h3>
-<p>1️⃣ 🧭 Ouvrez <strong>Chrome</strong>.<br>2️⃣ 🌐 Essayez un site connu, comme celui de votre opérateur.</p>
+<p>1️⃣ 🧭 Ouvrez <strong>Chrome</strong>.<br>2️⃣ 🌐 Essayez un site connu, comme celui de votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.).</p>
 <h3>⚡ Le coup d’œil rapide</h3>
-<p>Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides</strong>. Regardez les boutons <strong>Wi-Fi</strong>, <strong>Données mobiles</strong> et <strong>Mode avion</strong> : lesquels sont allumés ?</p>
+<p>Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…)</strong>. Regardez les boutons <strong>Wi-Fi</strong>, <strong>Données mobiles</strong> et <strong>Mode avion</strong> : lesquels sont allumés ?</p>
 <h3>🏠 Vous êtes chez vous (Wi-Fi)</h3>
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>, puis <strong>Réseau et Internet</strong> (sur Samsung : <strong>Connexions</strong>), puis <strong>Wi-Fi</strong>.<br>2️⃣ ✅ Sous le nom de votre réseau, le mot <strong>« Connecté »</strong> doit apparaître.</p>
 <h3>🚶 Vous êtes dehors (données mobiles)</h3>
@@ -16,7 +16,7 @@ Object.assign(window.CONTENT,{
 <h2>🎮 À vous de jouer</h2>
 <p>Ouvrez <strong>Paramètres</strong>, puis <strong>Wi-Fi</strong>. Regardez le nom de votre réseau et le mot « Connecté ». Vous savez maintenant à quoi ressemble <strong>une connexion qui fonctionne</strong>. ✅</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Désactivez puis réactivez le Wi-Fi (ou les données mobiles), puis <strong>redémarrez le téléphone</strong>. Essayez aussi de basculer l’un puis l’autre : coupez le Wi-Fi et testez avec les données mobiles, puis l’inverse. Rien ne change ? Renseignez-vous auprès de votre opérateur : il y a peut-être une panne.</p>
+<p>Désactivez puis réactivez le Wi-Fi (ou les données mobiles), puis <strong>redémarrez le téléphone</strong>. Essayez aussi de basculer l’un puis l’autre : coupez le Wi-Fi et testez avec les données mobiles, puis l’inverse. Rien ne change ? Renseignez-vous auprès de votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.) : il y a peut-être une panne.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> les données mobiles peuvent être facturées selon votre forfait, surtout à l’étranger.</p></div>`,
 '26':`<p><em>Le petit symbole Wi-Fi est bien là, en haut de l’écran… et pourtant, rien ne s’ouvre. 🤨</em></p>
 <p>C’est frustrant, mais fréquent. Voici comment <strong>vérifier le réseau</strong> avant de toucher à quoi que ce soit de plus compliqué. ⏱ <strong>Durée : 4 minutes</strong></p>
@@ -37,11 +37,11 @@ Object.assign(window.CONTENT,{
 <h2>🔍 Deux façons de se connecter</h2>
 <p>🏠 <strong>À la maison :</strong> le téléphone utilise le <strong>Wi-Fi</strong> de votre box Internet.<br>🚶 <strong>Dehors :</strong> il utilise les <strong>données mobiles</strong> de votre forfait.</p>
 <h2>👣 Pas à pas</h2>
-<p>1️⃣ ⚙️ Ouvrez <strong>Paramètres › Réseau et Internet</strong> (Samsung : <strong>Connexions</strong>), puis <strong>Données mobiles</strong>.<br>2️⃣ 🟢 Vérifiez que le bouton principal est <strong>activé</strong>.<br>3️⃣ ✈️ Vérifiez que le <strong>mode Avion</strong> est désactivé.<br>4️⃣ 📶 Regardez les petites <strong>barres de réseau</strong> en haut de l’écran.<br>5️⃣ 🧭 Ouvrez <strong>Chrome</strong> et testez un site. Un message parle d’une limite de données ? Contactez votre opérateur.</p>
+<p>1️⃣ ⚙️ Ouvrez <strong>Paramètres › Réseau et Internet</strong> (Samsung : <strong>Connexions</strong>), puis <strong>Données mobiles</strong>.<br>2️⃣ 🟢 Vérifiez que le bouton principal est <strong>activé</strong>.<br>3️⃣ ✈️ Vérifiez que le <strong>mode Avion</strong> est désactivé.<br>4️⃣ 📶 Regardez les petites <strong>barres de réseau</strong> en haut de l’écran.<br>5️⃣ 🧭 Ouvrez <strong>Chrome</strong> et testez un site. Un message parle d’une limite de données ? Contactez votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.).</p>
 <h2>🎮 À vous de jouer</h2>
 <p>Ouvrez <strong>Paramètres › Données mobiles</strong>. Repérez le bouton principal et notez s’il est activé. C’est la première chose à regarder quand Internet ne marche plus dehors.</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Les données sont activées mais rien ne marche ? Redémarrez le téléphone, puis vérifiez votre forfait et la couverture auprès de votre opérateur.</p>
+<p>Les données sont activées mais rien ne marche ? Redémarrez le téléphone, puis vérifiez votre forfait et la couverture auprès de votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.).</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> à l’étranger, l’utilisation des données peut coûter cher. Vérifiez les conditions de votre forfait avant d’activer l’itinérance.</p></div>`,
 '28':`<p><em>Chez vos enfants, on vous tend un papier : « Voilà le nom du Wi-Fi et le mot de passe. » 📶</em></p>
 <p>Voici comment <strong>rejoindre ce réseau</strong> tranquillement, étape par étape. ⏱ <strong>Durée : 3 minutes</strong></p>

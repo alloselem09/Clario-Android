@@ -53,7 +53,7 @@ Object.assign(window.CONTENT,{
 <h3>🔎 Tout est agrandi, énorme</h3>
 <p>1️⃣ 🖐️ Le zoom d’accessibilité a été activé par erreur.<br>2️⃣ 👆 Touchez <strong>trois fois de suite, vite, avec un doigt</strong> sur l’écran : il revient à sa taille normale. Si ça ne marche pas, allez dans <strong>Paramètres › Accessibilité › Agrandissement</strong> et désactivez-le.<br>3️⃣ 🔤 Les textes sont simplement trop gros ? Voir la leçon 37.</p>
 <h3>🔄 L’écran est couché sur le côté</h3>
-<p>1️⃣ 📲 Redressez le téléphone.<br>2️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…)</strong>, puis touchez <strong>« Rotation auto »</strong> pour la désactiver ou l’activer.</p>
+<p>1️⃣ 📲 Redressez le téléphone.<br>2️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…) (les boutons Wi-Fi, son, lampe torche…)</strong>, puis touchez <strong>« Rotation auto »</strong> pour la désactiver ou l’activer.</p>
 <h3>📲 Je suis dans une autre application</h3>
 <p>1️⃣ 👀 Regardez le nom de l’application.<br>2️⃣ 🏠 Revenez à l’écran d’accueil.</p>
 <h3>🔄 Ça a changé après une mise à jour</h3>

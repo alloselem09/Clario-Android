@@ -1,18 +1,225 @@
-const A=document.getElementById('app');
-const read=(k,def={})=>{try{return JSON.parse(localStorage.getItem(k)||'null')??def}catch{return def}};
-const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-const ALL=(window.MODULES||[]).flatMap(m=>m.l||[]);
-const done=()=>read('clario_done',{});
-const pct=()=>ALL.length?Math.round(Object.keys(done()).filter(k=>done()[k]).length/ALL.length*100):0;
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const icons=['✦','🔐','💬','📷','☎️','✉️','🛡️','⌁','▣','↻','⚙️','💳','☁️'];
-function nav(tab){document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab))}
-function moduleCards(filter=''){let d=done();return (window.MODULES||[]).map((m,i)=>{let lessons=(m.l||[]).filter(l=>!filter||l[1].toLowerCase().includes(filter.toLowerCase()));if(!lessons.length)return '';let count=(m.l||[]).filter(l=>d[l[0]]).length;return '<section class="module-card"><button class="module-head" aria-expanded="false"><span class="module-icon">'+(icons[i]||'📘')+'</span><span class="module-meta"><strong>'+esc(m.n.replace(/^\S+\s/,''))+'</strong><small>'+count+' / '+m.l.length+' leçons terminées</small></span><span class="chevron">＋</span></button><div class="lesson-list" hidden>'+lessons.map(l=>'<a class="lesson-link '+(d[l[0]]?'done':'')+'" href="#/'+encodeURIComponent(l[0])+'"><span class="lesson-dot">'+(d[l[0]]?'✓':'')+'</span><span class="lesson-name">'+esc(l[1])+'</span><span class="lesson-check">›</span></a>').join('')+'</div></section>'}).join('')}
-function home(){nav('home');let p=pct(),next=ALL.find(l=>!done()[l[0]])||ALL[0];A.innerHTML='<section class="hero"><p class="eyebrow">Bienvenue dans votre espace</p><h1>Le numérique,<br>en toute simplicité.</h1><p>Apprenez à utiliser votre téléphone Android, pas à pas et à votre rythme.</p></section><section class="hero-card"><p class="eyebrow">Votre apprentissage</p><h2>Chaque jour, un peu plus à l’aise.</h2><p>Reprenez là où vous en étiez et avancez sereinement.</p><a class="primary-btn" href="#/'+encodeURIComponent(next?next[0]:'0')+'">Continuer les leçons <span>→</span></a></section><div class="stats"><div class="stat"><strong>'+Object.values(done()).filter(Boolean).length+'</strong><span>Leçons terminées</span></div><div class="stat"><strong>'+p+' %</strong><span>De votre parcours accompli<div class="progress-track"><div class="progress-fill" style="width:'+p+'%"></div></div></span></div></div><div class="section-head"><h2>Votre parcours</h2><a class="text-link" href="#/catalogue">Tout voir →</a></div>'+moduleCards().slice(0,0)+'<div class="module-card"><div class="module-head"><span class="module-icon">📚</span><span class="module-meta"><strong>'+ALL.length+' leçons pour vous accompagner</strong><small>Des explications simples, étape par étape</small></span></div></div><div class="section-head"><h2>Commencer par un thème</h2></div>'+moduleCards().replaceAll('hidden>','hidden>')}
-function catalogue(){nav('catalogue');A.innerHTML='<p class="eyebrow">Bibliothèque</p><h1 class="lesson-title">Toutes les leçons</h1><p class="hero"><span style="color:var(--muted);font-size:13px">Retrouvez facilement le sujet qui vous intéresse.</span></p><div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="Rechercher une leçon…" autocomplete="off"></div><div id="modules">'+moduleCards()+'</div>';bindModules();document.getElementById('search').addEventListener('input',e=>{document.getElementById('modules').innerHTML=moduleCards(e.target.value);bindModules()})}
-function bindModules(){document.querySelectorAll('.module-head').forEach(b=>b.addEventListener('click',()=>{let list=b.nextElementSibling,open=list.hidden;list.hidden=!open;b.setAttribute('aria-expanded',String(open));b.querySelector('.chevron').textContent=open?'−':'＋'}))}
-function lesson(id){let i=ALL.findIndex(l=>l[0]===id);if(i<0){home();return}let l=ALL[i],d=done(),html=(window.CONTENT||{})[id]||'<div class="box"><p>Cette leçon arrive bientôt.</p></div>',next=ALL[i+1];nav('catalogue');A.innerHTML='<a class="back-link" href="#/catalogue">← Toutes les leçons</a><p class="eyebrow">Leçon '+esc(l[0])+'</p><h1 class="lesson-title">'+esc(l[1])+'</h1><div class="lesson-content">'+html+'</div><button id="complete" class="action-btn '+(d[id]?'completed':'')+'">'+(d[id]?'✓ Leçon terminée':'Marquer comme terminée')+'</button>'+(next?'<a class="action-btn secondary" href="#/'+encodeURIComponent(next[0])+'">Leçon suivante →</a>':'')+'<a class="back-link" href="#/catalogue">Retour au catalogue</a>';document.getElementById('complete').onclick=()=>{d[id]=!d[id];write('clario_done',d);lesson(id)};window.scrollTo(0,0)}
-function progression(){nav('progression');let d=done(),count=Object.values(d).filter(Boolean).length,p=pct();A.innerHTML='<p class="eyebrow">Votre évolution</p><h1 class="lesson-title">Votre progression</h1><section class="hero-card"><p class="eyebrow">Bravo pour vos efforts</p><h2>'+p+' % du parcours accompli</h2><p>Chaque leçon terminée vous rapproche de plus d’autonomie.</p><div class="progress-track" style="background:#ffffff55"><div class="progress-fill" style="width:'+p+'%;background:#fff"></div></div></section><div class="stats"><div class="stat"><strong>'+count+'</strong><span>Leçons terminées</span></div><div class="stat"><strong>'+Math.max(ALL.length-count,0)+'</strong><span>Leçons restantes</span></div></div><div class="section-head"><h2>Par module</h2></div>'+moduleCards()}
-function route(){let part=decodeURIComponent(location.hash.replace(/^#\/?/,''));if(!part)home();else if(part==='catalogue')catalogue();else if(part==='progression')progression();else lesson(part)}
-window.addEventListener('hashchange',route);route();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+const appRoot = document.getElementById("app");
+const STORAGE = "clario_app_v1";
+const LEGACY_DONE = "clario_done";
+const modules = Array.isArray(window.MODULES) ? window.MODULES : [];
+const allLessons = modules.flatMap((module) => (module.l || []).map((lesson) => ({
+  id: String(lesson[0]),
+  title: String(lesson[1]),
+  module: module.n
+})));
+const icons = ["✨","🔐","💬","📷","☎️","✉️","🛡️","🌐","📦","🔄","⚙️","💳","☁️"];
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE) || "{}");
+    const legacy = JSON.parse(localStorage.getItem(LEGACY_DONE) || "{}");
+    return {
+      done: saved.done && typeof saved.done === "object" ? saved.done : legacy,
+      lastLesson: saved.lastLesson || null,
+      dark: Boolean(saved.dark),
+      largeText: Boolean(saved.largeText)
+    };
+  } catch {
+    return { done: {}, lastLesson: null, dark: false, largeText: false };
+  }
+}
+let state = loadState();
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE, JSON.stringify(state));
+    localStorage.setItem(LEGACY_DONE, JSON.stringify(state.done));
+  } catch {}
+}
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+function icon(name) {
+  const paths = {
+    home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h7"/>',
+    chart:'<path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/>',
+    search:'<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/>',
+    check:'<path d="m5 12 4 4L19 6"/>',
+    arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+    bookOpen:'<path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"/><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2z"/>',
+    settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.7-1.4-2.4L7.3 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.7-1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.7 1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2z"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name] || paths.book)+'</svg>';
+}
+function setTheme() {
+  document.body.classList.toggle("dark", state.dark);
+  document.body.classList.toggle("large-text", state.largeText);
+}
+function completedCount() {
+  return allLessons.filter((lesson) => state.done[lesson.id]).length;
+}
+function percentage() {
+  return allLessons.length ? Math.round(completedCount() / allLessons.length * 100) : 0;
+}
+function nextLesson() {
+  return allLessons.find((lesson) => !state.done[lesson.id]) || allLessons[0] || null;
+}
+function moduleProgress(module) {
+  const lessons = module.l || [];
+  const count = lessons.filter((lesson) => state.done[String(lesson[0])]).length;
+  return { count, total: lessons.length, percent: lessons.length ? Math.round(count / lessons.length * 100) : 0 };
+}
+function moduleTitle(name) {
+  return String(name || "").replace(/^\S+\s*/, "");
+}
+function setActiveTab(tab) {
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.tab === tab));
+}
+function toast(message) {
+  let element = document.querySelector(".toast");
+  if (!element) {
+    element = document.createElement("div");
+    element.className = "toast";
+    element.setAttribute("role", "status");
+    document.body.appendChild(element);
+  }
+  element.textContent = message;
+  element.classList.add("show");
+  window.clearTimeout(toast.timer);
+  toast.timer = window.setTimeout(() => element.classList.remove("show"), 2100);
+}
+function navigateToLesson(id) {
+  state.lastLesson = String(id);
+  saveState();
+  location.hash = "#/" + encodeURIComponent(String(id));
+}
+function moduleCard(module, index, mode) {
+  const progress = moduleProgress(module);
+  const title = moduleTitle(module.n);
+  if (mode === "home") {
+    return '<article class="module-card"><a class="module-head" href="#/catalogue?module='+index+'"><span class="module-head-row"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-count">'+progress.count+'/'+progress.total+'</span></span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.percent+' % terminé</small><span class="module-progress"><span style="width:'+progress.percent+'%"></span></span></span></a></article>';
+  }
+  const lessons = module.l || [];
+  return '<section class="catalogue-module"><button class="module-head" type="button" aria-expanded="false"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.count+' sur '+progress.total+' leçons terminées</small></span><span class="chevron">＋</span></button><div class="lesson-list" hidden>'+lessons.map((lesson) => {
+    const id = String(lesson[0]);
+    const done = Boolean(state.done[id]);
+    return '<a class="lesson-link '+(done ? "done" : "")+'" href="#/'+encodeURIComponent(id)+'"><span class="lesson-dot">'+(done ? icon("check") : "")+'</span><span class="lesson-name">'+escapeHTML(lesson[1])+'</span><span class="lesson-check">›</span></a>';
+  }).join("")+'</div></section>';
+}
+function homeScreen() {
+  setActiveTab("home");
+  const next = state.lastLesson && allLessons.find((lesson) => lesson.id === state.lastLesson) || nextLesson();
+  const count = completedCount();
+  const percent = percentage();
+  const moduleCards = modules.map((module, index) => moduleCard(module, index, "home")).join("");
+  appRoot.innerHTML = '<section class="home-intro"><div class="welcome-line"><span class="welcome-dot"></span> BIENVENUE DANS VOTRE ESPACE</div><h1 class="page-title">Le numérique,<br><em>en toute simplicité.</em></h1><p class="page-subtitle">Prenez confiance avec votre téléphone Android. Une petite étape à la fois, à votre rythme.</p></section>'+
+    '<section class="feature-card"><div class="feature-card-inner"><p class="eyebrow">Votre espace Clario</p><h2>Apprendre, comprendre et gagner en autonomie.</h2><p>Des explications claires pour utiliser votre téléphone en toute sérénité.</p><a class="primary-btn" href="#/'+encodeURIComponent(next ? next.id : "0")+'"> '+(count ? "Reprendre mon parcours" : "Commencer les leçons")+' <span class="button-arrow">→</span></a></div></section>'+
+    '<div class="overview-grid"><div class="overview-card"><div class="overview-top"><span class="overview-icon">'+icon("bookOpen")+'</span></div><strong>'+count+'</strong><small>Leçons terminées</small></div><div class="overview-card"><div class="overview-top"><span class="overview-icon">'+icon("chart")+'</span></div><strong>'+percent+' %</strong><small>De votre parcours accompli</small><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div></div></div>'+
+    '<div class="section-head"><h2>Continuer tranquillement</h2><a class="section-link" href="#/catalogue">Toutes les leçons →</a></div>'+
+    (next ? '<a class="next-card" href="#/'+encodeURIComponent(next.id)+'"><span class="next-icon">'+icon("arrow")+'</span><span class="next-copy"><small>'+(state.lastLesson && count ? "LÀ OÙ VOUS EN ÉTIEZ" : "POUR BIEN COMMENCER")+'</small><strong>'+escapeHTML(next.title)+'</strong></span><span class="next-arrow">›</span></a>' : '<div class="empty-state">Toutes les leçons sont terminées. Félicitations !</div>')+
+    '<div class="section-head"><h2>Explorer les thèmes</h2><a class="section-link" href="#/catalogue">Voir tout →</a></div><div class="module-grid">'+moduleCards+'</div>';
+}
+function bindAccordions() {
+  document.querySelectorAll(".catalogue-module .module-head").forEach((button) => {
+    button.addEventListener("click", () => {
+      const list = button.nextElementSibling;
+      const opening = list.hidden;
+      list.hidden = !opening;
+      button.setAttribute("aria-expanded", String(opening));
+      button.querySelector(".chevron").textContent = opening ? "−" : "＋";
+    });
+  });
+}
+function catalogueScreen(query = "", openModule = null) {
+  setActiveTab("catalogue");
+  const normalized = query.trim().toLocaleLowerCase("fr");
+  const visible = modules.map((module, index) => ({ module, index })).filter(({ module }) => {
+    return !normalized || moduleTitle(module.n).toLocaleLowerCase("fr").includes(normalized) ||
+      (module.l || []).some((lesson) => String(lesson[1]).toLocaleLowerCase("fr").includes(normalized));
+  });
+  const html = visible.map(({ module, index }) => moduleCard(module, index, "catalogue")).join("");
+  appRoot.innerHTML = '<p class="eyebrow">LA BIBLIOTHÈQUE CLARIO</p><h1 class="page-title">Toutes les leçons</h1><p class="page-subtitle">Choisissez un thème ou recherchez directement ce que vous souhaitez apprendre.</p>'+
+    '<div class="search-wrap"><span class="search-icon">'+icon("search")+'</span><input id="lessonSearch" type="search" value="'+escapeHTML(query)+'" placeholder="Ex. : envoyer une photo…" autocomplete="off" aria-label="Rechercher une leçon"></div>'+
+    '<p class="catalogue-meta">'+allLessons.length+' leçons réparties en '+modules.length+' thèmes</p><div class="catalogue-list" id="catalogueList">'+(html || '<div class="empty-state">Aucune leçon ne correspond à votre recherche.<br>Essayez un autre mot.</div>')+'</div>';
+  bindAccordions();
+  if (openModule !== null) {
+    const cards = document.querySelectorAll(".catalogue-module");
+    const card = cards[Number(openModule)];
+    if (card) {
+      const button = card.querySelector(".module-head");
+      const list = button.nextElementSibling;
+      list.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      button.querySelector(".chevron").textContent = "−";
+    }
+  }
+  const search = document.getElementById("lessonSearch");
+  search.addEventListener("input", () => {
+    const cursor = search.selectionStart;
+    const value = search.value;
+    catalogueScreen(value);
+    const newSearch = document.getElementById("lessonSearch");
+    newSearch.focus();
+    newSearch.setSelectionRange(cursor, cursor);
+  });
+}
+function progressionScreen() {
+  setActiveTab("progression");
+  const count = completedCount();
+  const percent = percentage();
+  const rows = modules.map((module) => {
+    const p = moduleProgress(module);
+    return '<div class="progress-module"><div class="progress-module-head"><span>'+escapeHTML(moduleTitle(module.n))+'</span><span>'+p.count+'/'+p.total+'</span></div><div class="progress-track"><div class="progress-fill" style="width:'+p.percent+'%"></div></div></div>';
+  }).join("");
+  appRoot.innerHTML = '<p class="eyebrow">VOTRE CHEMIN PARCOURU</p><h1 class="page-title">Votre progression</h1><p class="page-subtitle">Chaque leçon terminée est un pas de plus vers l’autonomie.</p>'+
+    '<section class="progress-hero"><p class="eyebrow">Votre parcours Clario</p><strong>'+percent+' %</strong><p>'+count+' leçon'+(count > 1 ? "s" : "")+' terminée'+(count > 1 ? "s" : "")+' sur '+allLessons.length+'</p><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div></section>'+
+    '<div class="overview-grid"><div class="overview-card"><strong>'+count+'</strong><small>Leçons terminées</small></div><div class="overview-card"><strong>'+Math.max(0,allLessons.length-count)+'</strong><small>Leçons à découvrir</small></div></div>'+
+    '<div class="section-head"><h2>Votre avancement par thème</h2></div>'+rows;
+}
+function lessonScreen(id) {
+  const index = allLessons.findIndex((lesson) => lesson.id === String(id));
+  if (index < 0) { homeScreen(); return; }
+  const lesson = allLessons[index];
+  const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
+  const isDone = Boolean(state.done[lesson.id]);
+  const next = allLessons[index + 1];
+  state.lastLesson = lesson.id;
+  saveState();
+  setActiveTab("catalogue");
+  appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">LEÇON '+escapeHTML(lesson.id)+'</span></div><p class="eyebrow">'+escapeHTML(moduleTitle(lesson.module))+'</p><h1 class="lesson-title">'+escapeHTML(lesson.title)+'</h1><article class="lesson-content">'+content+'</article>'+
+    '<button id="completeLesson" class="action-btn '+(isDone ? "completed" : "")+'" type="button">'+(isDone ? icon("check") : "")+(isDone ? "Leçon terminée — modifier" : "Marquer comme terminée")+'</button>'+
+    (next ? '<a class="action-btn secondary" href="#/'+encodeURIComponent(next.id)+'">Passer à la leçon suivante <span>→</span></a>' : '<a class="action-btn secondary" href="#/progression">Voir ma progression</a>');
+  document.getElementById("completeLesson").addEventListener("click", () => {
+    state.done[lesson.id] = !state.done[lesson.id];
+    saveState();
+    lessonScreen(lesson.id);
+    toast(state.done[lesson.id] ? "Leçon ajoutée à votre progression" : "Leçon retirée de votre progression");
+  });
+}
+function settingsScreen() {
+  setActiveTab("");
+  appRoot.innerHTML = '<p class="eyebrow">PERSONNALISATION</p><h1 class="page-title">Réglages</h1><p class="page-subtitle">Adaptez Clario à votre confort.</p>'+
+    '<section class="settings-card"><div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>'+
+    '<div class="settings-row"><div class="settings-label"><strong>Taille du texte des leçons</strong><small>Choisissez une lecture plus confortable.</small></div><select id="textSize" class="settings-select" aria-label="Taille du texte"><option value="normal" '+(!state.largeText ? "selected" : "")+'>Normale</option><option value="large" '+(state.largeText ? "selected" : "")+'>Grande</option></select></div></section>'+
+    '<div class="section-head"><h2>À propos de Clario</h2></div><section class="settings-card"><div class="settings-row"><div class="settings-label"><strong>Votre bibliothèque</strong><small>'+allLessons.length+' leçons pour apprendre Android.</small></div></div><div class="settings-row"><div class="settings-label"><strong>Vos données</strong><small>Votre progression est enregistrée sur cet appareil.</small></div></div><div class="settings-row"><div class="settings-label"><strong>Version</strong><small>Clario — première interface mobile.</small></div></div></section>';
+  document.getElementById("themeSwitch").addEventListener("click", () => {
+    state.dark = !state.dark; saveState(); setTheme(); settingsScreen();
+  });
+  document.getElementById("textSize").addEventListener("change", (event) => {
+    state.largeText = event.target.value === "large"; saveState(); setTheme();
+  });
+}
+function route() {
+  const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  if (!raw) { homeScreen(); return; }
+  if (raw === "catalogue") { catalogueScreen(); return; }
+  if (raw === "progression") { progressionScreen(); return; }
+  if (raw === "reglages") { settingsScreen(); return; }
+  lessonScreen(raw);
+}
+document.getElementById("profileBtn").addEventListener("click", () => { location.hash = "#/reglages"; });
+document.querySelectorAll(".nav-icon[data-icon]").forEach((element) => { element.innerHTML = icon(element.dataset.icon); });
+window.addEventListener("hashchange", route);
+setTheme();
+route();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}

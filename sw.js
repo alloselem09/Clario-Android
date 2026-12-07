@@ -1,4 +1,4 @@
-const CACHE_NAME = "clario-shell-v25";
+const CACHE_NAME = "clario-shell-v26";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -15,6 +15,8 @@ const APP_SHELL = [
   "./lessons-m8.js",
   "./lessons-m9.js",
   "./lessons-m10.js",
+  "./lessons-m11.js",
+  "./lessons-m12.js",
   "./manifest.json",
   "./icon.svg"
 ];

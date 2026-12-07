@@ -21,11 +21,11 @@ Object.assign(window.CONTENT,{
 <h2>🖼️ Où retrouver votre capture ?</h2>
 <p>Ouvrez <strong>Google Photos</strong> (Pixel) ou <strong>Galerie</strong> (Samsung), puis cherchez l’album <strong>« Captures d’écran »</strong>. Elle est aussi parmi vos images les plus récentes.</p>
 <h2>✏️ Modifier ou envoyer la capture</h2>
-<p>Juste après la capture, une petite barre ou une vignette apparaît en bas de l’écran : vous pouvez <strong>recadrer</strong>, <strong>écrire ou dessiner</strong> pour entourer un détail, ou <strong>partager</strong>. Plus tard, ouvrez l’image et touchez <strong>Partager</strong>, puis choisissez Messages, WhatsApp ou e-mail.</p>
+<p>Juste après la capture, une petite barre ou un petit aperçu apparaît en bas de l’écran : vous pouvez <strong>recadrer</strong>, <strong>écrire ou dessiner</strong> pour entourer un détail, ou <strong>partager</strong>. Plus tard, ouvrez l’image et touchez <strong>Partager</strong>, puis choisissez Messages, WhatsApp ou e-mail.</p>
 <h2>🎮 À vous de jouer</h2>
 <p>Ouvrez une page sans information personnelle et faites une capture d’écran. Retrouvez-la dans l’album « Captures d’écran », puis essayez d’entourer un mot.</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Les deux boutons doivent être pressés <strong>presque au même moment</strong>, puis <strong>relâchés vite</strong>. Si le menu « Éteindre » apparaît, vous avez appuyé trop longtemps : recommencez plus brièvement. Sinon, ouvrez les réglages rapides (balayez depuis le haut) et cherchez un bouton <strong>Capture d’écran</strong>, selon les modèles.</p>
+<p>Les deux boutons doivent être pressés <strong>presque au même moment</strong>, puis <strong>relâchés vite</strong>. Si le menu « Éteindre » apparaît, vous avez appuyé trop longtemps : recommencez plus brièvement. Sinon, ouvrez les réglages rapides (les boutons Wi-Fi, son, lampe torche…) (balayez depuis le haut) et cherchez un bouton <strong>Capture d’écran</strong>, selon les modèles.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> une capture d’écran est une image de ce qui était affiché à l’instant T. Vérifiez qu’elle ne contient pas de données personnelles (code, numéro de carte) avant de la partager.</p></div>`,
 '10':`<p><em>Votre fille vous a envoyé une photo du goûter d’anniversaire… mais où est-elle passée ? 🕵️</em></p>
 <p>Tout dépend de <strong>l’application par laquelle elle est arrivée</strong>. Suivons la piste ensemble. ⏱ <strong>Durée : 4 minutes</strong></p>
@@ -60,6 +60,6 @@ Object.assign(window.CONTENT,{
 <h2>🎮 À vous de jouer</h2>
 <p>Dans <strong>Photos</strong>, touchez <strong>Rechercher</strong> et tapez le nom d’une ville où vous êtes allé(e). Revivez un voyage ! ✈️</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>La photo reste floue ? L’original était peut-être de mauvaise qualité : demandez à l’expéditeur de vous la renvoyer. Elle semble absente ? Regardez la <strong>Corbeille</strong>. Dans Google Photos, vérifiez aussi que la sauvegarde est activée et que vous êtes connecté avec le bon compte Google.</p>
+<p>La photo reste floue ? L’original était peut-être de mauvaise qualité : demandez à l’expéditeur de vous la renvoyer. Elle semble absente ? Regardez la <strong>Corbeille</strong>. Dans Google Photos, vérifiez aussi que la copie de sécurité est activée et que vous êtes connecté avec le bon compte Google.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> ne supprimez jamais une photo avant d’être sûr(e) qu’une copie complète existe ailleurs.</p></div>`
 });

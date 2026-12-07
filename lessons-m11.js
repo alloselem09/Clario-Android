@@ -4,7 +4,7 @@ Object.assign(window.CONTENT,{
 <div class="box"><p><strong>🎯 Votre objectif :</strong> comprendre comment fonctionne Google Wallet et où vérifier si votre carte est compatible.</p></div>
 <h2>👣 Pas à pas</h2>
 <h3>🔐 Avant de commencer</h3>
-<p>1️⃣ Vérifiez que votre téléphone possède un <strong>verrouillage d’écran</strong> (code, schéma ou biométrie).<br>2️⃣ Vérifiez que le téléphone dispose du <strong>NFC</strong> si vous souhaitez payer sans contact.<br>3️⃣ Assurez-vous que votre carte et votre banque sont compatibles avec Google Wallet.<br>4️⃣ Utilisez uniquement votre propre compte Google et votre propre carte. Ne saisissez jamais les informations d’une carte qui ne vous appartient pas.</p>
+<p>1️⃣ Vérifiez que votre téléphone possède un <strong>verrouillage d’écran</strong> (code, schéma ou biométrie).<br>2️⃣ Vérifiez que le téléphone dispose du <strong>NFC (la fonction qui permet le paiement sans contact)</strong> si vous souhaitez payer sans contact.<br>3️⃣ Assurez-vous que votre carte et votre banque sont compatibles avec Google Wallet.<br>4️⃣ Utilisez uniquement votre propre compte Google et votre propre carte. Ne saisissez jamais les informations d’une carte qui ne vous appartient pas.</p>
 <h3>📲 Ouvrir Google Wallet</h3>
 <p>1️⃣ Ouvrez l’application <strong>Google Wallet</strong>. Si elle n’est pas présente, recherchez-la dans le Play Store officiel.<br>2️⃣ Vérifiez le nom de l’application et son éditeur : <strong>Google LLC</strong>.<br>3️⃣ Touchez <strong>Ajouter à Wallet</strong> ou le bouton permettant d’ajouter une carte de paiement.</p>
 <h3>💳 Comprendre l’ajout d’une carte</h3>
@@ -13,7 +13,7 @@ Object.assign(window.CONTENT,{
 <h2>🎮 À vous de jouer</h2>
 <p>Ouvrez Google Wallet ou sa fiche dans le Play Store et repérez les informations de compatibilité. Vous pouvez faire cet exercice sans ajouter de carte ni effectuer de paiement.</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Votre carte est refusée ? Vérifiez auprès de votre banque si elle est compatible avec Google Wallet. Le NFC est absent ou désactivé ? Le paiement sans contact peut ne pas être disponible. Ne téléchargez jamais une application Wallet depuis un lien reçu par SMS ou e-mail.</p>
+<p>Votre carte est refusée ? Vérifiez auprès de votre banque si elle est compatible avec Google Wallet. Le NFC (la fonction qui permet le paiement sans contact) est absent ou désactivé ? Le paiement sans contact peut ne pas être disponible. Ne téléchargez jamais une application Wallet depuis un lien reçu par SMS ou e-mail.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> une carte ne doit être ajoutée que dans l’application officielle, sur un téléphone protégé, et uniquement avec l’autorisation de son titulaire.</p></div>`,
 '44':`<p><em>Vous trouvez un article sur Internet et un bouton « Payer » apparaît. Comment savoir si le site est fiable ? 🛒</em></p>
 <p>Le plus important est de prendre son temps, de vérifier le vendeur et de ne jamais transmettre ses codes secrets. ⏱ <strong>Durée : 5 minutes</strong></p>

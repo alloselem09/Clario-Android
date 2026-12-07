@@ -6,15 +6,15 @@ Object.assign(window.CONTENT,{
 <h3>🔇 Le mode silencieux (la cause n°1)</h3>
 <p>1️⃣ 🔊 Appuyez sur un <strong>bouton de volume</strong>, sur le côté du téléphone.<br>2️⃣ 👀 Une petite barre de volume apparaît. Regardez l’icône : <strong>🔔 sonnerie</strong>, <strong>📳 vibreur</strong> ou <strong>🔕 silencieux</strong>. Touchez cette icône jusqu’à obtenir la sonnerie 🔔.</p>
 <h3>🔊 Le volume de la sonnerie</h3>
-<p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.<br>2️⃣ 🔔 Touchez <strong>Son et vibreur</strong> (sur Samsung : <strong>Sons et vibrations</strong>).<br>3️⃣ 👉 Faites glisser le curseur <strong>« Volume de la sonnerie »</strong> vers la droite.</p>
+<p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.<br>2️⃣ 🔔 Touchez <strong>Son et vibreur</strong> (sur Samsung : <strong>Sons et vibrations</strong>).<br>3️⃣ 👉 Faites glisser la barre de réglage <strong>« Volume de la sonnerie »</strong> vers la droite.</p>
 <h3>🌙 « Ne pas déranger » ou un mode</h3>
-<p>1️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides</strong>.<br>2️⃣ 🚫 Vérifiez que <strong>« Ne pas déranger »</strong> (ou un mode comme « Coucher » ou « Sommeil ») n’est pas activé. Touchez-le pour le désactiver.</p>
+<p>1️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…)</strong>.<br>2️⃣ 🚫 Vérifiez que <strong>« Ne pas déranger »</strong> (ou un mode comme « Coucher » ou « Sommeil ») n’est pas activé. Touchez-le pour le désactiver.</p>
 <h3>📞 Seuls certains appels ne sonnent pas ?</h3>
 <p>1️⃣ 📞 Ouvrez l’application <strong>Téléphone</strong>, touchez les <strong>trois points ⋮</strong>, puis <strong>Paramètres</strong>.<br>2️⃣ 🧐 Regardez <strong>Numéros bloqués</strong> et les options de filtrage des appels inconnus.<br>3️⃣ 📲 Demandez à un proche de vous appeler pour tester.</p>
 <h2>🎮 À vous de jouer</h2>
 <p>Appuyez sur un bouton de volume et repérez l’icône qui indique si votre téléphone est en sonnerie, vibreur ou silencieux. Vous reconnaîtrez le mode silencieux d’un coup d’œil. 👀</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Activez puis désactivez le <strong>mode Avion</strong> (dans les réglages rapides), éteignez et rallumez le téléphone, et vérifiez que vous avez du réseau. Si le problème persiste, contactez votre opérateur.</p>
+<p>Activez puis désactivez le <strong>mode Avion</strong> (dans les réglages rapides (les boutons Wi-Fi, son, lampe torche…)), éteignez et rallumez le téléphone, et vérifiez que vous avez du réseau. Si le problème persiste, contactez votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.).</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> ne réinitialisez jamais le téléphone pour un problème de sonnerie : vous perdriez vos données.</p></div>`,
 '14':`<p><em>Vous décrochez, vous dites « Allô ? »… et vous n’entendez rien. 🔇</em></p>
 <p>Avant de penser à une panne, vérifions les causes les plus courantes. Elles se règlent presque toujours <strong>en une minute</strong>. ⏱ <strong>Durée : 3 minutes</strong></p>
@@ -23,7 +23,7 @@ Object.assign(window.CONTENT,{
 <h3>📞 Pendant l’appel</h3>
 <p>1️⃣ 🔊 Appuyez sur le bouton <strong>volume +</strong>, sur le côté du téléphone.<br>2️⃣ 🎧 Sur l’écran d’appel, touchez l’icône <strong>haut-parleur 🔊</strong> ou le bouton de sortie audio, et choisissez <strong>« Téléphone »</strong>. Le son partait peut-être vers un casque ou une enceinte Bluetooth.</p>
 <h3>📶 Si le son part toujours ailleurs</h3>
-<p>1️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les réglages rapides.<br>2️⃣ 🔌 Touchez <strong>Bluetooth</strong> pour le désactiver quelques secondes.<br>3️⃣ 📞 Refaites un appel.</p>
+<p>1️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les réglages rapides (les boutons Wi-Fi, son, lampe torche…).<br>2️⃣ 🔌 Touchez <strong>Bluetooth</strong> pour le désactiver quelques secondes.<br>3️⃣ 📞 Refaites un appel.</p>
 <h3>🧰 Les petits obstacles</h3>
 <p>1️⃣ 📱 Retirez la coque ou le film de protection si l’un d’eux couvre le haut-parleur, en haut de l’écran.<br>2️⃣ 👥 Appelez une autre personne pour voir si le problème est général.</p>
 <h2>🎮 À vous de jouer</h2>
@@ -36,7 +36,7 @@ Object.assign(window.CONTENT,{
 <div class="box"><p><strong>🎯 Votre objectif :</strong> entendre vos alertes, avec un son que vous aimez.</p></div>
 <h2>👣 Pas à pas</h2>
 <h3>🔊 Le son général</h3>
-<p>1️⃣ 🔘 Appuyez sur un bouton de volume et vérifiez que vous n’êtes pas en mode <strong>silencieux 🔕</strong> ou <strong>vibreur 📳</strong>.<br>2️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.<br>3️⃣ 🔔 Touchez <strong>Son et vibreur</strong> (Samsung : <strong>Sons et vibrations</strong>).<br>4️⃣ 👉 Faites glisser le curseur <strong>« Volume des notifications »</strong> ou <strong>« Volume de la sonnerie »</strong> vers la droite.<br>5️⃣ 🎵 Touchez <strong>« Son de notification par défaut »</strong> et choisissez un son : vous l’entendez tout de suite.</p>
+<p>1️⃣ 🔘 Appuyez sur un bouton de volume et vérifiez que vous n’êtes pas en mode <strong>silencieux 🔕</strong> ou <strong>vibreur 📳</strong>.<br>2️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.<br>3️⃣ 🔔 Touchez <strong>Son et vibreur</strong> (Samsung : <strong>Sons et vibrations</strong>).<br>4️⃣ 👉 Faites glisser la barre de réglage <strong>« Volume des notifications »</strong> ou <strong>« Volume de la sonnerie »</strong> vers la droite.<br>5️⃣ 🎵 Touchez <strong>« Son de notification par défaut »</strong> et choisissez un son : vous l’entendez tout de suite.</p>
 <h3>📲 Une application reste silencieuse</h3>
 <p>1️⃣ ⚙️ Dans <strong>Paramètres</strong>, touchez <strong>Applications</strong>.<br>2️⃣ 👆 Touchez l’application qui reste silencieuse, puis <strong>Notifications</strong>.<br>3️⃣ ✅ Vérifiez que les notifications sont <strong>activées</strong> et que la catégorie concernée n’est pas réglée sur « Silencieux ».<br>4️⃣ 📩 Demandez à un proche de vous écrire pour tester.</p>
 <h2>🎮 À vous de jouer</h2>

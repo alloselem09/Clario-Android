@@ -412,3 +412,76 @@ body.motion-none .confetti-piece,body.motion-none .gesture-glow{display:none!imp
 }
 
 button.switch:active{transform:scale(.94);filter:brightness(.97);transition:transform .07s ease,filter .07s ease}
+
+/* Première ouverture / personnalisation */
+[hidden] { display:none !important; }
+body.onboarding-active { background:var(--canvas); }
+body.onboarding-active .app-shell { max-width:560px; min-height:100dvh; padding:0; }
+body.onboarding-active .main-content { min-height:100dvh; padding:0; }
+.onboarding-screen { min-height:100dvh; display:flex; flex-direction:column; padding:max(22px,env(safe-area-inset-top)) 24px max(18px,env(safe-area-inset-bottom)); background:var(--canvas); }
+.onboarding-brand { display:flex; align-items:center; gap:9px; color:var(--ink); font:800 21px/1 "Manrope",sans-serif; letter-spacing:-.7px; }
+.onboarding-brand-mark { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:var(--blue); color:white; font:800 20px/1 "Manrope",sans-serif; }
+.onboarding-step-label { display:block; margin-top:23px; color:var(--muted); font-size:10px; font-weight:800; letter-spacing:1.3px; }
+.onboarding-progress { height:4px; margin-top:18px; border-radius:9px; background:var(--line); overflow:hidden; }
+.onboarding-progress span { display:block; height:100%; border-radius:inherit; background:var(--blue); transition:width .25s ease; }
+.onboarding-content { width:100%; max-width:440px; margin:auto; padding:30px 0 24px; }
+.onboarding-title { margin:0; color:var(--ink); font:800 clamp(27px,7vw,34px)/1.13 "Manrope",sans-serif; letter-spacing:-1.1px; }
+.onboarding-title em { color:var(--blue); font-style:normal; }
+.onboarding-description { margin:12px 0 24px; color:var(--muted); font-size:14px; line-height:1.65; }
+.onboarding-primary { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; min-height:54px; margin-top:23px; padding:0 20px; border:0; border-radius:16px; background:var(--blue); color:white; font-size:14px; font-weight:800; box-shadow:0 8px 18px rgba(49,95,206,.17); transition:transform .16s ease,opacity .16s ease; }
+.onboarding-primary span { font-size:19px; }
+.onboarding-primary:disabled { opacity:.42; cursor:not-allowed; box-shadow:none; }
+.onboarding-primary:active { transform:scale(.985); }
+.onboarding-footnote,.onboarding-privacy,.onboarding-inline-note { color:var(--muted); font-size:11px; line-height:1.55; text-align:center; }
+.onboarding-footnote { margin:13px 0 0; }
+.onboarding-privacy { max-width:390px; margin:16px auto 0; }
+.onboarding-back { align-self:flex-start; margin:0; padding:8px 0; border:0; background:transparent; color:var(--muted); font-size:12px; font-weight:700; }
+.onboarding-hero-art { position:relative; height:185px; margin:0 auto 28px; display:grid; place-items:center; }
+.onboarding-phone { position:relative; width:104px; height:166px; padding:9px; border:5px solid #27384a; border-radius:25px; background:#fff; box-shadow:0 18px 35px rgba(36,55,78,.16); transform:rotate(-7deg); }
+.onboarding-phone-camera { position:absolute; z-index:1; top:5px; left:37px; width:22px; height:5px; border-radius:8px; background:#27384a; }
+.onboarding-phone-screen { height:100%; display:flex; flex-direction:column; justify-content:center; gap:9px; padding:13px 8px; border-radius:13px; background:linear-gradient(145deg,#eaf2ff,#e6f4ec); }
+.onboarding-phone-screen i { display:block; height:9px; border-radius:5px; background:#9db6e8; }
+.onboarding-phone-screen i:nth-child(2) { width:70%; background:#9dcab0; }
+.onboarding-phone-screen i:nth-child(3) { width:85%; }
+.onboarding-phone-screen b { display:grid; place-items:center; align-self:center; width:31px; height:31px; border-radius:50%; background:#347c61; color:#fff; }
+.onboarding-spark { position:absolute; color:#78a98a; font-size:29px; }
+.onboarding-spark-one { top:15px; right:calc(50% - 93px); }
+.onboarding-spark-two { bottom:16px; left:calc(50% - 106px); color:var(--blue); }
+.plan-choice-grid { display:grid; grid-template-columns:1fr 1fr; gap:11px; }
+.plan-choice-card { position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:11px; min-width:0; min-height:205px; padding:15px 13px; border:1.5px solid var(--line); border-radius:18px; background:var(--paper); color:var(--ink); text-align:left; box-shadow:var(--shadow); }
+.plan-choice-card.selected { border:2px solid var(--green); padding:14px 12px; background:var(--mint); }
+.plan-choice-top { display:flex; align-items:center; justify-content:space-between; width:100%; font-size:15px; }
+.plan-choice-radio { display:grid; place-items:center; width:21px; height:21px; border:1.5px solid #cbd4ce; border-radius:50%; color:#fff; font-size:12px; }
+.selected .plan-choice-radio { border-color:var(--green); background:var(--green); }
+.plan-price { display:block; font:800 27px/1 "Manrope",sans-serif; letter-spacing:-.7px; }
+.plan-price small { display:block; margin-top:5px; color:var(--muted); font:500 10px/1.3 "DM Sans",sans-serif; letter-spacing:0; }
+.plan-feature { color:var(--muted); font-size:10px; line-height:1.35; }
+.plan-feature:before { content:"✓"; margin-right:6px; color:var(--green); font-weight:800; }
+.plan-recommended { position:absolute; right:10px; bottom:10px; color:var(--green); font-size:8px; font-weight:800; letter-spacing:.7px; }
+.onboarding-notice { margin-top:15px; padding:12px 13px; border:1px solid var(--line); border-radius:13px; background:var(--paper); color:var(--ink); font-size:11px; line-height:1.55; }
+.onboarding-notice p { margin:4px 0 0; color:var(--muted); }
+.onboarding-options,.onboarding-level-list { display:grid; gap:10px; }
+.onboarding-option,.onboarding-level-option { display:flex; align-items:center; gap:13px; width:100%; min-height:61px; padding:12px 15px; border:1.5px solid var(--line); border-radius:15px; background:var(--paper); color:var(--ink); text-align:left; }
+.onboarding-option.selected,.onboarding-level-option.selected,.onboarding-age-option.selected { border-color:var(--green); background:var(--mint); }
+.option-symbol { display:grid; place-items:center; width:34px; height:34px; border-radius:11px; background:var(--blue-soft); color:var(--blue); font-size:20px; }
+.onboarding-option strong,.onboarding-level-option strong { flex:1; font-size:13px; }
+.option-check { margin-left:auto; color:var(--green); font-size:18px; font-weight:800; }
+.onboarding-field-label { display:block; margin:17px 0 7px; color:var(--ink); font-size:12px; font-weight:700; }
+.onboarding-field-label span { color:var(--muted); font-weight:400; }
+.onboarding-input { width:100%; min-height:47px; padding:0 13px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); font:inherit; font-size:13px; }
+.onboarding-age-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+.onboarding-age-option { min-height:48px; padding:9px 10px; border:1px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); font-size:11px; font-weight:700; }
+.onboarding-age-option span { color:var(--green); }
+.onboarding-level-option { min-height:68px; }
+.onboarding-level-option > span:first-child { display:grid; gap:4px; }
+.onboarding-level-option small { color:var(--muted); font-size:11px; }
+.onboarding-complete-icon { display:grid; place-items:center; width:58px; height:58px; margin:0 0 22px; border-radius:19px; background:var(--mint); color:var(--green); font-size:27px; font-weight:800; }
+.onboarding-summary { display:grid; gap:0; padding:4px 15px; border:1px solid var(--line); border-radius:15px; background:var(--paper); }
+.onboarding-summary div { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); }
+.onboarding-summary div:last-child { border-bottom:0; }
+.onboarding-summary span { color:var(--muted); font-size:11px; }
+.onboarding-summary strong { color:var(--ink); font-size:11px; text-align:right; }
+.settings-action { padding:7px 11px; border:1px solid var(--line); border-radius:9px; background:var(--paper); color:var(--blue); font-size:11px; font-weight:800; }
+body.dark .onboarding-screen { background:var(--canvas); }
+body.dark .onboarding-option,body.dark .onboarding-level-option,body.dark .onboarding-age-option,body.dark .plan-choice-card,body.dark .onboarding-input,body.dark .onboarding-notice,body.dark .onboarding-summary { background:var(--paper); color:var(--ink); }
+@media(max-width:380px){.onboarding-screen{padding-left:18px;padding-right:18px}.plan-choice-grid{gap:8px}.plan-choice-card{padding:12px 10px}.plan-price{font-size:24px}.plan-feature{font-size:9px}}

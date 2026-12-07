@@ -16,7 +16,7 @@ Object.assign(window.CONTENT,{
 <p>Un message WhatsApp n’apparaît jamais dans Messages, et inversement. Cherchez toujours dans <strong>les deux</strong>. Vous ne trouvez pas l’application ? Glissez le doigt du bas vers le haut sur l’écran d’accueil pour voir toutes vos applications.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> Messages utilise votre numéro de téléphone, WhatsApp utilise Internet. Un message écrit dans l’une n’arrive jamais dans l’autre.</p></div>`,
 '6':`<p><em>Vous étiez dans une application… et d’un coup, elle a disparu ! 😮</em></p>
-<p>Rassurez-vous : elle n’a presque jamais disparu. Elle s’est simplement mise <strong>en arrière-plan</strong>, comme un livre posé sur le coin de la table. ⏱ <strong>Durée : 2 minutes</strong></p>
+<p>Rassurez-vous : elle n’a presque jamais disparu. Elle s’est simplement mise <strong>sans être affichée à l’écran</strong>, comme un livre posé sur le coin de la table. ⏱ <strong>Durée : 2 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> retrouver une application que vous venez de quitter.</p></div>
 <h2>👣 Pas à pas</h2>
 <h3>🟦 Mon téléphone n’a pas de boutons en bas (navigation par gestes)</h3>
@@ -53,7 +53,7 @@ Object.assign(window.CONTENT,{
 <h3>🔎 Tout est agrandi, énorme</h3>
 <p>1️⃣ 🖐️ Le zoom d’accessibilité a été activé par erreur.<br>2️⃣ 👆 Touchez <strong>trois fois de suite, vite, avec un doigt</strong> sur l’écran : il revient à sa taille normale. Si ça ne marche pas, allez dans <strong>Paramètres › Accessibilité › Agrandissement</strong> et désactivez-le.<br>3️⃣ 🔤 Les textes sont simplement trop gros ? Voir la leçon 37.</p>
 <h3>🔄 L’écran est couché sur le côté</h3>
-<p>1️⃣ 📲 Redressez le téléphone.<br>2️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides</strong>, puis touchez <strong>« Rotation auto »</strong> pour la désactiver ou l’activer.</p>
+<p>1️⃣ 📲 Redressez le téléphone.<br>2️⃣ ⬇️ Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…)</strong>, puis touchez <strong>« Rotation auto »</strong> pour la désactiver ou l’activer.</p>
 <h3>📲 Je suis dans une autre application</h3>
 <p>1️⃣ 👀 Regardez le nom de l’application.<br>2️⃣ 🏠 Revenez à l’écran d’accueil.</p>
 <h3>🔄 Ça a changé après une mise à jour</h3>

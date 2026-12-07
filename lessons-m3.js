@@ -25,7 +25,7 @@ Object.assign(window.CONTENT,{
 <h2>🎮 À vous de jouer</h2>
 <p>Ouvrez une page sans information personnelle et faites une capture d’écran. Retrouvez-la dans l’album « Captures d’écran », puis essayez d’entourer un mot.</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Les deux boutons doivent être pressés <strong>presque au même moment</strong>, puis <strong>relâchés vite</strong>. Si le menu « Éteindre » apparaît, vous avez appuyé trop longtemps : recommencez plus brièvement. Sinon, ouvrez les réglages rapides (les boutons Wi-Fi, son, lampe torche…) (balayez depuis le haut) et cherchez un bouton <strong>Capture d’écran</strong>, selon les modèles.</p>
+<p>Les deux boutons doivent être pressés <strong>presque au même moment</strong>, puis <strong>relâchés vite</strong>. Si le menu « Éteindre » apparaît, vous avez appuyé trop longtemps : recommencez plus brièvement. Sinon, ouvrez les réglages rapides (les boutons Wi-Fi, son, lampe torche…) (les boutons Wi-Fi, son, lampe torche…) (balayez depuis le haut) et cherchez un bouton <strong>Capture d’écran</strong>, selon les modèles.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> une capture d’écran est une image de ce qui était affiché à l’instant T. Vérifiez qu’elle ne contient pas de données personnelles (code, numéro de carte) avant de la partager.</p></div>`,
 '10':`<p><em>Votre fille vous a envoyé une photo du goûter d’anniversaire… mais où est-elle passée ? 🕵️</em></p>
 <p>Tout dépend de <strong>l’application par laquelle elle est arrivée</strong>. Suivons la piste ensemble. ⏱ <strong>Durée : 4 minutes</strong></p>

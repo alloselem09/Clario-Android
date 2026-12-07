@@ -410,3 +410,5 @@ body.motion-none .confetti-piece,body.motion-none .gesture-glow{display:none!imp
 @media(prefers-reduced-motion:reduce){
   button:not(.switch):active,a.primary-btn:active,a.action-btn:active,a.next-card:active,a.lesson-link:active,a.nav-item:active,.catalogue-module .module-head:active,.step-nav-btn:active{transform:none!important}
 }
+
+button.switch:active{transform:scale(.94);filter:brightness(.97);transition:transform .07s ease,filter .07s ease}

@@ -255,7 +255,7 @@ function buildLessonSteps(content) {
 function lessonIntroScreen(lesson, content, steps) {
   setActiveTab("catalogue");
   const firstText = steps.introHtml || "";
-  const summary = steps.slice(1).map((step) => '<li><span class="lesson-agenda-dot"></span><span>'+escapeHTML(step.title)+'</span></li>').join("");
+  const summary = steps.map((step) => '<li><span class="lesson-agenda-dot"></span><span>'+escapeHTML(step.title)+'</span></li>').join("");
   const durationMatch = content.match(/Durée\s*:\s*([^<]+)/i);
   const duration = durationMatch ? durationMatch[1].replace(/<\/?strong>/g,"").trim() : "Quelques minutes";
   appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">MODULE 1</span></div>'+

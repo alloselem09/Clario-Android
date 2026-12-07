@@ -310,6 +310,31 @@ function lessonIntroScreen(lesson, content, steps) {
     location.hash = "#/"+encodeURIComponent(lesson.id)+"?start=1&step=0";
   });
 }
+function showLessonCelebration() {
+  const existing = document.getElementById("lessonCelebration");
+  if (existing) existing.remove();
+  const overlay = document.createElement("div");
+  overlay.id = "lessonCelebration";
+  overlay.className = "lesson-celebration";
+  overlay.setAttribute("role", "status");
+  overlay.setAttribute("aria-live", "polite");
+  overlay.innerHTML = '<div class="celebration-card"><span class="celebration-check">✓</span><strong>Bravo !</strong><span>Leçon terminée</span></div><div class="celebration-confetti" aria-hidden="true"></div>';
+  const confetti = overlay.querySelector(".celebration-confetti");
+  for (let i = 0; i < 30; i += 1) {
+    const piece = document.createElement("i");
+    piece.style.left = (3 + Math.random() * 94) + "%";
+    piece.style.setProperty("--confetti-x", ((Math.random() - 0.5) * 150) + "px");
+    piece.style.setProperty("--confetti-rotate", (Math.random() * 540 - 270) + "deg");
+    piece.style.animationDelay = (Math.random() * 180) + "ms";
+    piece.className = "confetti-piece confetti-" + (i % 5);
+    confetti.appendChild(piece);
+  }
+  document.body.appendChild(overlay);
+  window.setTimeout(() => {
+    overlay.classList.add("is-leaving");
+    window.setTimeout(() => overlay.remove(), 350);
+  }, 1850);
+}
 function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
   setActiveTab("catalogue");
   const current = Math.max(0, Math.min(stepIndex, steps.length - 1));
@@ -340,14 +365,16 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
   });
   const completeButton = document.getElementById("completeLesson");
   if (completeButton) completeButton.addEventListener("click", () => {
-    if (!state.done[lesson.id]) {
+    const completedNow = !state.done[lesson.id];
+    if (completedNow) {
       state.done[lesson.id] = true;
       saveState();
-      toast("Bravo ! Leçon terminée et progression enregistrée");
+      toast("Leçon terminée et progression enregistrée");
     } else {
       toast("Cette leçon est déjà terminée");
     }
     lessonStepScreen(lesson, steps, current, true, allLessonsIndex);
+    if (completedNow) showLessonCelebration();
   });
 }
 function lessonScreen(id, options = {}) {
@@ -375,9 +402,11 @@ function lessonScreen(id, options = {}) {
     (next ? '<a class="action-btn secondary" href="#/'+encodeURIComponent(next.id)+'">Passer à la leçon suivante <span>→</span></a>' : '<a class="action-btn secondary" href="#/progression">Voir ma progression</a>');
   document.getElementById("completeLesson").addEventListener("click", () => {
     state.done[lesson.id] = !state.done[lesson.id];
+    const completedNow = state.done[lesson.id];
     saveState();
     lessonScreen(lesson.id);
-    toast(state.done[lesson.id] ? "Leçon ajoutée à votre progression" : "Leçon retirée de votre progression");
+    toast(completedNow ? "Leçon ajoutée à votre progression" : "Leçon retirée de votre progression");
+    if (completedNow) showLessonCelebration();
   });
 }
 function settingsScreen() {

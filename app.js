@@ -204,20 +204,38 @@ function buildLessonSteps(content) {
   const flushSection = () => {
     if (!sectionTitle || !sectionNodes.length) return;
     if (/pas à pas/i.test(sectionTitle)) {
-      let stepNumber = 0;
-      let current = [];
-      const flushPas = () => {
-        if (!current.length) return;
-        stepNumber += 1;
-        addStep("Étape " + stepNumber, current, sectionTitle);
-        current = [];
-      };
-      sectionNodes.forEach((node) => {
-        if (node.tagName === "P" && current.length) flushPas();
-        current.push(node);
-        if (node.tagName === "DETAILS" || node.tagName === "UL" || node.tagName === "OL") flushPas();
-      });
-      flushPas();
+      const hasSubheadings = sectionNodes.some((node) => node.tagName === "H3");
+      if (hasSubheadings) {
+        let group = [];
+        let groupTitle = sectionTitle;
+        const flushGroup = () => {
+          if (group.length) addStep(groupTitle, group, sectionTitle);
+          group = [];
+        };
+        sectionNodes.forEach((node) => {
+          if (node.tagName === "H3") {
+            flushGroup();
+            groupTitle = node.textContent.trim() || sectionTitle;
+          }
+          group.push(node);
+        });
+        flushGroup();
+      } else {
+        let stepNumber = 0;
+        let current = [];
+        const flushPas = () => {
+          if (!current.length) return;
+          stepNumber += 1;
+          addStep("Étape " + stepNumber, current, sectionTitle);
+          current = [];
+        };
+        sectionNodes.forEach((node) => {
+          if (node.tagName === "P" && current.length) flushPas();
+          current.push(node);
+          if (node.tagName === "DETAILS" || node.tagName === "UL" || node.tagName === "OL") flushPas();
+        });
+        flushPas();
+      }
     } else {
       const headings = sectionNodes.filter((node) => node.tagName === "H3");
       if (!headings.length) {
@@ -328,7 +346,7 @@ function lessonScreen(id, options = {}) {
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
-  const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Mots de passe et connexion");
+  const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Messages et gestes essentiels");
   state.lastLesson = lesson.id;
   saveState();
   if (isGuidedModule) {

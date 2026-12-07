@@ -336,3 +336,34 @@ body.dark .step-next {background:linear-gradient(135deg,#315fce,#5279d6);color:#
  .lesson-step-footer {grid-template-columns:.9fr 1.1fr;}
  .step-nav-btn {font-size:11px;padding:9px 7px;}
 }
+
+/* Minimal animated gesture illustrations — lesson 0.1 only */
+.gesture-demo{display:flex;flex-direction:column;align-items:center;gap:7px;margin:14px auto 18px;padding:12px;border:1px solid rgba(120,140,165,.16);border-radius:19px;background:linear-gradient(145deg,#fff,#f1f5f9);overflow:hidden}
+.gesture-device{width:102px;height:120px;padding:5px;border:2px solid #cbd4df;border-radius:20px;background:#e8edf3;box-shadow:0 5px 16px #27364a12}
+.gesture-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:14px;background:#fbfcfe}
+.gesture-caption{font-size:10px;font-weight:700;color:#7b8795;text-align:center}
+.gesture-finger{position:absolute;z-index:5;left:50%;top:70%;width:12px;height:19px;border-radius:8px;background:#f5cfb5;border:1px solid #d6aa91;box-shadow:0 2px 4px #26364a30;transform:translate(-50%,-50%)}
+.gesture-finger:before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;border-radius:50%;background:#ffdfca;border:1px solid #d6aa91}
+.gesture-glow{position:absolute;z-index:4;left:50%;top:58%;width:15px;height:15px;border:1px solid #6688d0;border-radius:50%;transform:translate(-50%,-50%);animation:g-glow 1.8s ease-out infinite}
+@keyframes g-glow{0%{opacity:0;scale:.5}35%{opacity:.6}100%{opacity:0;scale:2.7}}
+.g-icon{position:absolute;top:35px;left:50%;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#6688d0;color:white;transform:translateX(-50%)}
+.gesture-hold .gesture-finger{animation:g-press 2.5s ease-in-out infinite}.g-menu{position:absolute;top:20px;left:12px;width:68px;padding:7px;border-radius:8px;background:white;box-shadow:0 4px 14px #26364a24;opacity:0;animation:g-menu 2.5s infinite}.g-menu i,.g-lines i,.g-notifs i{display:block;height:5px;margin:5px;border-radius:5px;background:#dce4ef}
+@keyframes g-press{0%,20%,100%{top:72%}40%,75%{top:58%}}@keyframes g-menu{0%,35%{opacity:0;translate:0 4px}50%,80%{opacity:1;translate:0 0}}
+.g-lines,.g-notifs{position:absolute;inset:15px 10px}.gesture-up .g-lines{animation:g-up 2.2s infinite}.gesture-up .gesture-finger{animation:g-fup 2.2s infinite}
+@keyframes g-up{0%,100%{translate:0 12px}55%{translate:0 -13px}}@keyframes g-fup{0%,100%{top:82%}55%{top:30%}}
+.g-notifs{inset:0 7px auto;height:70px;padding:6px;border-radius:0 0 9px 9px;background:#edf2f8;translate:0 -55px;animation:g-down 2.5s infinite}.gesture-down .gesture-finger{animation:g-fdown 2.5s infinite}
+@keyframes g-down{0%,20%,100%{translate:0 -55px}55%,80%{translate:0 0}}@keyframes g-fdown{0%,100%{top:15%}55%{top:65%}}
+.g-pages{position:absolute;inset:22px 10px;display:flex;gap:5px;animation:g-side 2.6s infinite}.g-pages i{flex:0 0 55px;display:grid;place-items:center;border-radius:8px;background:#e6edf8;color:#6583c5;font-style:normal}.gesture-side .gesture-finger{animation:g-fside 2.6s infinite}
+@keyframes g-side{0%,15%,100%{translate:0 0}55%,75%{translate:-40px 0}}@keyframes g-fside{0%,100%{left:75%}50%{left:25%}}
+.g-photo{position:absolute;inset:28px 20px;display:grid;place-items:center;border-radius:8px;background:#e7eef8;font-size:30px;animation:g-zoom 2.8s infinite}.gesture-pinch .gesture-finger{animation:g-pincha 2.8s infinite}.gesture-pinch .g-finger-two{position:absolute;z-index:5;left:62%;top:48%;width:12px;height:19px;border-radius:8px;background:#f5cfb5;border:1px solid #d6aa91;animation:g-pinchb 2.8s infinite}
+@keyframes g-zoom{0%,100%{scale:.75}50%{scale:1.25}}@keyframes g-pincha{0%,100%{left:40%;top:48%}50%{left:20%;top:40%}}@keyframes g-pinchb{0%,100%{left:60%;top:48%}50%{left:80%;top:58%}}
+.g-apps{position:absolute;inset:25px 15px 35px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.g-apps i{border-radius:8px;background:#e5ebf5}.g-homebar{position:absolute;bottom:6px;left:50%;width:28px;height:3px;border-radius:3px;background:#9ba8b7;translate:-50%}
+.gesture-home .gesture-finger{animation:g-home 2.4s infinite}@keyframes g-home{0%,100%{top:92%}55%{top:48%}}
+.g-page{position:absolute;inset:15px 10px 25px;border-radius:9px;background:#eaf0f8}.g-edge{position:absolute;left:0;top:8px;bottom:8px;width:3px;background:#7898dc;animation:g-edge 2.4s infinite}.gesture-back .gesture-finger{left:5%;top:50%;animation:g-back 2.4s infinite}@keyframes g-back{0%,100%{left:5%}55%{left:48%}}@keyframes g-edge{0%,100%{opacity:0}40%,70%{opacity:1}}
+.g-cards{position:absolute;inset:20px 8px;display:flex;align-items:center;justify-content:center;gap:4px}.g-cards i{width:25px;height:58px;border-radius:7px;background:#e5ebf5;border:1px solid #d4deed;animation:g-cards 2.5s infinite}.g-cards i:nth-child(2){height:75px;animation-delay:.12s}.g-cards i:nth-child(3){animation-delay:.24s}.gesture-recent .gesture-finger{animation:g-home 2.5s infinite}@keyframes g-cards{0%,25%{translate:0 12px;opacity:.4}55%,100%{translate:0 0;opacity:1}}
+.g-buttons{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:space-around;color:#8290a3;font-size:11px}.g-buttons i{font-style:normal;animation:g-button 3s infinite}.g-buttons i:nth-child(2){animation-delay:1s}.g-buttons i:nth-child(3){animation-delay:2s}@keyframes g-button{0%,20%,100%{background:transparent}8%,15%{background:#dce7fa;color:#4267b8}}
+.g-lock{position:absolute;top:20px;left:50%;translate:-50%;font-size:25px;color:#91a1b5}.g-print{position:absolute;top:48px;left:50%;translate:-50%;font-size:32px;color:#6487d2;animation:g-print 2.6s infinite}.g-check{position:absolute;top:50%;left:50%;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#69a889;color:white;opacity:0;translate:-50% -50%;animation:g-check 2.6s infinite}
+@keyframes g-print{0%,30%{opacity:.4;scale:.9}55%{opacity:1;scale:1.1}75%,100%{opacity:0}}@keyframes g-check{0%,55%{opacity:0;scale:.7}75%,90%{opacity:1;scale:1}100%{opacity:0}}
+.g-face{position:absolute;top:24px;left:50%;width:47px;height:58px;border:1.5px solid #91a9d2;border-radius:45%;translate:-50%;color:#7894c8;font-size:30px;text-align:center}.g-scan{position:absolute;left:22px;right:22px;top:23px;height:2px;background:#668bd6;box-shadow:0 0 7px #668bd6;animation:g-scan 2.5s infinite}.gesture-face .g-check{top:84px;animation-delay:.1s}@keyframes g-scan{0%,100%{top:24px;opacity:.1}50%{top:82px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.gesture-demo *,.gesture-demo *:before{animation:none!important}.gesture-demo .g-menu,.gesture-demo .g-notifs{opacity:1;translate:0 0}.gesture-demo .g-check{opacity:1}}
+body.dark .gesture-demo{background:linear-gradient(145deg,#202a36,#1b2430);border-color:#354252}body.dark .gesture-device{background:#344050;border-color:#526174}body.dark .gesture-screen{background:#202b39}body.dark .gesture-caption{color:#b0bdcd}

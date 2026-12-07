@@ -6,7 +6,7 @@ Object.assign(window.CONTENT,{
 <h3>🧪 Le test</h3>
 <p>1️⃣ 🧭 Ouvrez <strong>Chrome</strong>.<br>2️⃣ 🌐 Essayez un site connu, comme celui de votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.).</p>
 <h3>⚡ Le coup d’œil rapide</h3>
-<p>Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…)</strong>. Regardez les boutons <strong>Wi-Fi</strong>, <strong>Données mobiles</strong> et <strong>Mode avion</strong> : lesquels sont allumés ?</p>
+<p>Balayez depuis le haut de l’écran pour ouvrir les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…) (les boutons Wi-Fi, son, lampe torche…)</strong>. Regardez les boutons <strong>Wi-Fi</strong>, <strong>Données mobiles</strong> et <strong>Mode avion</strong> : lesquels sont allumés ?</p>
 <h3>🏠 Vous êtes chez vous (Wi-Fi)</h3>
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>, puis <strong>Réseau et Internet</strong> (sur Samsung : <strong>Connexions</strong>), puis <strong>Wi-Fi</strong>.<br>2️⃣ ✅ Sous le nom de votre réseau, le mot <strong>« Connecté »</strong> doit apparaître.</p>
 <h3>🚶 Vous êtes dehors (données mobiles)</h3>

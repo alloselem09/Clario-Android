@@ -386,3 +386,27 @@ body.dark .celebration-card{background:rgba(32,42,55,.96);border-color:#445165}
 body.dark .celebration-card strong{color:#f1f5fa}
 body.dark .celebration-card>span:last-child{color:#aab7c8}
 @media(prefers-reduced-motion:reduce){.lesson-celebration:before,.celebration-card,.confetti-piece{animation:none!important}.confetti-piece{display:none}.lesson-celebration{transition:none}}
+
+
+/* Tactile feedback: subtle press depth shared by interactive controls */
+button:not(.switch),a[href],[role="button"]{touch-action:manipulation}
+button:not(.switch):active,a.primary-btn:active,a.action-btn:active,a.next-card:active,a.lesson-link:active,a.nav-item:active,.catalogue-module .module-head:active,.step-nav-btn:active{
+  transform:translateY(2px) scale(.985);
+  filter:brightness(.985);
+  box-shadow:inset 0 2px 5px rgba(24,42,70,.12),0 2px 5px rgba(24,42,70,.05);
+  transition:transform .07s ease,filter .07s ease,box-shadow .07s ease;
+}
+body.motion-reduced button:not(.switch):active,body.motion-reduced a.primary-btn:active,body.motion-reduced a.action-btn:active,body.motion-reduced a.next-card:active,body.motion-reduced a.lesson-link:active,body.motion-reduced .nav-item:active,body.motion-reduced .catalogue-module .module-head:active,body.motion-reduced .step-nav-btn:active{
+  transform:translateY(1px);
+}
+body.motion-reduced .gesture-demo *,body.motion-reduced .gesture-demo *:before,
+body.motion-reduced .celebration-confetti .confetti-piece{animation:none!important}
+body.motion-reduced .confetti-piece{display:none!important}
+body.motion-reduced .lesson-celebration:before,body.motion-reduced .celebration-card{animation:none!important}
+body.motion-none *,body.motion-none *:before,body.motion-none *:after{
+  animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important;
+}
+body.motion-none .confetti-piece,body.motion-none .gesture-glow{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  button:not(.switch):active,a.primary-btn:active,a.action-btn:active,a.next-card:active,a.lesson-link:active,a.nav-item:active,.catalogue-module .module-head:active,.step-nav-btn:active{transform:none!important}
+}

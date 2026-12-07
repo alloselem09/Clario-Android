@@ -224,7 +224,12 @@ function buildLessonSteps(content) {
       let groupNodes = [];
       const flushGroup = () => {
         if (!groupNodes.length) return;
-        const individualNodes = groupNodes.flatMap(splitParagraph);
+        const mergedNodes = [];
+        groupNodes.forEach((node) => {
+          if (node.classList && node.classList.contains("gesture-demo") && mergedNodes.length) mergedNodes[mergedNodes.length - 1].appendChild(node.cloneNode(true));
+          else mergedNodes.push(node);
+        });
+        const individualNodes = mergedNodes.flatMap(splitParagraph);
         individualNodes.forEach((node) => {
           stepNumber += 1;
           addStep("Étape " + stepNumber, [node], groupTitle);

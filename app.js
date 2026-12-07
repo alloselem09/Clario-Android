@@ -493,26 +493,74 @@ function lessonScreen(id, options = {}) {
 }
 function settingsScreen() {
   setActiveTab("");
-  appRoot.innerHTML = '<p class="eyebrow">PERSONNALISATION</p><h1 class="page-title">Réglages</h1><p class="page-subtitle">Adaptez Clario à votre confort.</p>'+
-    '<section class="settings-card"><div class="settings-row"><div class="settings-label"><strong>Votre profil</strong><small>Téléphone : '+escapeHTML(state.phoneBrand === "samsung" ? "Samsung" : state.phoneBrand === "pixel" ? "Google Pixel" : (state.phoneOther || "Autre Android"))+' · Formule : '+(state.planChoice === "max" ? "Max (paiement à activer)" : "Free")+'</small></div><button id="editOnboarding" class="settings-action" type="button">Modifier</button></div></section>'+
-    '<section class="settings-card"><div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>'+
-    '<div class="settings-row"><div class="settings-label"><strong>Taille du texte des leçons</strong><small>Choisissez une lecture plus confortable.</small></div><select id="textSize" class="settings-select" aria-label="Taille du texte"><option value="normal" '+(!state.largeText ? "selected" : "")+'>Normale</option><option value="large" '+(state.largeText ? "selected" : "")+'>Grande</option></select></div>'+
-    '<div class="settings-row"><div class="settings-label"><strong>Effets sonores</strong><small>Un petit son discret à chaque pression.</small></div><button id="soundSwitch" class="switch" type="button" role="switch" aria-checked="'+state.soundEnabled+'" aria-label="Activer les effets sonores"><span></span></button></div>'+
-    '<div class="settings-row"><div class="settings-label"><strong>Animations</strong><small>Réglez les effets visuels des boutons et des leçons.</small></div><select id="motionLevel" class="settings-select" aria-label="Niveau des animations"><option value="all" '+(state.motion === "all" ? "selected" : "")+'>Toutes</option><option value="reduced" '+(state.motion === "reduced" ? "selected" : "")+'>Réduites</option><option value="none" '+(state.motion === "none" ? "selected" : "")+'>Aucune</option></select></div></section>'+
-    '<div class="section-head"><h2>À propos de Clario</h2></div><section class="settings-card"><div class="settings-row"><div class="settings-label"><strong>Votre bibliothèque</strong><small>'+allLessons.length+' leçons pour apprendre Android.</small></div></div><div class="settings-row"><div class="settings-label"><strong>Vos données</strong><small>Votre progression est enregistrée sur cet appareil.</small></div></div><div class="settings-row"><div class="settings-label"><strong>Version</strong><small>Clario — première interface mobile.</small></div></div></section>';
-  document.getElementById("editOnboarding").addEventListener("click", () => { onboardingScreen(1); });
-  document.getElementById("themeSwitch").addEventListener("click", () => {
-    state.dark = !state.dark; saveState(); setTheme(); settingsScreen();
+  const phone = state.phoneBrand === "samsung" ? "Samsung" : state.phoneBrand === "pixel" ? "Google Pixel" : (state.phoneOther || "Autre Android");
+  const plan = state.planChoice === "max" ? "Max (achat à activer)" : "Free";
+  appRoot.innerHTML = '<div class="settings-hero"><p class="eyebrow">VOTRE ESPACE</p><h1 class="page-title">Réglages</h1><p class="page-subtitle">Personnalisez Clario et gérez votre espace en toute simplicité.</p></div>' +
+    '<div class="settings-section-title">Mon compte</div><section class="settings-card">' +
+    '<div class="settings-row"><div class="settings-label"><strong>Mon profil</strong><small>'+escapeHTML(phone)+' · '+plan+'</small></div><button id="editOnboarding" class="settings-action" type="button">Modifier</button></div>' +
+    '<div class="settings-row"><div class="settings-label"><strong>Offre et abonnement</strong><small>Consulter les avantages Free et Max.</small></div><button id="openOffers" class="settings-action" type="button">Voir</button></div></section>' +
+    '<div class="settings-section-title">Confort et accessibilité</div><section class="settings-card">' +
+    '<div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>' +
+    '<div class="settings-row"><div class="settings-label"><strong>Taille du texte</strong><small>Rendre les leçons plus faciles à lire.</small></div><select id="textSize" class="settings-select" aria-label="Taille du texte"><option value="normal" '+(!state.largeText ? "selected" : "")+'>Normale</option><option value="large" '+(state.largeText ? "selected" : "")+'>Grande</option></select></div>' +
+    '<div class="settings-row"><div class="settings-label"><strong>Effets sonores</strong><small>Petit son discret lors des pressions.</small></div><button id="soundSwitch" class="switch" type="button" role="switch" aria-checked="'+state.soundEnabled+'" aria-label="Activer les effets sonores"><span></span></button></div>' +
+    '<div class="settings-row"><div class="settings-label"><strong>Animations</strong><small>Choisir la quantité de mouvements.</small></div><select id="motionLevel" class="settings-select" aria-label="Niveau des animations"><option value="all" '+(state.motion === "all" ? "selected" : "")+'>Toutes</option><option value="reduced" '+(state.motion === "reduced" ? "selected" : "")+'>Réduites</option><option value="none" '+(state.motion === "none" ? "selected" : "")+'>Aucune</option></select></div></section>' +
+    '<div class="settings-section-title">Mes données</div><section class="settings-card">' +
+    '<div class="settings-row"><div class="settings-label"><strong>Exporter ma progression</strong><small>Télécharger une copie de vos leçons terminées et préférences.</small></div><button id="exportData" class="settings-action" type="button">Exporter</button></div>' +
+    '<div class="settings-row"><div class="settings-label"><strong>Réinitialiser ma progression</strong><small>Effacer les leçons terminées sur cet appareil.</small></div><button id="resetProgress" class="settings-action settings-action-danger" type="button">Réinitialiser</button></div></section>' +
+    '<div class="settings-section-title">Informations et aide</div><section class="settings-card">' +
+    '<button class="settings-link-row" id="openTerms" type="button"><span><strong>Conditions générales de vente (CGV)</strong><small>Prix, achat, rétractation et garanties.</small></span><b>›</b></button>' +
+    '<button class="settings-link-row" id="openPrivacy" type="button"><span><strong>Confidentialité et données</strong><small>Comprendre où sont enregistrées vos informations.</small></span><b>›</b></button>' +
+    '<div class="settings-row"><div class="settings-label"><strong>À propos de Clario</strong><small>'+allLessons.length+' leçons · Version bêta · Progression conservée sur cet appareil.</small></div></div></section>' +
+    '<section class="settings-card settings-logout-card"><div class="settings-logout-copy"><strong>Quitter Clario</strong><small>Revenir à l’écran d’entrée. Votre progression restera enregistrée sur cet appareil.</small></div><button id="logoutBtn" class="settings-logout" type="button">Se déconnecter</button></section>' +
+    '<p class="settings-beta-note">Clario est actuellement en version bêta. Les paiements et la création de comptes ne sont pas encore activés.</p>';
+
+  document.getElementById("editOnboarding").addEventListener("click", () => { onboardingScreen(2); });
+  document.getElementById("openOffers").addEventListener("click", () => { location.hash = "#/offres"; });
+  document.getElementById("themeSwitch").addEventListener("click", () => { state.dark = !state.dark; saveState(); setTheme(); settingsScreen(); });
+  document.getElementById("textSize").addEventListener("change", (event) => { state.largeText = event.target.value === "large"; saveState(); setTheme(); });
+  document.getElementById("soundSwitch").addEventListener("click", () => { state.soundEnabled = !state.soundEnabled; saveState(); settingsScreen(); });
+  document.getElementById("motionLevel").addEventListener("change", (event) => { state.motion = event.target.value; saveState(); setTheme(); });
+  document.getElementById("openTerms").addEventListener("click", () => { location.hash = "#/cgv"; });
+  document.getElementById("openPrivacy").addEventListener("click", () => { location.hash = "#/confidentialite"; });
+  document.getElementById("exportData").addEventListener("click", () => {
+    const payload = { app: "Clario", exportedAt: new Date().toISOString(), progress: state.done, preferences: { dark: state.dark, largeText: state.largeText, soundEnabled: state.soundEnabled, motion: state.motion }, profile: { planChoice: state.planChoice, phoneBrand: state.phoneBrand, experience: state.experience } };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a"); link.href = url; link.download = "clario-mes-donnees.json"; link.click();
+    URL.revokeObjectURL(url);
+    toast("Votre copie est prête.");
   });
-  document.getElementById("textSize").addEventListener("change", (event) => {
-    state.largeText = event.target.value === "large"; saveState(); setTheme();
+  document.getElementById("resetProgress").addEventListener("click", () => {
+    if (!window.confirm("Effacer toutes les leçons terminées ? Cette action ne peut pas être annulée.")) return;
+    state.done = {}; state.lastLesson = null; saveState(); settingsScreen(); toast("Votre progression a été réinitialisée.");
   });
-  document.getElementById("soundSwitch").addEventListener("click", () => {
-    state.soundEnabled = !state.soundEnabled; saveState(); settingsScreen();
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    if (!window.confirm("Revenir à l’écran d’entrée de Clario ? Votre progression et vos réglages seront conservés sur cet appareil.")) return;
+    state.onboardingCompleted = false; saveState(); onboardingScreen(0);
   });
-  document.getElementById("motionLevel").addEventListener("change", (event) => {
-    state.motion = event.target.value; saveState(); setTheme();
-  });
+}
+
+function offersScreen() {
+  setActiveTab("");
+  const free = state.planChoice !== "max";
+  appRoot.innerHTML = '<div class="settings-subpage"><button class="settings-back" id="backSettings" type="button">← Réglages</button><p class="eyebrow">VOTRE FORMULE CLARIO</p><h1 class="page-title">Offre et abonnement</h1><p class="page-subtitle">Choisissez l’accès qui vous convient. Vous pourrez changer d’avis plus tard.</p>' +
+    '<div class="offer-card '+(free ? "offer-selected" : "")+'"><div class="offer-card-head"><strong>Free</strong><span class="offer-price">0 €</span></div><p>Pour découvrir Clario gratuitement.</p><ul><li>20 leçons gratuites</li><li>Publicités prévues après la bêta</li><li>Progression enregistrée sur cet appareil</li></ul><button id="chooseFree" class="settings-action" type="button">'+(free ? "Formule actuelle" : "Choisir Free")+'</button></div>' +
+    '<div class="offer-card offer-max '+(!free ? "offer-selected" : "")+'"><div class="offer-card-head"><strong>Max</strong><span class="offer-price">4 € <small>une seule fois</small></span></div><p>Pour accéder à toute la bibliothèque.</p><ul><li>Toutes les leçons</li><li>Sans publicité</li><li>Un seul paiement, pas de renouvellement</li></ul><button id="chooseMax" class="primary-btn offer-buy" type="button">Max bientôt disponible</button></div>' +
+    '<p class="offer-beta-note">Important : le paiement Google Play n’est pas encore connecté dans cette bêta. Le choix de Max ne déclenche aucun paiement et ne débloque pas les leçons payantes. Le prix prévu est un achat unique de 4 €, pas un abonnement récurrent.</p></div>';
+  document.getElementById("backSettings").addEventListener("click", () => { location.hash = "#/reglages"; });
+  document.getElementById("chooseFree").addEventListener("click", () => { state.planChoice = "free"; saveState(); offersScreen(); toast("Formule Free sélectionnée."); });
+  document.getElementById("chooseMax").addEventListener("click", () => toast("L’achat Max sera activé après l’intégration de Google Play."));
+}
+
+function legalScreen(kind) {
+  setActiveTab("");
+  const privacy = kind === "privacy";
+  if (privacy) {
+    appRoot.innerHTML = '<div class="settings-subpage"><button class="settings-back" id="legalBack" type="button">← Réglages</button><p class="eyebrow">INFORMATIONS</p><h1 class="page-title">Confidentialité et données</h1><p class="page-subtitle">Voici comment fonctionne cette version bêta de Clario.</p><article class="legal-document"><h2>Enregistrement sur cet appareil</h2><p>Votre progression, vos préférences et les réponses facultatives du profil sont enregistrées dans le stockage local de votre navigateur sur cet appareil.</p><h2>Pas de compte en ligne dans la bêta</h2><p>Cette version ne propose pas encore de création de compte ni de synchronisation entre plusieurs appareils. La fonction « Se déconnecter » vous ramène à l’écran d’entrée sans effacer vos données locales.</p><h2>Effacer vos informations</h2><p>Vous pouvez réinitialiser votre progression depuis les réglages. Pour supprimer également les préférences et le profil, effacez les données du site Clario dans les réglages du navigateur. Une future version devra proposer une politique de confidentialité complète avant toute collecte supplémentaire.</p><h2>Publicités et paiements</h2><p>Les publicités et les paiements Google Play ne sont pas activés dans cette bêta.</p><p class="legal-draft-warning">Information bêta : cette page décrit le fonctionnement actuel de l’application et ne remplace pas une politique de confidentialité validée juridiquement.</p></article></div>';
+  } else {
+    appRoot.innerHTML = '<div class="settings-subpage"><button class="settings-back" id="legalBack" type="button">← Réglages</button><p class="eyebrow">DOCUMENT CONTRACTUEL — PROJET</p><h1 class="page-title">Conditions générales de vente</h1><p class="page-subtitle">Projet de CGV pour la future offre Clario Max.</p><article class="legal-document"><p class="legal-draft-warning"><strong>Version bêta — CGV non définitives.</strong> Aucun achat n’est actuellement proposé dans cette version. Avant l’ouverture des paiements, l’éditeur devra compléter les mentions entre crochets, faire vérifier ce document et afficher les conditions finales avant toute commande.</p><h2>1. Éditeur et contact</h2><p>Éditeur : [nom ou dénomination légale de l’éditeur]. Adresse : [adresse postale complète]. E-mail : [adresse de contact]. Identifiant légal (SIREN/SIRET, le cas échéant) : [à compléter]. Hébergeur : [nom et coordonnées de l’hébergeur].</p><h2>2. Objet du service</h2><p>Clario est une application pédagogique destinée à aider les utilisateurs à mieux utiliser un téléphone Android, grâce à des leçons et des explications guidées. Les présentes conditions encadreront les achats proposés dans l’application.</p><h2>3. Offres et prix prévus</h2><p>Free : accès gratuit à 20 leçons. Des publicités pourront être ajoutées ultérieurement, après information des utilisateurs.</p><p>Max : prix envisagé de 4 € TTC, payé une seule fois, pour accéder à toutes les leçons et utiliser Clario sans publicité. Il ne s’agit pas d’un abonnement récurrent : aucun renouvellement automatique n’est prévu dans le modèle actuel. Le prix et les caractéristiques définitifs seront confirmés avant l’achat.</p><h2>4. Commande et paiement</h2><p>Dans la future application Android, le paiement sera proposé via Google Play. La commande ne sera validée qu’après confirmation par le système de paiement. La simple sélection de Max dans la bêta ne constitue pas un achat et ne donne pas droit à l’accès complet.</p><h2>5. Accès au contenu numérique</h2><p>Après confirmation de l’achat, l’accès Max sera activé sur le compte ou l’appareil prévu par les conditions de Google Play. L’utilisateur devra disposer d’un appareil Android compatible et d’une connexion internet pour les fonctions qui le nécessitent. Les fonctionnalités disponibles pourront évoluer, sans supprimer les droits légaux du consommateur.</p><h2>6. Droit de rétractation</h2><p>Pour un achat à distance, le consommateur bénéficie en principe d’un délai légal de 14 jours, sous réserve des exceptions prévues par la loi. Pour un contenu numérique fourni sans support matériel, une exception peut s’appliquer uniquement si les conditions légales sont réunies, notamment le consentement exprès préalable au commencement de l’exécution et la reconnaissance expresse de la perte du droit de rétractation. Les modalités précises seront présentées avant tout achat.</p><h2>7. Garanties légales</h2><p>Les garanties légales applicables aux contenus et services numériques restent dues conformément au droit de la consommation. Aucune clause des présentes conditions ne vise à limiter les droits impératifs du consommateur.</p><h2>8. Assistance et réclamations</h2><p>Contact : [adresse e-mail de support à compléter]. Les modalités de traitement des réclamations et les coordonnées du médiateur de la consommation compétent devront être ajoutées avant la commercialisation.</p><h2>9. Données personnelles</h2><p>Les informations relatives aux données personnelles seront détaillées dans une politique de confidentialité distincte, accessible avant tout achat et avant toute collecte concernée.</p><h2>10. Droit applicable et litiges</h2><p>Les présentes conditions seront soumises au droit français, sous réserve des règles impératives protégeant les consommateurs. Le consommateur pourra recourir gratuitement à un médiateur de la consommation après une réclamation préalable, selon les modalités qui seront indiquées ici.</p><p class="legal-draft-warning">À compléter avant publication : identité juridique, adresse, contact, hébergeur, médiateur, politique de confidentialité, modalités définitives de paiement et de rétractation. Ce projet ne doit pas être présenté comme des CGV finalisées.</p></article></div>';
+  }
+  document.getElementById("legalBack").addEventListener("click", () => { location.hash = "#/reglages"; });
 }
 
 let onboardingStep = 0;
@@ -569,6 +617,9 @@ function route() {
   if (raw === "catalogue") { catalogueScreen(); return; }
   if (raw === "progression") { progressionScreen(); return; }
   if (raw === "reglages") { settingsScreen(); return; }
+  if (raw === "offres") { offersScreen(); return; }
+  if (raw === "cgv") { legalScreen("terms"); return; }
+  if (raw === "confidentialite") { legalScreen("privacy"); return; }
   if (raw === "deblocage") { const params = new URLSearchParams(rawQuery); unlockScreen(params.get("id") || ""); return; }
   const params = new URLSearchParams(rawQuery);
   lessonScreen(raw, { start: params.get("start") === "1", step: params.get("step") || 0 });

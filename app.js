@@ -350,7 +350,7 @@ function lessonScreen(id, options = {}) {
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
-  const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Messages et gestes essentiels") || String(lesson.module).includes("Photos et partage") || String(lesson.module).includes("Appels et sonnerie") || String(lesson.module).includes("E-mails et documents") || String(lesson.module).includes("Sécurité et prévention des arnaques");
+  const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Messages et gestes essentiels") || String(lesson.module).includes("Photos et partage") || String(lesson.module).includes("Appels et sonnerie") || String(lesson.module).includes("E-mails et documents") || String(lesson.module).includes("Sécurité et prévention des arnaques") || String(lesson.module).includes("Internet et Wi-Fi");
   state.lastLesson = lesson.id;
   saveState();
   if (isGuidedModule) {

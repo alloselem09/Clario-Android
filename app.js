@@ -185,15 +185,122 @@ function progressionScreen() {
     '<div class="overview-grid"><div class="overview-card"><strong>'+count+'</strong><small>Leçons terminées</small></div><div class="overview-card"><strong>'+Math.max(0,allLessons.length-count)+'</strong><small>Leçons à découvrir</small></div></div>'+
     '<div class="section-head"><h2>Votre avancement par thème</h2></div>'+rows;
 }
-function lessonScreen(id) {
+function buildLessonSteps(content) {
+  const parsed = new DOMParser().parseFromString(content, "text/html");
+  const steps = [];
+  let sectionTitle = "Pour commencer";
+  let sectionNodes = [];
+  const pushStep = (title, nodes) => {
+    if (!nodes.length) return;
+    const wrapper = document.createElement("div");
+    nodes.forEach((node) => wrapper.appendChild(node.cloneNode(true)));
+    steps.push({ title, html: wrapper.innerHTML });
+  };
+  const flushSection = () => {
+    if (!sectionNodes.length) return;
+    if (/pas à pas/i.test(sectionTitle)) {
+      let group = [];
+      sectionNodes.forEach((node) => {
+        if (node.tagName === "H3") {
+          if (group.length) pushStep(sectionTitle, group);
+          group = [node];
+        } else {
+          group.push(node);
+          if (node.tagName === "P" || node.tagName === "UL" || node.tagName === "OL" || node.tagName === "DETAILS") {
+            pushStep(sectionTitle, group);
+            group = [];
+          }
+        }
+      });
+      if (group.length) pushStep(sectionTitle, group);
+    } else {
+      pushStep(sectionTitle, sectionNodes);
+    }
+    sectionNodes = [];
+  };
+  Array.from(parsed.body.children).forEach((node) => {
+    if (node.tagName === "H2") {
+      flushSection();
+      sectionTitle = node.textContent.trim();
+    } else {
+      sectionNodes.push(node);
+    }
+  });
+  flushSection();
+  return steps;
+}
+function lessonIntroScreen(lesson, content, steps) {
+  setActiveTab("catalogue");
+  const firstText = steps[0] ? steps[0].html : "";
+  const summary = steps.slice(1).map((step) => '<li><span class="lesson-agenda-dot"></span><span>'+escapeHTML(step.title)+'</span></li>').join("");
+  const durationMatch = content.match(/Durée\s*:\s*([^<]+)/i);
+  const duration = durationMatch ? durationMatch[1].replace(/<\/?strong>/g,"").trim() : "Quelques minutes";
+  appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">MODULE 1</span></div>'+
+    '<section class="lesson-welcome-card"><span class="lesson-welcome-kicker">VOTRE NOUVELLE LEÇON</span><div class="lesson-welcome-symbol">✦</div><h1 class="lesson-title">'+escapeHTML(lesson.title)+'</h1><p class="lesson-welcome-description">Une explication simple, en petites étapes. Prenez votre temps : vous pourrez revenir en arrière à tout moment.</p><div class="lesson-meta-pills"><span>◷ '+escapeHTML(duration)+'</span><span>▤ '+steps.length+' étapes</span></div></section>'+
+    '<section class="lesson-preview-card"><p class="eyebrow">CE QUE VOUS ALLEZ APPRENDRE</p><ul class="lesson-agenda">'+summary+'</ul></section>'+
+    (firstText ? '<section class="lesson-first-look"><p class="eyebrow">AVANT DE COMMENCER</p><div class="lesson-content">'+firstText+'</div></section>' : '')+
+    '<button id="startLesson" class="action-btn lesson-start-btn" type="button">Commencer la leçon <span>→</span></button>';
+  document.getElementById("startLesson").addEventListener("click", () => {
+    location.hash = "#/"+encodeURIComponent(lesson.id)+"?start=1&step=0";
+  });
+}
+function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
+  setActiveTab("catalogue");
+  const current = Math.max(0, Math.min(stepIndex, steps.length - 1));
+  const step = steps[current];
+  const percent = Math.round(((current + 1) / steps.length) * 100);
+  const isLast = current === steps.length - 1;
+  const previous = current > 0
+    ? '<button id="previousStep" class="step-nav-btn step-previous" type="button">← Précédent</button>'
+    : '<a class="step-nav-btn step-previous" href="#/'+encodeURIComponent(lesson.id)+'">Quitter la leçon</a>';
+  const next = !isLast
+    ? '<button id="nextStep" class="step-nav-btn step-next" type="button">Suivant <span>→</span></button>'
+    : '<button id="completeLesson" class="step-nav-btn step-next" type="button">'+(isDone ? "Leçon terminée ✓" : "Terminer la leçon ✓")+'</button>';
+  const progressDots = steps.map((_, i) => '<span class="lesson-step-dot '+(i < current ? "passed" : "")+' '+(i === current ? "current" : "")+'"></span>').join("");
+  appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">MODULE 1 · LEÇON '+escapeHTML(lesson.id)+'</span></div>'+
+    '<section class="lesson-step-header"><div class="lesson-step-count"><span>ÉTAPE '+(current+1)+' SUR '+steps.length+'</span><strong>'+percent+' %</strong></div><div class="lesson-step-track"><span style="width:'+percent+'%"></span></div><div class="lesson-step-dots">'+progressDots+'</div></section>'+
+    '<section class="lesson-step-card"><p class="eyebrow">'+escapeHTML(step.title)+'</p><article class="lesson-content">'+step.html+'</article></section>'+
+    '<div class="lesson-step-footer">'+previous+next+'</div>'+
+    (isLast && allLessons[allLessonsIndex + 1] ? '<a class="lesson-next-course" href="#/'+encodeURIComponent(allLessons[allLessonsIndex + 1].id)+'">Passer à la leçon suivante <span>→</span></a>' : (isLast ? '<a class="lesson-next-course" href="#/progression">Voir ma progression →</a>' : ''));
+  const previousButton = document.getElementById("previousStep");
+  if (previousButton) previousButton.addEventListener("click", () => {
+    location.hash = "#/"+encodeURIComponent(lesson.id)+"?start=1&step="+(current-1);
+  });
+  const nextButton = document.getElementById("nextStep");
+  if (nextButton) nextButton.addEventListener("click", () => {
+    location.hash = "#/"+encodeURIComponent(lesson.id)+"?start=1&step="+(current+1);
+  });
+  const completeButton = document.getElementById("completeLesson");
+  if (completeButton) completeButton.addEventListener("click", () => {
+    if (!state.done[lesson.id]) {
+      state.done[lesson.id] = true;
+      saveState();
+      toast("Bravo ! Leçon terminée et progression enregistrée");
+    } else {
+      toast("Cette leçon est déjà terminée");
+    }
+    lessonStepScreen(lesson, steps, current, true, allLessonsIndex);
+  });
+}
+function lessonScreen(id, options = {}) {
   const index = allLessons.findIndex((lesson) => lesson.id === String(id));
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
-  const isDone = Boolean(state.done[lesson.id]);
-  const next = allLessons[index + 1];
+  const isModuleOne = modules.findIndex((module) => module.n === lesson.module) === 1;
   state.lastLesson = lesson.id;
   saveState();
+  if (isModuleOne) {
+    const steps = buildLessonSteps(content);
+    if (!options.start) {
+      lessonIntroScreen(lesson, content, steps);
+      return;
+    }
+    lessonStepScreen(lesson, steps, Number(options.step || 0), Boolean(state.done[lesson.id]), index);
+    return;
+  }
+  const isDone = Boolean(state.done[lesson.id]);
+  const next = allLessons[index + 1];
   setActiveTab("catalogue");
   appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">LEÇON '+escapeHTML(lesson.id)+'</span></div><p class="eyebrow">'+escapeHTML(moduleTitle(lesson.module))+'</p><h1 class="lesson-title">'+escapeHTML(lesson.title)+'</h1><article class="lesson-content">'+content+'</article>'+
     '<button id="completeLesson" class="action-btn '+(isDone ? "completed" : "")+'" type="button">'+(isDone ? icon("check") : "")+(isDone ? "Leçon terminée — modifier" : "Marquer comme terminée")+'</button>'+
@@ -219,12 +326,15 @@ function settingsScreen() {
   });
 }
 function route() {
-  const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
+  const hashValue = location.hash.replace(/^#\/?/, "");
+  const [rawPath, rawQuery = ""] = hashValue.split("?");
+  const raw = decodeURIComponent(rawPath);
   if (!raw) { homeScreen(); return; }
   if (raw === "catalogue") { catalogueScreen(); return; }
   if (raw === "progression") { progressionScreen(); return; }
   if (raw === "reglages") { settingsScreen(); return; }
-  lessonScreen(raw);
+  const params = new URLSearchParams(rawQuery);
+  lessonScreen(raw, { start: params.get("start") === "1", step: params.get("step") || 0 });
 }
 document.getElementById("profileBtn").addEventListener("click", () => { location.hash = "#/reglages"; });
 document.querySelectorAll(".nav-icon[data-icon]").forEach((element) => { element.innerHTML = icon(element.dataset.icon); });

@@ -95,7 +95,7 @@ function moduleCard(module, index, mode) {
   const progress = moduleProgress(module);
   const title = moduleTitle(module.n);
   if (mode === "home") {
-    return '<article class="module-card"><a class="module-head" href="#/catalogue?module='+index+'"><span class="module-head-row"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-count">'+progress.count+'/'+progress.total+'</span></span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.percent+' % terminé</small><span class="module-progress"><span style="width:'+progress.percent+'%"></span></span></span></a></article>';
+    return '<article class="module-card"><a class="module-head" href="#/catalogue"><span class="module-head-row"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-count">'+progress.count+'/'+progress.total+'</span></span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.percent+' % terminé</small><span class="module-progress"><span style="width:'+progress.percent+'%"></span></span></span></a></article>';
   }
   const lessons = module.l || [];
   return '<section class="catalogue-module"><button class="module-head" type="button" aria-expanded="false"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.count+' sur '+progress.total+' leçons terminées</small></span><span class="chevron">＋</span></button><div class="lesson-list" hidden>'+lessons.map((lesson) => {

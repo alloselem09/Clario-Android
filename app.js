@@ -98,10 +98,10 @@ function moduleCard(module, index, mode) {
     return '<article class="module-card"><a class="module-head" href="#/catalogue"><span class="module-head-row"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-count">'+progress.count+'/'+progress.total+'</span></span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.percent+' % terminé</small><span class="module-progress"><span style="width:'+progress.percent+'%"></span></span></span></a></article>';
   }
   const lessons = module.l || [];
-  return '<section class="catalogue-module"><button class="module-head" type="button" aria-expanded="false"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.count+' sur '+progress.total+' leçons terminées</small></span><span class="chevron">＋</span></button><div class="lesson-list" hidden>'+lessons.map((lesson) => {
+  return '<section class="catalogue-module"><button class="module-head" type="button" aria-expanded="false"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.count+' / '+progress.total+' leçons terminées</small><span class="catalogue-progress"><span style="width:'+progress.percent+'%"></span></span></span><span class="module-open"><span class="chevron">+</span><small>Voir</small></span></button><div class="lesson-list" hidden>'+lessons.map((lesson, lessonIndex) => {
     const id = String(lesson[0]);
     const done = Boolean(state.done[id]);
-    return '<a class="lesson-link '+(done ? "done" : "")+'" href="#/'+encodeURIComponent(id)+'"><span class="lesson-dot">'+(done ? icon("check") : "")+'</span><span class="lesson-name">'+escapeHTML(lesson[1])+'</span><span class="lesson-check">›</span></a>';
+    return '<a class="lesson-link '+(done ? "done" : "")+'" href="#/'+encodeURIComponent(id)+'"><span class="lesson-index">'+String(lessonIndex + 1).padStart(2,"0")+'</span><span class="lesson-name">'+escapeHTML(lesson[1])+'<small>'+(done ? "Terminée" : "À découvrir")+'</small></span><span class="lesson-status">'+(done ? icon("check") : "→")+'</span></a>';
   }).join("")+'</div></section>';
 }
 function homeScreen() {
@@ -124,7 +124,7 @@ function bindAccordions() {
       const opening = list.hidden;
       list.hidden = !opening;
       button.setAttribute("aria-expanded", String(opening));
-      button.querySelector(".chevron").textContent = opening ? "−" : "＋";
+      button.querySelector(".chevron").textContent = opening ? "−" : "+";
     });
   });
 }
@@ -136,9 +136,9 @@ function catalogueScreen(query = "", openModule = null) {
       (module.l || []).some((lesson) => String(lesson[1]).toLocaleLowerCase("fr").includes(normalized));
   });
   const html = visible.map(({ module, index }) => moduleCard(module, index, "catalogue")).join("");
-  appRoot.innerHTML = '<p class="eyebrow">LA BIBLIOTHÈQUE CLARIO</p><h1 class="page-title">Toutes les leçons</h1><p class="page-subtitle">Choisissez un thème ou recherchez directement ce que vous souhaitez apprendre.</p>'+
-    '<div class="search-wrap"><span class="search-icon">'+icon("search")+'</span><input id="lessonSearch" type="search" value="'+escapeHTML(query)+'" placeholder="Ex. : envoyer une photo…" autocomplete="off" aria-label="Rechercher une leçon"></div>'+
-    '<p class="catalogue-meta">'+allLessons.length+' leçons réparties en '+modules.length+' thèmes</p><div class="catalogue-list" id="catalogueList">'+(html || '<div class="empty-state">Aucune leçon ne correspond à votre recherche.<br>Essayez un autre mot.</div>')+'</div>';
+  appRoot.innerHTML = '<div class="catalogue-heading"><p class="eyebrow">VOTRE BIBLIOTHÈQUE</p><h1 class="page-title">Les leçons</h1><p class="page-subtitle">Choisissez un thème, puis une leçon. Vous pouvez avancer à votre rythme.</p></div>'+
+    '<div class="catalogue-search"><span class="search-icon">'+icon("search")+'</span><input id="lessonSearch" type="search" value="'+escapeHTML(query)+'" placeholder="Rechercher une leçon…" autocomplete="off" aria-label="Rechercher une leçon"></div>'+
+    '<div class="catalogue-summary"><strong>'+allLessons.length+' leçons</strong><span>'+modules.length+' thèmes à explorer</span></div><div class="catalogue-list" id="catalogueList">'+(html || '<div class="empty-state">Aucune leçon ne correspond à votre recherche.<br>Essayez un autre mot.</div>')+'</div>';
   bindAccordions();
   if (openModule !== null) {
     const cards = document.querySelectorAll(".catalogue-module");
@@ -150,6 +150,17 @@ function catalogueScreen(query = "", openModule = null) {
       button.setAttribute("aria-expanded", "true");
       button.querySelector(".chevron").textContent = "−";
     }
+  } else if (!normalized && document.querySelector(".catalogue-module")) {
+    const first = document.querySelector(".catalogue-module .module-head");
+    first.nextElementSibling.hidden = false;
+    first.setAttribute("aria-expanded", "true");
+    first.querySelector(".chevron").textContent = "−";
+  } else if (normalized) {
+    document.querySelectorAll(".catalogue-module .module-head").forEach((button) => {
+      button.nextElementSibling.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      button.querySelector(".chevron").textContent = "−";
+    });
   }
   const search = document.getElementById("lessonSearch");
   search.addEventListener("input", () => {

@@ -188,57 +188,73 @@ function progressionScreen() {
 function buildLessonSteps(content) {
   const parsed = new DOMParser().parseFromString(content, "text/html");
   const steps = [];
-  let sectionTitle = "Pour commencer";
+  const introNodes = [];
+  let sectionTitle = "";
   let sectionNodes = [];
-  const pushStep = (title, nodes) => {
-    if (!nodes.length) return;
+  let foundFirstHeading = false;
+
+  const htmlOf = (nodes) => {
     const wrapper = document.createElement("div");
     nodes.forEach((node) => wrapper.appendChild(node.cloneNode(true)));
-    steps.push({ title, html: wrapper.innerHTML });
+    return wrapper.innerHTML;
+  };
+  const shortLabel = (node, fallback) => {
+    const strong = node.querySelector("strong")?.textContent?.trim();
+    const text = node.textContent.trim().replace(/^\d+\s*/, "");
+    const label = strong || text || fallback;
+    return label.length > 58 ? label.slice(0, 55).trim() + "…" : label;
+  };
+  const addStep = (title, nodes) => {
+    if (nodes.length) steps.push({ title, html: htmlOf(nodes) });
   };
   const flushSection = () => {
-    if (!sectionNodes.length) return;
+    if (!sectionTitle || !sectionNodes.length) return;
     if (/pas à pas/i.test(sectionTitle)) {
       let group = [];
+      let groupTitle = sectionTitle;
+      const flushGroup = () => {
+        if (group.length) addStep(groupTitle, group);
+        group = [];
+      };
       sectionNodes.forEach((node) => {
         if (node.tagName === "H3") {
-          if (group.length) pushStep(sectionTitle, group);
+          flushGroup();
+          groupTitle = node.textContent.trim() || sectionTitle;
           group = [node];
-        } else {
-          group.push(node);
-          if (node.tagName === "P" || node.tagName === "UL" || node.tagName === "OL" || node.tagName === "DETAILS") {
-            let label = sectionTitle;
-            if (/pas à pas/i.test(sectionTitle)) {
-              const strongText = node.querySelector("strong")?.textContent?.trim();
-              const plainText = node.textContent.trim().replace(/^\d+\s*/, "");
-              label = strongText || plainText || sectionTitle;
-              if (label.length > 58) label = label.slice(0, 55).trim() + "…";
-            }
-            pushStep(label, group);
-            group = [];
-          }
+          return;
+        }
+        group.push(node);
+        if (["P", "UL", "OL", "DETAILS"].includes(node.tagName)) {
+          const label = node.tagName === "P" ? shortLabel(node, groupTitle) : groupTitle;
+          addStep(label, group);
+          group = [];
         }
       });
-      if (group.length) pushStep(sectionTitle, group);
+      flushGroup();
     } else {
-      pushStep(sectionTitle, sectionNodes);
+      addStep(sectionTitle, sectionNodes);
     }
     sectionNodes = [];
   };
+
   Array.from(parsed.body.children).forEach((node) => {
     if (node.tagName === "H2") {
-      flushSection();
+      if (!foundFirstHeading) foundFirstHeading = true;
+      else flushSection();
       sectionTitle = node.textContent.trim();
-    } else {
+    } else if (foundFirstHeading) {
       sectionNodes.push(node);
+    } else {
+      introNodes.push(node);
     }
   });
   flushSection();
+  steps.introHtml = htmlOf(introNodes);
   return steps;
 }
 function lessonIntroScreen(lesson, content, steps) {
   setActiveTab("catalogue");
-  const firstText = steps[0] ? steps[0].html : "";
+  const firstText = steps.introHtml || "";
   const summary = steps.slice(1).map((step) => '<li><span class="lesson-agenda-dot"></span><span>'+escapeHTML(step.title)+'</span></li>').join("");
   const durationMatch = content.match(/Durée\s*:\s*([^<]+)/i);
   const duration = durationMatch ? durationMatch[1].replace(/<\/?strong>/g,"").trim() : "Quelques minutes";
@@ -294,7 +310,7 @@ function lessonScreen(id, options = {}) {
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
-  const isModuleOne = modules.findIndex((module) => module.n === lesson.module) === 1;
+  const isModuleOne = String(lesson.module).includes("Mots de passe et connexion");
   state.lastLesson = lesson.id;
   saveState();
   if (isModuleOne) {

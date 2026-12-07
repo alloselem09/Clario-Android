@@ -203,34 +203,51 @@ function buildLessonSteps(content) {
   };
   const flushSection = () => {
     if (!sectionTitle || !sectionNodes.length) return;
-    const headings = sectionNodes.filter((node) => node.tagName === "H3");
-    if (!headings.length) {
-      addStep(sectionTitle, sectionNodes);
-    } else {
-      let group = [];
-      let groupTitle = "";
-      let prefix = [];
-      let started = false;
-      const flushGroup = () => {
-        if (group.length) addStep(groupTitle || sectionTitle, group, sectionTitle);
-        group = [];
+    if (/pas à pas/i.test(sectionTitle)) {
+      let stepNumber = 0;
+      let current = [];
+      const flushPas = () => {
+        if (!current.length) return;
+        stepNumber += 1;
+        addStep("Étape " + stepNumber, current, sectionTitle);
+        current = [];
       };
       sectionNodes.forEach((node) => {
-        if (node.tagName === "H3") {
-          if (started) flushGroup();
-          else {
-            group = prefix.slice();
-            started = true;
-          }
-          groupTitle = node.textContent.trim() || sectionTitle;
-          group.push(node);
-        } else if (started) {
-          group.push(node);
-        } else {
-          prefix.push(node);
-        }
+        if (node.tagName === "P" && current.length) flushPas();
+        current.push(node);
+        if (node.tagName === "DETAILS" || node.tagName === "UL" || node.tagName === "OL") flushPas();
       });
-      flushGroup();
+      flushPas();
+    } else {
+      const headings = sectionNodes.filter((node) => node.tagName === "H3");
+      if (!headings.length) {
+        addStep(sectionTitle, sectionNodes);
+      } else {
+        let group = [];
+        let groupTitle = "";
+        let prefix = [];
+        let started = false;
+        const flushGroup = () => {
+          if (group.length) addStep(groupTitle || sectionTitle, group, sectionTitle);
+          group = [];
+        };
+        sectionNodes.forEach((node) => {
+          if (node.tagName === "H3") {
+            if (started) flushGroup();
+            else {
+              group = prefix.slice();
+              started = true;
+            }
+            groupTitle = node.textContent.trim() || sectionTitle;
+            group.push(node);
+          } else if (started) {
+            group.push(node);
+          } else {
+            prefix.push(node);
+          }
+        });
+        flushGroup();
+      }
     }
     sectionNodes = [];
   };
@@ -311,10 +328,10 @@ function lessonScreen(id, options = {}) {
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
-  const isWelcomeModule = String(lesson.module).includes("Bienvenue");
+  const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Mots de passe et connexion");
   state.lastLesson = lesson.id;
   saveState();
-  if (isWelcomeModule) {
+  if (isGuidedModule) {
     const steps = buildLessonSteps(content);
     if (!options.start) {
       lessonIntroScreen(lesson, content, steps);

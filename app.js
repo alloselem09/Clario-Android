@@ -207,7 +207,14 @@ function buildLessonSteps(content) {
         } else {
           group.push(node);
           if (node.tagName === "P" || node.tagName === "UL" || node.tagName === "OL" || node.tagName === "DETAILS") {
-            pushStep(sectionTitle, group);
+            let label = sectionTitle;
+            if (/pas à pas/i.test(sectionTitle)) {
+              const strongText = node.querySelector("strong")?.textContent?.trim();
+              const plainText = node.textContent.trim().replace(/^\d+\s*/, "");
+              label = strongText || plainText || sectionTitle;
+              if (label.length > 58) label = label.slice(0, 55).trim() + "…";
+            }
+            pushStep(label, group);
             group = [];
           }
         }

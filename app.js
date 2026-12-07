@@ -17,10 +17,12 @@ function loadState() {
       done: saved.done && typeof saved.done === "object" ? saved.done : legacy,
       lastLesson: saved.lastLesson || null,
       dark: Boolean(saved.dark),
-      largeText: Boolean(saved.largeText)
+      largeText: Boolean(saved.largeText),
+      soundEnabled: saved.soundEnabled !== false,
+      motion: ["all","reduced","none"].includes(saved.motion) ? saved.motion : "all"
     };
   } catch {
-    return { done: {}, lastLesson: null, dark: false, largeText: false };
+    return { done: {}, lastLesson: null, dark: false, largeText: false, soundEnabled: true, motion: "all" };
   }
 }
 let state = loadState();
@@ -52,7 +54,45 @@ function icon(name) {
 function setTheme() {
   document.body.classList.toggle("dark", state.dark);
   document.body.classList.toggle("large-text", state.largeText);
+  document.body.classList.toggle("motion-reduced", state.motion === "reduced");
+  document.body.classList.toggle("motion-none", state.motion === "none");
 }
+
+let clarioAudioContext = null;
+function playButtonSound() {
+  if (!state.soundEnabled) return;
+  try {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return;
+    if (!clarioAudioContext) clarioAudioContext = new AudioContextClass();
+    if (clarioAudioContext.state === "suspended") clarioAudioContext.resume();
+    const now = clarioAudioContext.currentTime;
+    const oscillator = clarioAudioContext.createOscillator();
+    const gain = clarioAudioContext.createGain();
+    oscillator.type = "sine";
+    oscillator.frequency.setValueAtTime(720, now);
+    oscillator.frequency.exponentialRampToValueAtTime(520, now + 0.035);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.035, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+    oscillator.connect(gain);
+    gain.connect(clarioAudioContext.destination);
+    oscillator.start(now);
+    oscillator.stop(now + 0.05);
+  } catch {}
+}
+function bindGlobalButtonFeedback() {
+  const selector = 'button:not([disabled]), a[href], [role="button"], select';
+  document.addEventListener("pointerdown", (event) => {
+    if (event.button !== undefined && event.button !== 0) return;
+    if (event.target.closest(selector)) playButtonSound();
+  }, { capture: true, passive: true });
+  document.addEventListener("keydown", (event) => {
+    if (event.repeat || (event.key !== "Enter" && event.key !== " ")) return;
+    if (event.target.closest(selector)) playButtonSound();
+  }, true);
+}
+
 function completedCount() {
   return allLessons.filter((lesson) => state.done[lesson.id]).length;
 }
@@ -413,13 +453,21 @@ function settingsScreen() {
   setActiveTab("");
   appRoot.innerHTML = '<p class="eyebrow">PERSONNALISATION</p><h1 class="page-title">Réglages</h1><p class="page-subtitle">Adaptez Clario à votre confort.</p>'+
     '<section class="settings-card"><div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>'+
-    '<div class="settings-row"><div class="settings-label"><strong>Taille du texte des leçons</strong><small>Choisissez une lecture plus confortable.</small></div><select id="textSize" class="settings-select" aria-label="Taille du texte"><option value="normal" '+(!state.largeText ? "selected" : "")+'>Normale</option><option value="large" '+(state.largeText ? "selected" : "")+'>Grande</option></select></div></section>'+
+    '<div class="settings-row"><div class="settings-label"><strong>Taille du texte des leçons</strong><small>Choisissez une lecture plus confortable.</small></div><select id="textSize" class="settings-select" aria-label="Taille du texte"><option value="normal" '+(!state.largeText ? "selected" : "")+'>Normale</option><option value="large" '+(state.largeText ? "selected" : "")+'>Grande</option></select></div>'+
+    '<div class="settings-row"><div class="settings-label"><strong>Effets sonores</strong><small>Un petit son discret à chaque pression.</small></div><button id="soundSwitch" class="switch" type="button" role="switch" aria-checked="'+state.soundEnabled+'" aria-label="Activer les effets sonores"><span></span></button></div>'+
+    '<div class="settings-row"><div class="settings-label"><strong>Animations</strong><small>Réglez les effets visuels des boutons et des leçons.</small></div><select id="motionLevel" class="settings-select" aria-label="Niveau des animations"><option value="all" '+(state.motion === "all" ? "selected" : "")+'>Toutes</option><option value="reduced" '+(state.motion === "reduced" ? "selected" : "")+'>Réduites</option><option value="none" '+(state.motion === "none" ? "selected" : "")+'>Aucune</option></select></div></section>'+
     '<div class="section-head"><h2>À propos de Clario</h2></div><section class="settings-card"><div class="settings-row"><div class="settings-label"><strong>Votre bibliothèque</strong><small>'+allLessons.length+' leçons pour apprendre Android.</small></div></div><div class="settings-row"><div class="settings-label"><strong>Vos données</strong><small>Votre progression est enregistrée sur cet appareil.</small></div></div><div class="settings-row"><div class="settings-label"><strong>Version</strong><small>Clario — première interface mobile.</small></div></div></section>';
   document.getElementById("themeSwitch").addEventListener("click", () => {
     state.dark = !state.dark; saveState(); setTheme(); settingsScreen();
   });
   document.getElementById("textSize").addEventListener("change", (event) => {
     state.largeText = event.target.value === "large"; saveState(); setTheme();
+  });
+  document.getElementById("soundSwitch").addEventListener("click", () => {
+    state.soundEnabled = !state.soundEnabled; saveState(); settingsScreen();
+  });
+  document.getElementById("motionLevel").addEventListener("change", (event) => {
+    state.motion = event.target.value; saveState(); setTheme();
   });
 }
 function route() {
@@ -437,6 +485,7 @@ document.getElementById("profileBtn").addEventListener("click", () => { location
 document.querySelectorAll(".nav-icon[data-icon]").forEach((element) => { element.innerHTML = icon(element.dataset.icon); });
 window.addEventListener("hashchange", route);
 setTheme();
+bindGlobalButtonFeedback();
 route();
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

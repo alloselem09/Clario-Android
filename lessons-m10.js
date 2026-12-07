@@ -4,7 +4,7 @@ Object.assign(window.CONTENT,{
 <div class="box"><p><strong>🎯 Votre objectif :</strong> lire confortablement, sans plisser les yeux.</p></div>
 <h2>👣 Pas à pas</h2>
 <h3>🔠 Agrandir le texte</h3>
-<p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.<br>2️⃣ 🔤 <strong>Pixel :</strong> touchez <strong>Accessibilité › Taille d’affichage et texte</strong>.<br><strong>Samsung :</strong> touchez <strong>Affichage › Taille et style de police</strong>.<br>3️⃣ 👉 Faites glisser le curseur <strong>« Taille de la police »</strong> vers la droite et regardez si c’est plus lisible.<br>4️⃣ ➕ Vous pouvez aussi activer <strong>« Texte en gras »</strong> pour le rendre plus net.</p>
+<p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.<br>2️⃣ 🔤 <strong>Pixel :</strong> touchez <strong>Accessibilité › Taille d’affichage et texte</strong>.<br><strong>Samsung :</strong> touchez <strong>Affichage › Taille et style de police</strong>.<br>3️⃣ 👉 Faites glisser la barre de réglage <strong>« Taille de la police »</strong> vers la droite et regardez si c’est plus lisible.<br>4️⃣ ➕ Vous pouvez aussi activer <strong>« Texte en gras »</strong> pour le rendre plus net.</p>
 <h3>🔍 Encore plus grand ?</h3>
 <p>1️⃣ 🖥️ Dans le même écran, réglez la <strong>« Taille d’affichage »</strong> (Samsung : <strong>Zoom de l’écran</strong>) : elle agrandit aussi les boutons et les icônes.<br>2️⃣ 🌐 Dans <strong>Chrome</strong>, touchez ⋮ › <strong>Paramètres › Accessibilité</strong> pour agrandir le texte des pages Internet.<br>3️⃣ 🏠 Revenez à l’accueil et vérifiez quelques applications que vous utilisez souvent.</p>
 <h2>🎮 À vous de jouer</h2>
@@ -31,7 +31,7 @@ Object.assign(window.CONTENT,{
 <p>Ce peut être un gentil message de votre fille… ou une tentative d’arnaque. Le secret : <strong>lire avant de toucher</strong>. ⏱ <strong>Durée : 3 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> comprendre une notification et savoir quoi en faire.</p></div>
 <h2>👣 Pas à pas</h2>
-<p>1️⃣ 🏷️ Lisez le <strong>nom de l’application</strong> inscrit sur la notification.<br>2️⃣ 👀 Lisez le texte <strong>sans toucher</strong> la bannière. Attendiez-vous ce message ?<br>3️⃣ 💌 C’est un message d’un proche ? Ouvrez l’application depuis l’écran d’accueil.<br>4️⃣ 🚨 Il parle de paiement, de compte bloqué, de virus ou d’urgence ? <strong>Ne suivez pas le lien.</strong> Ouvrez le service officiel de votre côté.<br>5️⃣ 🔔 Pour retrouver vos notifications, <strong>glissez le doigt vers le bas depuis le haut de l’écran</strong>. Une deuxième fois, vous ouvrez les réglages rapides.<br>6️⃣ 🧹 Pour en effacer une, <strong>glissez-la sur le côté</strong>.</p>
+<p>1️⃣ 🏷️ Lisez le <strong>nom de l’application</strong> inscrit sur la notification.<br>2️⃣ 👀 Lisez le texte <strong>sans toucher</strong> la bannière. Attendiez-vous ce message ?<br>3️⃣ 💌 C’est un message d’un proche ? Ouvrez l’application depuis l’écran d’accueil.<br>4️⃣ 🚨 Il parle de paiement, de compte bloqué, de virus ou d’urgence ? <strong>Ne suivez pas le lien.</strong> Ouvrez le service officiel de votre côté.<br>5️⃣ 🔔 Pour retrouver vos notifications, <strong>glissez le doigt vers le bas depuis le haut de l’écran</strong>. Une deuxième fois, vous ouvrez les réglages rapides (les boutons Wi-Fi, son, lampe torche…).<br>6️⃣ 🧹 Pour en effacer une, <strong>glissez-la sur le côté</strong>.</p>
 <h2>🎮 À vous de jouer</h2>
 <p>Ouvrez vos notifications et regardez-les. Reconnaissez-vous toutes les applications ? <strong>Notez celles qui vous surprennent.</strong> 🕵️</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
@@ -60,7 +60,7 @@ Object.assign(window.CONTENT,{
 <h2>🎮 À vous de jouer</h2>
 <p>Tapez <strong>« sonnerie »</strong> dans la recherche des Paramètres et regardez où elle vous mène. Vous venez de gagner un temps précieux pour toutes les prochaines fois ! ⏱️</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>
-<p>Certains réglages dépendent du modèle, de la marque ou de l’opérateur. Si le résultat n’apparaît pas, cela ne veut pas dire que vous avez mal fait.</p>
+<p>Certains réglages dépendent du modèle, de la marque ou de votre fournisseur de téléphone. Si le résultat n’apparaît pas, cela ne veut pas dire que vous avez mal fait.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> ne changez qu’<strong>un seul réglage à la fois</strong>, puis vérifiez le résultat avant de continuer.</p></div>`,
 '41':`<p><em>Un SMS vous dit : « Votre colis est en attente, cliquez ici ». Votre doigt hésite au-dessus du lien… 🤔</em></p>
 <p>Cette hésitation est <strong>un excellent réflexe</strong>. Voici une astuce simple : regarder <strong>le nom du site</strong>, juste avant le premier « / ». ⏱ <strong>Durée : 5 minutes</strong></p>

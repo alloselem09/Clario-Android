@@ -25,13 +25,23 @@ function loadState() {
       phoneBrand: typeof saved.phoneBrand === "string" ? saved.phoneBrand : "",
       phoneOther: typeof saved.phoneOther === "string" ? saved.phoneOther : "",
       ageRange: typeof saved.ageRange === "string" ? saved.ageRange : "",
-      experience: typeof saved.experience === "string" ? saved.experience : ""
+      experience: typeof saved.experience === "string" ? saved.experience : "",
+      betaUnlocked: Boolean(saved.betaUnlocked)
     };
   } catch {
-    return { done: {}, lastLesson: null, dark: false, largeText: false, soundEnabled: true, motion: "all", onboardingCompleted: false, planChoice: "", phoneBrand: "", phoneOther: "", ageRange: "", experience: "" };
+    return { done: {}, lastLesson: null, dark: false, largeText: false, soundEnabled: true, motion: "all", onboardingCompleted: false, planChoice: "", phoneBrand: "", phoneOther: "", ageRange: "", experience: "", betaUnlocked: false };
   }
 }
 let state = loadState();
+const FREE_LESSON_LIMIT = 20;
+const FREE_LESSON_IDS = new Set(allLessons.slice(0, FREE_LESSON_LIMIT).map((lesson) => lesson.id));
+const BETA_UNLOCK_CODE = "ALLOSELEM";
+function isLessonUnlocked(id) {
+  return state.betaUnlocked || FREE_LESSON_IDS.has(String(id));
+}
+function lockedLessonCount() {
+  return Math.max(0, allLessons.length - FREE_LESSON_IDS.size);
+}
 
 function saveState() {
   try {
@@ -106,7 +116,7 @@ function percentage() {
   return allLessons.length ? Math.round(completedCount() / allLessons.length * 100) : 0;
 }
 function nextLesson() {
-  return allLessons.find((lesson) => !state.done[lesson.id]) || allLessons[0] || null;
+  return allLessons.find((lesson) => isLessonUnlocked(lesson.id) && !state.done[lesson.id]) || allLessons.find((lesson) => isLessonUnlocked(lesson.id)) || null;
 }
 function moduleProgress(module) {
   const lessons = module.l || [];
@@ -147,12 +157,13 @@ function moduleCard(module, index, mode) {
   return '<section class="catalogue-module"><button class="module-head" type="button" aria-expanded="false"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.count+' / '+progress.total+' leçons terminées</small><span class="catalogue-progress"><span style="width:'+progress.percent+'%"></span></span></span><span class="module-open"><span class="chevron">+</span><small>Voir</small></span></button><div class="lesson-list" hidden>'+lessons.map((lesson, lessonIndex) => {
     const id = String(lesson[0]);
     const done = Boolean(state.done[id]);
-    return '<a class="lesson-link '+(done ? "done" : "")+'" href="#/'+encodeURIComponent(id)+'"><span class="lesson-index">'+String(lessonIndex + 1).padStart(2,"0")+'</span><span class="lesson-name">'+escapeHTML(lesson[1])+'<small>'+(done ? "Terminée" : "À découvrir")+'</small></span><span class="lesson-status">'+(done ? icon("check") : "→")+'</span></a>';
+    const unlocked = isLessonUnlocked(id);
+    return '<a class="lesson-link '+(done ? "done" : "")+(!unlocked ? " locked" : "")+'" href="#/'+(unlocked ? encodeURIComponent(id) : "deblocage?id="+encodeURIComponent(id))+'" '+(!unlocked ? 'aria-label="Leçon verrouillée : '+escapeHTML(lesson[1])+'"' : "")+'><span class="lesson-index">'+String(lessonIndex + 1).padStart(2,"0")+'</span><span class="lesson-name">'+escapeHTML(lesson[1])+'<small>'+(done ? "Terminée" : unlocked ? "À découvrir" : "Verrouillée · code bêta requis") +'</small></span><span class="lesson-status">'+(done ? icon("check") : unlocked ? "→" : "🔒")+'</span></a>';
   }).join("")+'</div></section>';
 }
 function homeScreen() {
   setActiveTab("home");
-  const next = state.lastLesson && allLessons.find((lesson) => lesson.id === state.lastLesson) || nextLesson();
+  const next = state.lastLesson && allLessons.find((lesson) => lesson.id === state.lastLesson && isLessonUnlocked(lesson.id)) || nextLesson();
   const count = completedCount();
   const percent = percentage();
   const moduleCards = modules.map((module, index) => moduleCard(module, index, "home")).join("");
@@ -184,8 +195,10 @@ function catalogueScreen(query = "", openModule = null) {
   const html = visible.map(({ module, index }) => moduleCard(module, index, "catalogue")).join("");
   appRoot.innerHTML = '<div class="catalogue-heading"><p class="eyebrow">VOTRE BIBLIOTHÈQUE</p><h1 class="page-title">Les leçons</h1><p class="page-subtitle">Choisissez un thème, puis une leçon. Vous pouvez avancer à votre rythme.</p></div>'+
     '<div class="catalogue-search"><span class="search-icon">'+icon("search")+'</span><input id="lessonSearch" type="search" value="'+escapeHTML(query)+'" placeholder="Rechercher une leçon…" autocomplete="off" aria-label="Rechercher une leçon"></div>'+
-    '<div class="catalogue-summary"><strong>'+allLessons.length+' leçons</strong><span>'+modules.length+' thèmes à explorer</span></div><div class="catalogue-list" id="catalogueList">'+(html || '<div class="empty-state">Aucune leçon ne correspond à votre recherche.<br>Essayez un autre mot.</div>')+'</div>';
+    '<div class="catalogue-summary"><strong>'+(state.betaUnlocked ? allLessons.length : FREE_LESSON_IDS.size)+' / '+allLessons.length+' leçons accessibles</strong><span>'+(state.betaUnlocked ? "Accès bêta complet activé" : lockedLessonCount()+' leçons verrouillées')+'</span></div>'+(!state.betaUnlocked ? '<button class="beta-unlock-banner" type="button" id="openBetaUnlock"><span class="beta-lock-icon">🔐</span><span><strong>Vous avez un code bêta ?</strong><small>Débloquer toutes les leçons de Clario</small></span><span class="beta-banner-arrow">→</span></button>' : '<div class="beta-unlocked-banner">✓ Toutes les leçons sont débloquées avec votre accès bêta.</div>')+'<div class="catalogue-list" id="catalogueList">'+(html || '<div class="empty-state">Aucune leçon ne correspond à votre recherche.<br>Essayez un autre mot.</div>')+'</div>';
   bindAccordions();
+  const openBetaUnlock = document.getElementById("openBetaUnlock");
+  if (openBetaUnlock) openBetaUnlock.addEventListener("click", () => { location.hash = "#/deblocage"; });
   if (openModule !== null) {
     const cards = document.querySelectorAll(".catalogue-module");
     const card = cards[Number(openModule)];
@@ -423,10 +436,32 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
     if (completedNow) showLessonCelebration();
   });
 }
+
+function unlockScreen(lessonId = "") {
+  const lesson = allLessons.find((item) => item.id === String(lessonId));
+  setActiveTab("catalogue");
+  appRoot.innerHTML = '<div class="beta-gate-wrap"><a class="back-link" href="#/catalogue">← Retour aux leçons</a><div class="beta-gate-card"><div class="beta-gate-icon">🔒</div><p class="eyebrow">ACCÈS BÊTA CLARIO</p><h1 class="page-title">Cette leçon est verrouillée</h1><p class="page-subtitle">'+(lesson ? '« '+escapeHTML(lesson.title)+' » fait partie des leçons réservées à l’accès complet.' : 'Débloquez toutes les leçons de Clario avec votre code bêta.')+'</p><div class="beta-gate-info"><strong>Vous êtes en version bêta ?</strong><span>Entrez le code fourni pour accéder à toute la bibliothèque.</span></div><form id="betaUnlockForm" class="beta-code-form"><label for="betaCode">Code de déblocage</label><input id="betaCode" name="betaCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="32" placeholder="Saisir votre code" required><p id="betaCodeError" class="beta-code-error" role="alert" hidden>Ce code ne correspond pas. Vérifiez-le et réessayez.</p><button class="primary-btn beta-submit" type="submit">Débloquer toutes les leçons <span class="button-arrow">→</span></button></form><p class="beta-gate-footnote">Les 20 premières leçons restent accessibles gratuitement.</p></div></div>';
+  const form = document.getElementById("betaUnlockForm");
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const entered = document.getElementById("betaCode").value.trim().toUpperCase();
+    if (entered !== BETA_UNLOCK_CODE) {
+      document.getElementById("betaCodeError").hidden = false;
+      document.getElementById("betaCode").setAttribute("aria-invalid", "true");
+      return;
+    }
+    state.betaUnlocked = true;
+    saveState();
+    toast("Toutes les leçons sont débloquées !");
+    location.hash = lesson ? "#/"+encodeURIComponent(lesson.id) : "#/catalogue";
+  });
+}
+
 function lessonScreen(id, options = {}) {
   const index = allLessons.findIndex((lesson) => lesson.id === String(id));
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
+  if (!isLessonUnlocked(lesson.id)) { unlockScreen(lesson.id); return; }
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
   const isGuidedModule = String(lesson.module).includes("Bienvenue") || String(lesson.module).includes("Messages et gestes essentiels") || String(lesson.module).includes("Photos et partage") || String(lesson.module).includes("Appels et sonnerie") || String(lesson.module).includes("E-mails et documents") || String(lesson.module).includes("Sécurité et prévention des arnaques") || String(lesson.module).includes("Internet et Wi-Fi") || String(lesson.module).includes("Stockage et performances") || String(lesson.module).includes("Mises à jour et nouveau téléphone") || String(lesson.module).includes("Réglages et confort d’utilisation") || String(lesson.module).includes("Carte bancaire et Google Wallet") || String(lesson.module).includes("Connexions Google et autres");
   state.lastLesson = lesson.id;
@@ -531,6 +566,7 @@ function route() {
   if (raw === "catalogue") { catalogueScreen(); return; }
   if (raw === "progression") { progressionScreen(); return; }
   if (raw === "reglages") { settingsScreen(); return; }
+  if (raw === "deblocage") { const params = new URLSearchParams(rawQuery); unlockScreen(params.get("id") || ""); return; }
   const params = new URLSearchParams(rawQuery);
   lessonScreen(raw, { start: params.get("start") === "1", step: params.get("step") || 0 });
 }

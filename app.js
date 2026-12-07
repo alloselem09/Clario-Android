@@ -285,6 +285,7 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
     '<section class="lesson-step-card"><p class="eyebrow">'+escapeHTML(step.title)+'</p><article class="lesson-content">'+step.html+'</article></section>'+
     '<div class="lesson-step-footer">'+previous+next+'</div>'+
     (isLast && allLessons[allLessonsIndex + 1] ? '<a class="lesson-next-course" href="#/'+encodeURIComponent(allLessons[allLessonsIndex + 1].id)+'">Passer à la leçon suivante <span>→</span></a>' : (isLast ? '<a class="lesson-next-course" href="#/progression">Voir ma progression →</a>' : ''));
+  window.scrollTo({ top: 0, behavior: "smooth" });
   const previousButton = document.getElementById("previousStep");
   if (previousButton) previousButton.addEventListener("click", () => {
     location.hash = "#/"+encodeURIComponent(lesson.id)+"?start=1&step="+(current-1);

@@ -1,4 +1,4 @@
-const CACHE_NAME = "clario-shell-v26";
+const CACHE_NAME = "clario-shell-v27";
 const APP_SHELL = [
   "./",
   "./index.html",

@@ -198,49 +198,47 @@ function buildLessonSteps(content) {
     nodes.forEach((node) => wrapper.appendChild(node.cloneNode(true)));
     return wrapper.innerHTML;
   };
-  const shortLabel = (node, fallback) => {
-    const strong = node.querySelector("strong")?.textContent?.trim();
-    const text = node.textContent.trim().replace(/^\d+\s*/, "");
-    const label = strong || text || fallback;
-    return label.length > 58 ? label.slice(0, 55).trim() + "…" : label;
-  };
-  const addStep = (title, nodes) => {
-    if (nodes.length) steps.push({ title, html: htmlOf(nodes) });
+  const addStep = (title, nodes, category = "") => {
+    if (nodes.length) steps.push({ title, category, html: htmlOf(nodes) });
   };
   const flushSection = () => {
     if (!sectionTitle || !sectionNodes.length) return;
-    if (/pas à pas/i.test(sectionTitle)) {
+    const headings = sectionNodes.filter((node) => node.tagName === "H3");
+    if (!headings.length) {
+      addStep(sectionTitle, sectionNodes);
+    } else {
       let group = [];
-      let groupTitle = sectionTitle;
+      let groupTitle = "";
+      let prefix = [];
+      let started = false;
       const flushGroup = () => {
-        if (group.length) addStep(groupTitle, group);
+        if (group.length) addStep(groupTitle || sectionTitle, group, sectionTitle);
         group = [];
       };
       sectionNodes.forEach((node) => {
         if (node.tagName === "H3") {
-          flushGroup();
+          if (started) flushGroup();
+          else {
+            group = prefix.slice();
+            started = true;
+          }
           groupTitle = node.textContent.trim() || sectionTitle;
-          group = [node];
-          return;
-        }
-        group.push(node);
-        if (["P", "UL", "OL", "DETAILS"].includes(node.tagName)) {
-          const label = node.tagName === "P" ? shortLabel(node, groupTitle) : groupTitle;
-          addStep(label, group);
-          group = [];
+          group.push(node);
+        } else if (started) {
+          group.push(node);
+        } else {
+          prefix.push(node);
         }
       });
       flushGroup();
-    } else {
-      addStep(sectionTitle, sectionNodes);
     }
     sectionNodes = [];
   };
 
   Array.from(parsed.body.children).forEach((node) => {
     if (node.tagName === "H2") {
-      if (!foundFirstHeading) foundFirstHeading = true;
-      else flushSection();
+      if (foundFirstHeading) flushSection();
+      else foundFirstHeading = true;
       sectionTitle = node.textContent.trim();
     } else if (foundFirstHeading) {
       sectionNodes.push(node);
@@ -258,7 +256,8 @@ function lessonIntroScreen(lesson, content, steps) {
   const summary = steps.map((step) => '<li><span class="lesson-agenda-dot"></span><span>'+escapeHTML(step.title)+'</span></li>').join("");
   const durationMatch = content.match(/Durée\s*:\s*([^<]+)/i);
   const duration = durationMatch ? durationMatch[1].replace(/<\/?strong>/g,"").trim() : "Quelques minutes";
-  appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">MODULE 1</span></div>'+
+  const moduleIndex = Math.max(0, modules.findIndex((module) => module.n === lesson.module));
+  appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">MODULE '+(moduleIndex + 1)+'</span></div>'+
     '<section class="lesson-welcome-card"><span class="lesson-welcome-kicker">VOTRE NOUVELLE LEÇON</span><div class="lesson-welcome-symbol">✦</div><h1 class="lesson-title">'+escapeHTML(lesson.title)+'</h1><p class="lesson-welcome-description">Une explication simple, en petites étapes. Prenez votre temps : vous pourrez revenir en arrière à tout moment.</p><div class="lesson-meta-pills"><span>◷ '+escapeHTML(duration)+'</span><span>▤ '+steps.length+' étapes</span></div></section>'+
     '<section class="lesson-preview-card"><p class="eyebrow">CE QUE VOUS ALLEZ APPRENDRE</p><ul class="lesson-agenda">'+summary+'</ul></section>'+
     (firstText ? '<section class="lesson-first-look"><p class="eyebrow">AVANT DE COMMENCER</p><div class="lesson-content">'+firstText+'</div></section>' : '')+
@@ -280,9 +279,10 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
     ? '<button id="nextStep" class="step-nav-btn step-next" type="button">Suivant <span>→</span></button>'
     : '<button id="completeLesson" class="step-nav-btn step-next" type="button">'+(isDone ? "Leçon terminée ✓" : "Terminer la leçon ✓")+'</button>';
   const progressDots = steps.map((_, i) => '<span class="lesson-step-dot '+(i < current ? "passed" : "")+' '+(i === current ? "current" : "")+'"></span>').join("");
-  appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">MODULE 1 · LEÇON '+escapeHTML(lesson.id)+'</span></div>'+
+  const moduleIndex = Math.max(0, modules.findIndex((module) => module.n === lesson.module));
+  appRoot.innerHTML = '<div class="lesson-topline"><a class="back-link" href="#/catalogue">← Toutes les leçons</a><span class="lesson-number">MODULE '+(moduleIndex + 1)+' · LEÇON '+escapeHTML(lesson.id)+'</span></div>'+
     '<section class="lesson-step-header"><div class="lesson-step-count"><span>ÉTAPE '+(current+1)+' SUR '+steps.length+'</span><strong>'+percent+' %</strong></div><div class="lesson-step-track"><span style="width:'+percent+'%"></span></div><div class="lesson-step-dots">'+progressDots+'</div></section>'+
-    '<section class="lesson-step-card"><p class="eyebrow">'+escapeHTML(step.title)+'</p><article class="lesson-content">'+step.html+'</article></section>'+
+    '<section class="lesson-step-card"><p class="eyebrow">'+escapeHTML(step.category || step.title)+'</p><article class="lesson-content">'+step.html+'</article></section>'+
     '<div class="lesson-step-footer">'+previous+next+'</div>'+
     (isLast && allLessons[allLessonsIndex + 1] ? '<a class="lesson-next-course" href="#/'+encodeURIComponent(allLessons[allLessonsIndex + 1].id)+'">Passer à la leçon suivante <span>→</span></a>' : (isLast ? '<a class="lesson-next-course" href="#/progression">Voir ma progression →</a>' : ''));
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -311,10 +311,10 @@ function lessonScreen(id, options = {}) {
   if (index < 0) { homeScreen(); return; }
   const lesson = allLessons[index];
   const content = (window.CONTENT || {})[lesson.id] || '<div class="box"><p>Le contenu de cette leçon sera bientôt disponible.</p></div>';
-  const isModuleOne = String(lesson.module).includes("Mots de passe et connexion");
+  const isWelcomeModule = String(lesson.module).includes("Bienvenue");
   state.lastLesson = lesson.id;
   saveState();
-  if (isModuleOne) {
+  if (isWelcomeModule) {
     const steps = buildLessonSteps(content);
     if (!options.start) {
       lessonIntroScreen(lesson, content, steps);

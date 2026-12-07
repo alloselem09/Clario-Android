@@ -1,0 +1,59 @@
+window.MODULES=[
+{n:'0️⃣ Bienvenue',l:[['0','0. Bienvenue dans Clario'],['0.1','0.1 Les gestes et fonctions essentiels d’Android']]},
+{n:'1️⃣ Mots de passe et connexion',l:[['1','1. Quel mot de passe mon téléphone me demande-t-il ?'],['2','2. Où retrouver mes mots de passe enregistrés ?'],['3','3. Que faire quand je reçois un code par SMS ?'],['4','4. Je n’arrive plus à me connecter à mon compte']]},
+{n:'2️⃣ Messages et gestes essentiels',l:[['5','5. Quelle est la différence entre SMS et WhatsApp ?'],['6','6. J’ai quitté une application : comment y retourner ?'],['7','7. J’ai appuyé au mauvais endroit : comment revenir en arrière ?'],['8','8. Mon écran a changé : que s’est-il passé ?']]},
+{n:'3️⃣ Photos et partage',l:[['9','9. Comment envoyer une photo à ma famille ?'],['9.1','9.1 Comment faire une capture d’écran ?'],['10','10. Où sont les photos que j’ai reçues ?'],['11','11. Comment envoyer plusieurs photos ?'],['12','12. Pourquoi ma photo est-elle floue ou introuvable ?']]},
+{n:'4️⃣ Appels et sonnerie',l:[['13','13. Mon téléphone ne sonne plus'],['14','14. Pourquoi je n’entends pas mon interlocuteur ?'],['15','15. Comment remettre le son des alertes ?'],['16','16. Comment retrouver un appel manqué ?'],['16.1','16.1 Comment ajouter un nouveau contact ?'],['16.2','16.2 Comment bloquer un numéro de téléphone ?']]},
+{n:'5️⃣ E-mails et documents',l:[['17','17. Comment ouvrir un document reçu par e-mail ?'],['18','18. J’ai téléchargé un fichier : où est-il ?'],['19','19. Comment envoyer un document en pièce jointe ?']]},
+{n:'6️⃣ Sécurité et prévention des arnaques',l:[['20','20. Comment retrouver un e-mail important ?'],['21','21. Une fenêtre dit que mon téléphone est infecté : est-ce vrai ?'],['22','22. Un SMS me demande de cliquer sur un lien : que faire ?'],['23','23. Comment reconnaître un faux message de Google ou Samsung ?'],['24','24. Comment fermer une fenêtre suspecte ?']]},
+{n:'7️⃣ Internet et Wi-Fi',l:[['25','25. Je n’arrive plus à aller sur Internet'],['26','26. Le Wi-Fi est connecté, mais rien ne fonctionne'],['27','27. Pourquoi Internet marche chez moi mais pas dehors ?'],['28','28. Comment me connecter à un réseau Wi-Fi ?']]},
+{n:'8️⃣ Stockage et performances',l:[['29','29. Mon téléphone dit que le stockage est saturé'],['30','30. Comment libérer de la place sans perdre mes photos ?'],['31','31. Pourquoi mon téléphone est-il lent ?'],['32','32. Puis-je supprimer ces fichiers ou applications ?']]},
+{n:'9️⃣ Mises à jour et nouveau téléphone',l:[['33','33. Dois-je installer cette mise à jour ?'],['34','34. Pourquoi les menus ont-ils changé ?'],['35','35. Comment configurer mon nouveau téléphone ?'],['36','36. Comment retrouver mes photos et applications après le changement ?']]},
+{n:'🔟 Réglages et confort d’utilisation',l:[['37','37. Comment augmenter la taille du texte ?'],['38','38. Comment faire défiler l’écran ou revenir à l’accueil ?'],['39','39. Que signifie cette notification ?'],['39.1','39.1 Comment utiliser le réveil et le minuteur ?'],['40','40. Comment retrouver une option dans les paramètres ?'],['41','41. Comment savoir si un lien est douteux ?'],['42','42. Ne communiquez jamais vos codes secrets']]},
+{n:'1️⃣1️⃣ Carte bancaire et Google Wallet',l:[['43','43. Comment ajouter ma carte bancaire à mon téléphone ?'],['44','44. Comment payer en ligne en toute sécurité ?']]},
+{n:'1️⃣2️⃣ Connexions Google et autres',l:[['45','45. Je me connecte avec Google ou un autre compte'],['46','46. Mon compte Google, mes achats et mes codes']]}
+];
+window.CONTENT={
+'0':`<p><em>« Où est passée ma photo ? », « Pourquoi mon téléphone ne sonne plus ? », « Est-ce que ce message est une arnaque ? »</em></p>
+<p>Si vous vous êtes déjà posé l’une de ces questions, vous êtes au bon endroit. <strong>Ici, on apprend tranquillement, une petite chose à la fois.</strong> Pas besoin d’aller vite, et personne ne vous juge.</p>
+<h2>🧭 Comment ça marche ?</h2>
+<p>Toutes les leçons suivent le même rythme :</p>
+<ul><li><strong>💬 Une accroche :</strong> une situation que vous avez sûrement déjà vécue.</li><li><strong>👣 Pas à pas :</strong> quelques étapes courtes. Gardez votre téléphone Android à côté de vous et faites en même temps.</li><li><strong>🎮 À vous de jouer :</strong> un petit défi de 2 minutes.</li><li><strong>🆘 Si ça ne fonctionne pas :</strong> on a pensé aux imprévus.</li><li><strong>⭐ À retenir :</strong> une idée à garder en tête.</li></ul>
+<div class="box"><p><strong>💡 Bon à savoir :</strong> suivez les leçons dans l’ordre, ou allez directement à celle dont vous avez besoin. Vous pouvez les relire autant de fois que vous voulez.</p></div>
+<div class="box"><p><strong>📱 Votre téléphone n’est peut-être pas identique au nôtre.</strong> Android existe sur Samsung, Google Pixel, Xiaomi, Motorola… Les noms des menus changent un peu d’une marque à l’autre. Quand c’est le cas, nous vous donnons les deux versions : <strong>Samsung</strong> et <strong>Pixel</strong>.</p></div>
+<h2>📲 Ajoutez Clario à l’écran d’accueil</h2>
+<p>Vous pourrez ouvrir Clario comme une application, en touchant simplement son icône.</p>
+<ol><li>Ouvrez cette page dans <strong>Chrome</strong> (ou Samsung Internet).</li><li>Touchez les <strong>trois petits points ⋮</strong>, en haut à droite (sur Samsung Internet : les trois traits ☰, en bas).</li><li>Touchez <strong>« Installer l’application »</strong> ou <strong>« Ajouter à l’écran d’accueil »</strong>.</li><li>Vérifiez le nom <strong>Clario</strong>, puis touchez <strong>« Installer »</strong> ou <strong>« Ajouter »</strong>.</li></ol>
+<div class="box"><p><strong>✅ C’est terminé !</strong> L’icône Clario apparaît sur votre écran d’accueil. Touchez-la chaque fois que vous voulez retrouver vos leçons.</p></div>`,
+'0.1':`<p><em>« Balayez vers le haut », « appuyez longuement », « déverrouillage par empreinte »… On vous les dit souvent, mais que veulent-ils dire ? 🤔</em></p>
+<p>On apprend les gestes d’Android <strong>un par un</strong>, avec votre téléphone dans la main. ⏱ <strong>Durée : 8 à 10 minutes</strong></p>
+<div class="box"><p><strong>🎯 Votre objectif :</strong> connaître les gestes de base pour naviguer sur votre téléphone, et savoir déverrouiller l’écran avec votre visage ou votre empreinte.</p></div>
+<h2>👆 Les gestes de base</h2>
+<h3>👉 Toucher</h3><p>1️⃣ Posez brièvement un doigt sur l’écran.<br>2️⃣ Retirez-le aussitôt.</p><p>💡 C’est comme cliquer avec une souris : pour ouvrir une application ou valider un bouton.</p>
+<h3>⏳ Maintenir le doigt appuyé</h3><p>1️⃣ Posez le doigt sur une icône.<br>2️⃣ Gardez-le sans bouger une seconde environ.<br>3️⃣ Un petit menu apparaît (raccourcis, informations sur l’application, désinstaller…).</p>
+<h3>⬆️ Balayer vers le haut</h3><p>1️⃣ Posez le doigt vers le bas de l’écran.<br>2️⃣ Faites-le glisser vers le haut.</p><p>💡 Dans une liste ou une page, vous voyez ce qui se trouve plus bas. Sur l’écran d’accueil, ce geste ouvre la <strong>liste de toutes vos applications</strong>.</p>
+<h3>⬇️ Balayer vers le bas</h3><p>1️⃣ Posez le doigt tout en haut de l’écran.<br>2️⃣ Faites-le glisser vers le bas.</p><p>💡 Vous ouvrez les <strong>notifications</strong>. Refaites le geste une deuxième fois (ou avec deux doigts) pour afficher les <strong>réglages rapides</strong> : Wi-Fi, son, lampe torche, luminosité.</p>
+<h3>↔️ Balayer vers la gauche ou la droite</h3><p>Faites glisser le doigt horizontalement : vous passez d’une page d’applications à l’autre, ou d’une photo à l’autre.</p>
+<h3>🤏 Pincer et écarter deux doigts</h3><p>1️⃣ Posez deux doigts sur une photo ou une carte.<br>2️⃣ <strong>Écartez-les</strong> pour agrandir.<br>3️⃣ <strong>Rapprochez-les</strong> pour réduire.</p>
+<h2>🏠 Revenir en arrière, à l’accueil, voir les applications ouvertes</h2>
+<p>Sur Android, il existe deux façons de naviguer. Regardez le bas de votre écran.</p>
+<h3>🟦 Navigation par gestes (pas de boutons en bas)</h3>
+<p>1️⃣ <strong>Accueil :</strong> balayez depuis le bord inférieur vers le haut.<br>2️⃣ <strong>Retour :</strong> balayez depuis le bord gauche ou droit vers le milieu de l’écran.<br>3️⃣ <strong>Applications récentes :</strong> balayez depuis le bas vers le milieu, faites une petite pause, puis relâchez.</p>
+<h3>🔘 Navigation à 3 boutons (en bas de l’écran)</h3>
+<p>1️⃣ <strong>◀ (triangle ou flèche) :</strong> revenir en arrière.<br>2️⃣ <strong>● (rond) :</strong> revenir à l’accueil.<br>3️⃣ <strong>▮ (trait ou carré) :</strong> voir les applications ouvertes. Sur Samsung, ce bouton est à gauche et le retour à droite.</p>
+<div class="box"><p><strong>💡 À savoir :</strong> pour passer de l’un à l’autre : <strong>Paramètres</strong> › <strong>Système</strong> › <strong>Navigation du système</strong> (Pixel), ou <strong>Paramètres</strong> › <strong>Affichage</strong> › <strong>Barre de navigation</strong> (Samsung).</p></div>
+<h2>🔐 Déverrouiller son téléphone</h2>
+<h3>👆 Empreinte digitale</h3>
+<p>Le capteur est sous l’écran, sur le côté (bouton d’allumage) ou au dos, selon le modèle.</p>
+<p>1️⃣ Posez le doigt enregistré sur le capteur.<br>2️⃣ Pas besoin d’appuyer fort : le téléphone se déverrouille.</p>
+<p><strong>Pour le configurer :</strong></p>
+<p>1️⃣ Ouvrez <strong>Paramètres</strong> ⚙️.<br>2️⃣ <strong>Pixel :</strong> touchez <strong>Sécurité et confidentialité</strong> › <strong>Déverrouillage de l’appareil</strong> › <strong>Empreinte digitale</strong>.<br><strong>Samsung :</strong> touchez <strong>Sécurité et confidentialité</strong> › <strong>Biométrie</strong> › <strong>Empreintes digitales</strong>.<br>3️⃣ Saisissez votre code, puis suivez les indications.</p>
+<h3>🙂 Reconnaissance faciale</h3>
+<p>Le téléphone utilise la caméra avant. Réveillez l’écran, regardez le téléphone : il se déverrouille. Même chemin que l’empreinte, en choisissant <strong>Déverrouillage par reconnaissance faciale</strong>. Tous les modèles ne l’ont pas.</p>
+<div class="box"><p><strong>⚠️ Important :</strong> empreinte et visage confirment que c’est bien vous. Gardez votre code secret et ne le communiquez à personne.</p></div>
+<h2>🎮 À vous de jouer</h2>
+<p>1️⃣ Touchez une application pour l’ouvrir, puis revenez à l’accueil.<br>2️⃣ Faites défiler une page vers le bas, puis vers le haut.<br>3️⃣ Balayez depuis le haut pour ouvrir les notifications, puis refermez.<br>4️⃣ Ouvrez une photo, agrandissez-la avec deux doigts, puis réduisez-la.</p>
+<h2>🆘 Si ça ne fonctionne pas</h2>
+<p>🔹 <strong>Le geste ne répond pas :</strong> recommencez lentement, en partant bien du bord de l’écran.<br>🔹 <strong>L’empreinte n’est pas reconnue :</strong> nettoyez le capteur et votre doigt, qui doit être sec. Sinon, utilisez votre code.<br>🔹 <strong>Vous ne trouvez pas ces options :</strong> votre modèle ne possède peut-être pas cette fonction. Ce n’est pas une panne.<br>🔹 <strong>Vos menus sont différents :</strong> utilisez la loupe 🔍 en haut des <strong>Paramètres</strong> et tapez le mot cherché (par exemple « empreinte »).</p>
+<div class="box"><p><strong>⭐ À retenir :</strong> toucher = sélectionner ; maintenir = afficher des options ; balayer = se déplacer ; pincer ou écarter = zoomer. En cas de doute, la loupe des Paramètres retrouve presque tout.</p></div>`
+};

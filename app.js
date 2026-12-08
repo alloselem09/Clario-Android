@@ -436,7 +436,7 @@ function initClarioGesturePractice() {
   let active = "tap", pointers = new Map(), holdTimer = 0, holdDone = false, startPoint = null, moved = false;
   const resetVisuals = () => {
     [menu,notifications,drawer,photo,fingerprint,face].forEach(el=>el.classList.remove("is-visible","is-zoomed","is-success"));
-    screen.classList.remove("is-shifted");
+    screen.classList.remove("is-shifted","is-success");
   };
   const choose = (task) => {
     if (!tasks[task]) return;

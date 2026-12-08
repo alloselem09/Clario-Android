@@ -990,3 +990,5 @@ body.dark .practice-feedback,body.dark-theme .practice-feedback{background:#2636
 .clario-practice .practice-nav button:active{background:#dce7f7}
 .clario-practice .practice-task-list[hidden]{display:none}
 @media(prefers-reduced-motion:reduce){.clario-practice .practice-home-page-two,.clario-practice .practice-screen.is-second-page .practice-wallpaper,.clario-practice .practice-photo-sky{transition:none}}
+
+.clario-practice .practice-context-menu button[data-menu-close]{align-self:flex-start;border:0;border-radius:8px;padding:6px 10px;background:#e8effb;color:#294d8c;font-size:11px;font-weight:750}

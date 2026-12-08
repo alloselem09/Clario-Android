@@ -53,6 +53,29 @@ window.CONTENT={
 <div class="box"><p><strong>⚠️ Important :</strong> empreinte et visage confirment que c’est bien vous. Gardez votre code secret et ne le communiquez à personne.</p></div>
 <h2>🎮 À vous de jouer</h2>
 <p>1️⃣ Touchez une application pour l’ouvrir, puis revenez à l’accueil.<br>2️⃣ Faites défiler une page vers le bas, puis vers le haut.<br>3️⃣ Balayez depuis le haut pour ouvrir les alertes (notifications), puis refermez.<br>4️⃣ Ouvrez une photo, agrandissez-la avec deux doigts, puis réduisez-la.</p>
+<div class="clario-practice" data-clario-practice>
+<p><strong>Maintenant, c’est à vous !</strong> Choisissez un geste, puis réalisez-le directement sur ce téléphone simulé. Il faut utiliser votre doigt sur l’écran, pas cliquer sur une animation.</p>
+<div class="practice-task-list" aria-label="Choisir un exercice">
+<button type="button" class="practice-task is-active" data-task="tap">Toucher</button><button type="button" class="practice-task" data-task="hold">Appui long</button><button type="button" class="practice-task" data-task="up">Glisser vers le haut</button><button type="button" class="practice-task" data-task="down">Glisser vers le bas</button><button type="button" class="practice-task" data-task="side">Glisser sur le côté</button><button type="button" class="practice-task" data-task="pinch">Zoom à deux doigts</button><button type="button" class="practice-task" data-task="home">Accueil</button><button type="button" class="practice-task" data-task="back">Retour</button><button type="button" class="practice-task" data-task="buttons">Boutons Android</button><button type="button" class="practice-task" data-task="fingerprint">Empreinte</button><button type="button" class="practice-task" data-task="face">Visage</button>
+</div>
+<div class="practice-instruction" data-practice-instruction aria-live="polite">Touchez brièvement l’icône Appareil photo.</div>
+<div class="practice-phone">
+<div class="practice-status"><span>9:41</span><span>● ● ▰</span></div>
+<div class="practice-screen" data-practice-screen>
+<div class="practice-wallpaper"><span class="practice-widget">MARDI · 9:41<br><strong>Bonjour !</strong></span>
+<div class="practice-app-grid"><button type="button" class="practice-app" data-practice-app="mail"><span class="app-symbol app-mail">✉</span><small>Messages</small></button><button type="button" class="practice-app" data-practice-app="camera"><span class="app-symbol app-camera">📷</span><small>Appareil photo</small></button><button type="button" class="practice-app" data-practice-app="photos"><span class="app-symbol app-photos">🌄</span><small>Photos</small></button><button type="button" class="practice-app" data-practice-app="settings"><span class="app-symbol app-settings">⚙</span><small>Paramètres</small></button></div>
+<div class="practice-notifications" data-practice-notifications><strong>Notifications</strong><span>Vous n’avez pas de nouveau message.</span></div>
+<div class="practice-app-drawer" data-practice-drawer><strong>Toutes les applications</strong><span>📞 Téléphone　✉ Messages</span><span>📷 Appareil photo　⚙ Paramètres</span></div>
+<div class="practice-photo-view" data-practice-photo>🌄</div>
+<div class="practice-context-menu" data-practice-menu><strong>Appareil photo</strong><span>ℹ️ Informations</span><span>📌 Épingler</span></div>
+<div class="practice-fingerprint" data-practice-fingerprint>◎</div>
+<div class="practice-face" data-practice-face>◡</div>
+</div>
+<div class="practice-nav" data-practice-nav><button type="button" data-nav="back" aria-label="Retour">‹</button><button type="button" data-nav="home" aria-label="Accueil">●</button><button type="button" data-nav="recent" aria-label="Applications récentes">▮</button></div>
+</div>
+<div class="practice-feedback" data-practice-feedback role="status" aria-live="polite">À vous de jouer !</div>
+<div class="practice-actions"><button type="button" class="practice-reset" data-practice-reset>Recommencer cet exercice</button><span data-practice-count>0 / 11 réussis</span></div>
+</div>
 <h2>🆘 Si ça ne fonctionne pas</h2>
 <p>🔹 <strong>Le geste ne répond pas :</strong> recommencez lentement, en partant bien du bord de l’écran.<br>🔹 <strong>L’empreinte n’est pas reconnue :</strong> nettoyez le capteur et votre doigt, qui doit être sec. Sinon, utilisez votre code.<br>🔹 <strong>Vous ne trouvez pas ces options :</strong> votre modèle ne possède peut-être pas cette fonction. Ce n’est pas une panne.<br>🔹 <strong>Vos menus sont différents :</strong> utilisez la loupe 🔍 en haut des <strong>Paramètres</strong> et tapez le mot cherché (par exemple « empreinte »).</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> toucher = sélectionner ; maintenir = afficher des options ; balayer = se déplacer ; pincer ou écarter = zoomer. En cas de doute, la loupe des Paramètres retrouve presque tout.</p></div>`

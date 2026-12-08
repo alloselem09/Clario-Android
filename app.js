@@ -624,7 +624,7 @@ function onboardingScreen(step = 0) {
   const skip=appRoot.querySelector("[data-onboard-skip]");
   if(skip) skip.addEventListener("click",()=>{if(!state.planChoice)state.planChoice="free";state.onboardingCompleted=true;saveState();document.body.classList.remove("onboarding-active");document.querySelector(".topbar").hidden=false;document.querySelector(".bottom-nav").hidden=false;location.hash="#/";homeScreen();});
   const next=appRoot.querySelector("[data-onboard-next]");
-  if(next) next.addEventListener("click",()=>{const inp=document.getElementById("phoneOther");if(inp)state.phoneOther=inp.value.trim();if(onboardingStep===3&&!state.ageRange)state.ageRange="skip";if((onboardingStep===1&&!state.planChoice)||(onboardingStep===2&&!state.phoneBrand)||(onboardingStep===4&&!state.experience))return;saveState();onboardingScreen(onboardingStep+1);});
+  if(next) next.addEventListener("click",()=>{const inp=document.getElementById("phoneOther");if(inp)state.phoneOther=inp.value.trim();if(onboardingStep===3&&!state.ageRange)state.ageRange="skip";if((onboardingStep===1&&!state.planChoice)||(onboardingStep===2&&!state.phoneBrand))return;saveState();onboardingScreen(onboardingStep+1);});
   appRoot.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{state.planChoice=b.dataset.plan;saveState();onboardingScreen(1);}));
   appRoot.querySelectorAll("[data-phone]").forEach(b=>b.addEventListener("click",()=>{state.phoneBrand=b.dataset.phone;saveState();onboardingScreen(2);}));
   appRoot.querySelectorAll("[data-age]").forEach(b=>b.addEventListener("click",()=>{state.ageRange=b.dataset.age;saveState();onboardingScreen(3);}));

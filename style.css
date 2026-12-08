@@ -709,3 +709,13 @@ body.dark .settings-logout,
 body.dark .beta-code-error {color:#ffaaaa}
 body.dark .settings-action-danger,
 body.dark .settings-logout {border-color:rgba(255,170,170,.38)}
+
+
+/* Onboarding: multi-select goals */
+.onboarding-motivation-list { display:grid; gap:9px; }
+.onboarding-motivation-option { display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:11px 13px; border:1.5px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); font-size:13px; line-height:1.4; cursor:pointer; }
+.onboarding-motivation-option.selected { border-color:var(--green); background:var(--mint); }
+.onboarding-motivation-option input { position:absolute; width:1px; height:1px; opacity:0; }
+.onboarding-motivation-check { display:grid; place-items:center; flex:0 0 22px; width:22px; height:22px; border:1.5px solid var(--muted); border-radius:6px; color:#fff; font-size:14px; font-weight:800; }
+.onboarding-motivation-option.selected .onboarding-motivation-check { border-color:var(--green); background:var(--green); }
+.onboarding-motivation-option:focus-within { outline:3px solid var(--blue); outline-offset:3px; }

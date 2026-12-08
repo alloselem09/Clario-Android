@@ -73,6 +73,8 @@ function setTheme() {
   document.body.classList.toggle("large-text", state.largeText);
   document.body.classList.toggle("motion-reduced", state.motion === "reduced");
   document.body.classList.toggle("motion-none", state.motion === "none");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = state.dark ? "#151d19" : "#f7f8f5";
 }
 
 let clarioAudioContext = null;
@@ -351,6 +353,10 @@ function buildLessonSteps(content) {
     }
   });
   flushSection();
+  if (!steps.length) {
+    const fallbackNodes = Array.from(parsed.body.children);
+    if (fallbackNodes.length) addStep("Leçon", fallbackNodes, "Leçon complète");
+  }
   steps.introHtml = htmlOf(introNodes);
   return steps;
 }
@@ -501,7 +507,7 @@ function settingsScreen() {
     '<div class="settings-row"><div class="settings-label"><strong>Offre et abonnement</strong><small>Consulter les avantages Free et Max.</small></div><button id="openOffers" class="settings-action" type="button">Voir</button></div></section>' +
     '<div class="settings-section-title">Confort et accessibilité</div><section class="settings-card">' +
     '<div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>' +
-    '<div class="settings-row"><div class="settings-label"><strong>Taille du texte</strong><small>Rendre les leçons plus faciles à lire.</small></div><select id="textSize" class="settings-select" aria-label="Taille du texte"><option value="normal" '+(!state.largeText ? "selected" : "")+'>Normale</option><option value="large" '+(state.largeText ? "selected" : "")+'>Grande</option></select></div>' +
+    '<div class="settings-row"><div class="settings-label"><strong>Grande police</strong><small>Agrandir le texte des leçons pour mieux le lire.</small></div><button id="textSizeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.largeText+'" aria-label="'+(state.largeText ? "Désactiver la grande police" : "Activer la grande police")+'"><span></span></button></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Effets sonores</strong><small>Petit son discret lors des pressions.</small></div><button id="soundSwitch" class="switch" type="button" role="switch" aria-checked="'+state.soundEnabled+'" aria-label="Activer les effets sonores"><span></span></button></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Animations</strong><small>Choisir la quantité de mouvements.</small></div><select id="motionLevel" class="settings-select" aria-label="Niveau des animations"><option value="all" '+(state.motion === "all" ? "selected" : "")+'>Toutes</option><option value="reduced" '+(state.motion === "reduced" ? "selected" : "")+'>Réduites</option><option value="none" '+(state.motion === "none" ? "selected" : "")+'>Aucune</option></select></div></section>' +
     '<div class="settings-section-title">Mes données</div><section class="settings-card">' +
@@ -517,7 +523,13 @@ function settingsScreen() {
   document.getElementById("editOnboarding").addEventListener("click", () => { onboardingScreen(2); });
   document.getElementById("openOffers").addEventListener("click", () => { location.hash = "#/offres"; });
   document.getElementById("themeSwitch").addEventListener("click", () => { state.dark = !state.dark; saveState(); setTheme(); settingsScreen(); });
-  document.getElementById("textSize").addEventListener("change", (event) => { state.largeText = event.target.value === "large"; saveState(); setTheme(); });
+  document.getElementById("textSizeSwitch").addEventListener("click", (event) => {
+    state.largeText = !state.largeText;
+    saveState();
+    setTheme();
+    event.currentTarget.setAttribute("aria-checked", String(state.largeText));
+    event.currentTarget.setAttribute("aria-label", state.largeText ? "Désactiver la grande police" : "Activer la grande police");
+  });
   document.getElementById("soundSwitch").addEventListener("click", () => { state.soundEnabled = !state.soundEnabled; saveState(); settingsScreen(); });
   document.getElementById("motionLevel").addEventListener("change", (event) => { state.motion = event.target.value; saveState(); setTheme(); });
   document.getElementById("openTerms").addEventListener("click", () => { location.hash = "#/cgv"; });
@@ -527,7 +539,7 @@ function settingsScreen() {
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a"); link.href = url; link.download = "clario-mes-donnees.json"; link.click();
-    URL.revokeObjectURL(url);
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     toast("Votre copie est prête.");
   });
   document.getElementById("resetProgress").addEventListener("click", () => {
@@ -612,7 +624,15 @@ function route() {
   document.querySelector(".bottom-nav").hidden = false;
   const hashValue = location.hash.replace(/^#\/?/, "");
   const [rawPath, rawQuery = ""] = hashValue.split("?");
-  const raw = decodeURIComponent(rawPath);
+  let raw = "";
+  try {
+    raw = decodeURIComponent(rawPath);
+  } catch {
+    location.hash = "#/";
+    homeScreen();
+    toast("Cette adresse n’est pas reconnue. Retour à l’accueil.");
+    return;
+  }
   if (!raw) { homeScreen(); return; }
   if (raw === "catalogue") { catalogueScreen(); return; }
   if (raw === "progression") { progressionScreen(); return; }

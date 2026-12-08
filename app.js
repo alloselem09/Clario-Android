@@ -424,6 +424,8 @@ function initClarioGesturePractice(root) {
   const appTitle = root.querySelector("[data-app-title]");
   const appContent = root.querySelector("[data-app-content]");
   const recent = root.querySelector("[data-practice-recent]");
+  const menuClose = root.querySelector("[data-menu-close]");
+  const appBack = root.querySelector("[data-app-back]");
   if (!screen || !instruction || !feedback || !count) return;
   const order = ["tap","hold","up","down","side","pinch","home","back","buttons","fingerprint","face"];
   const tasks = {
@@ -497,6 +499,18 @@ function initClarioGesturePractice(root) {
       (task === "fingerprint" ? fingerprint : face).classList.add("is-visible");
     }
   };
+  if (menuClose) menuClose.addEventListener("click", () => menu.classList.remove("is-visible"));
+  if (appBack) appBack.addEventListener("click", () => appView.classList.remove("is-visible"));
+  if (drawer) drawer.addEventListener("click", () => drawer.classList.remove("is-visible"));
+  if (notifications) notifications.addEventListener("click", () => notifications.classList.remove("is-visible"));
+  screen.addEventListener("click", event => {
+    if ((active === "fingerprint" || active === "face") && !lock.classList.contains("is-visible") &&
+        !event.target.closest("[data-practice-fingerprint],[data-practice-face]")) {
+      lock.classList.add("is-visible");
+      (active === "fingerprint" ? fingerprint : face).classList.add("is-visible");
+      feedback.textContent = "Le téléphone est reverrouillé. Essayez encore.";
+    }
+  });
   root.querySelectorAll("[data-task]").forEach(button => button.addEventListener("click", () => prepare(button.dataset.task)));
   const taskList = root.querySelector(".practice-task-list");
   if (taskList) taskList.hidden = true;
@@ -512,7 +526,14 @@ function initClarioGesturePractice(root) {
     }
     const nav = button.dataset.nav;
     const sequence = ["back","home","recent"];
-    const used = root.querySelectorAll("[data-nav].is-used").length;
+    let used = root.querySelectorAll("[data-nav].is-used").length;
+    if (used === 3) {
+      root.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("is-used"));
+      if (recent) recent.classList.remove("is-visible");
+      setApp("Paramètres", true);
+      used = 0;
+      feedback.textContent = "Nouvel essai : commencez par Retour.";
+    }
     if (nav !== sequence[used]) {
       feedback.textContent = "Suivez l’ordre : Retour, Accueil, puis Applications récentes.";
       return;
@@ -607,6 +628,12 @@ function initClarioGesturePractice(root) {
       const name = names[key] || "Photos";
       setApp(name);
       success("L’application " + name + " s’ouvre.");
+    }
+    if ((active === "home" || active === "back") && gestureStart &&
+        gestureStart.target.closest(".practice-app") &&
+        Math.hypot(end.x-gestureStart.x,end.y-gestureStart.y) < 18) {
+      setApp(active === "home" ? "Photos" : "Paramètres", active === "back");
+      feedback.textContent = "Application ouverte. Vous pouvez refaire le geste.";
     }
     if (["up","down","side","home","back"].includes(active) && gestureStart) {
       const rect = screen.getBoundingClientRect();

@@ -881,3 +881,14 @@ body.dark .settings-logout {border-color:rgba(255,170,170,.38)}
 .onboarding-motivation-check { display:grid; place-items:center; flex:0 0 22px; width:22px; height:22px; border:1.5px solid var(--muted); border-radius:6px; color:#fff; font-size:14px; font-weight:800; }
 .onboarding-motivation-option.selected .onboarding-motivation-check { border-color:var(--green); background:var(--green); }
 .onboarding-motivation-option:focus-within { outline:3px solid var(--blue); outline-offset:3px; }
+
+/* Specific gesture targets */
+.gesture-buttons .gesture-finger{animation:g-button-touch 3.6s ease-in-out infinite}
+.gesture-buttons .gesture-glow{animation:g-button-ring 3.6s ease-out infinite}
+@keyframes g-button-touch{0%,18%,100%{top:72%;left:50%}30%,43%{top:88%;left:17%}58%,70%{top:88%;left:50%}82%{top:88%;left:83%}}
+@keyframes g-button-ring{0%,20%,100%{opacity:0;transform:translate(-50%,-50%) scale(.5)}35%,42%,62%,69%,86%,93%{opacity:.75;transform:translate(-50%,-50%) scale(1.25)}}
+.gesture-fingerprint .gesture-finger{animation:g-fingerprint-touch 3s cubic-bezier(.4,0,.2,1) infinite}
+.gesture-fingerprint .gesture-glow{animation:g-fingerprint-ring 3s ease-out infinite}
+@keyframes g-fingerprint-touch{0%,18%,100%{top:78%;opacity:1}38%,62%{top:52%;opacity:1}78%{top:78%;opacity:1}}
+@keyframes g-fingerprint-ring{0%,35%,100%{opacity:0;transform:translate(-50%,-50%) scale(.5)}48%,65%{opacity:.8;transform:translate(-50%,-50%) scale(1.5)}}
+.gesture-face .gesture-finger,.gesture-face .gesture-glow{display:none}

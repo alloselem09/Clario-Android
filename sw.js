@@ -1,4 +1,4 @@
-const CACHE_NAME = "clario-shell-v32";
+const CACHE_NAME = "clario-shell-v33";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -40,13 +40,30 @@ self.addEventListener("fetch", (event) => {
 
   const isAppFile = /\.(?:html?|css|js)$/.test(url.pathname);
   if (isAppFile || event.request.mode === "navigate") {
-    event.respondWith(fetch(event.request).then((response) => {
-      if (response && response.ok) {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(event.request);
+        if (response && response.ok) {
+          try {
+            const cache = await caches.open(CACHE_NAME);
+            await cache.put(event.request, response.clone());
+          } catch {}
+        }
+        return response;
+      } catch {
+        const cached = await caches.match(event.request);
+        if (cached) return cached;
+        if (event.request.mode === "navigate") {
+          const fallback = await caches.match("./index.html");
+          if (fallback) return fallback;
+        }
+        return new Response("Clario est temporairement indisponible hors connexion.", {
+          status: 503,
+          statusText: "Service Unavailable",
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
       }
-      return response;
-    }).catch(() => caches.match(event.request).then((cached) => cached || caches.match("./index.html"))));
+    })());
     return;
   }
 

@@ -935,3 +935,11 @@ body.dark .practice-task.is-active,body.dark-theme .practice-task.is-active{back
 body.dark .practice-instruction,body.dark-theme .practice-instruction{background:#263b5b;color:#dce8ff}
 body.dark .practice-feedback,body.dark-theme .practice-feedback{background:#26364a;color:#dce6f2}
 @media(prefers-reduced-motion:reduce){.practice-photo-view,.practice-screen.is-shifted .practice-wallpaper{transition:none}}
+
+
+/* Clario 0.1 — retour visuel explicite pendant l’appui long */
+.clario-practice .practice-app{position:relative;touch-action:none;-webkit-user-select:none;user-select:none}
+.clario-practice .practice-app.is-holding .app-symbol{transform:scale(.88);box-shadow:0 0 0 5px rgba(49,95,206,.22),0 0 0 10px rgba(49,95,206,.10);transition:transform .18s,box-shadow .18s}
+.clario-practice .practice-context-menu.is-visible{animation:practice-menu-pop .2s ease-out}
+@keyframes practice-menu-pop{from{opacity:0;transform:translateY(7px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.clario-practice .practice-context-menu.is-visible{animation:none}.clario-practice .practice-app.is-holding .app-symbol{transition:none}}

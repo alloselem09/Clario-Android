@@ -405,8 +405,8 @@ function showLessonCelebration() {
     window.setTimeout(() => overlay.remove(), 350);
   }, 1850);
 }
-function initClarioGesturePractice() {
-  const root = document.querySelector("[data-clario-practice]");
+function initClarioGesturePractice(root) {
+  root = root || document.querySelector("[data-clario-practice]");
   if (!root || root.dataset.ready === "true") return;
   root.dataset.ready = "true";
   const screen = root.querySelector("[data-practice-screen]");
@@ -434,7 +434,7 @@ function initClarioGesturePractice() {
     face: ["Touchez le symbole du visage pour lancer la reconnaissance faciale.", "Touchez le symbole du visage."]
   };
   const passed = new Set(), navPressed = new Set();
-  let active = "hold", pointers = new Map(), holdTimer = 0, holdDone = false;
+  let active = root.dataset.practiceTask || "hold", pointers = new Map(), holdTimer = 0, holdDone = false;
   let gestureStart = null, pinchStartDistance = 0, pinchExpanded = false;
   const resetVisuals = () => {
     [menu,notifications,drawer,photo,fingerprint,face].forEach(el => el && el.classList.remove("is-visible","is-zoomed","is-success"));
@@ -463,6 +463,7 @@ function initClarioGesturePractice() {
     screen.classList.add("is-success");
   };
   root.querySelectorAll("[data-task]").forEach(b => b.addEventListener("click", () => choose(b.dataset.task)));
+  if (root.dataset.practiceTask) { const taskList=root.querySelector(".practice-task-list"); if(taskList)taskList.hidden=true; choose(active); }
   const resetButton = root.querySelector("[data-practice-reset]");
   if (resetButton) resetButton.addEventListener("click", () => {
     passed.delete(active);
@@ -574,7 +575,16 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
     '<section class="lesson-step-card"><p class="eyebrow">'+escapeHTML(step.category || step.title)+'</p><article class="lesson-content">'+step.html+'</article></section>'+
     '<div class="lesson-step-footer">'+previous+next+'</div>'+
     (isLast && allLessons[allLessonsIndex + 1] ? '<a class="lesson-next-course" href="#/'+encodeURIComponent(allLessons[allLessonsIndex + 1].id)+'">Passer à la leçon suivante <span>→</span></a>' : (isLast ? '<a class="lesson-next-course" href="#/progression">Voir ma progression →</a>' : ''));
-  if (String(lesson.id) === "0.1") initClarioGesturePractice();
+  if (String(lesson.id) === "0.1") {
+    const slot = appRoot.querySelector("[data-practice-slot]");
+    const templateSource = new DOMParser().parseFromString((window.CONTENT || {})["0.1"] || "", "text/html").querySelector(".clario-practice-template [data-clario-practice]");
+    if (slot && templateSource) {
+      const simulator = templateSource.cloneNode(true);
+      simulator.dataset.practiceTask = slot.dataset.practiceSlot;
+      slot.appendChild(simulator);
+      initClarioGesturePractice(simulator);
+    }
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
   const previousButton = document.getElementById("previousStep");
   if (previousButton) previousButton.addEventListener("click", () => {

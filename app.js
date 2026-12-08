@@ -113,16 +113,17 @@ function bindGlobalButtonFeedback() {
 }
 
 function completedCount() {
-  return allLessons.filter((lesson) => state.done[lesson.id]).length;
+  return allLessons.filter((lesson) => isLessonUnlocked(lesson.id) && state.done[lesson.id]).length;
 }
 function percentage() {
-  return allLessons.length ? Math.round(completedCount() / allLessons.length * 100) : 0;
+  const accessibleCount = allLessons.filter((lesson) => isLessonUnlocked(lesson.id)).length;
+  return accessibleCount ? Math.round(completedCount() / accessibleCount * 100) : 0;
 }
 function nextLesson() {
   return allLessons.find((lesson) => isLessonUnlocked(lesson.id) && !state.done[lesson.id]) || allLessons.find((lesson) => isLessonUnlocked(lesson.id)) || null;
 }
 function moduleProgress(module) {
-  const lessons = module.l || [];
+  const lessons = (module.l || []).filter((lesson) => isLessonUnlocked(String(lesson[0])));
   const count = lessons.filter((lesson) => state.done[String(lesson[0])]).length;
   return { count, total: lessons.length, percent: lessons.length ? Math.round(count / lessons.length * 100) : 0 };
 }
@@ -154,10 +155,11 @@ function moduleCard(module, index, mode) {
   const progress = moduleProgress(module);
   const title = moduleTitle(module.n);
   if (mode === "home") {
-    return '<article class="module-card"><a class="module-head" href="#/catalogue"><span class="module-head-row"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-count">'+progress.count+'/'+progress.total+'</span></span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.percent+' % terminé</small><span class="module-progress"><span style="width:'+progress.percent+'%"></span></span></span></a></article>';
+    const hasAccess = progress.total > 0;
+    return '<article class="module-card '+(!hasAccess ? "module-card-locked" : "")+'"><a class="module-head" href="#/catalogue"><span class="module-head-row"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-count">'+(hasAccess ? progress.count+'/'+progress.total : "🔒")+'</span></span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+(hasAccess ? progress.percent+' % terminé' : "Accès complet requis")+'</small>'+(hasAccess ? '<span class="module-progress"><span style="width:'+progress.percent+'%"></span></span>' : '')+'</span></a></article>';
   }
   const lessons = module.l || [];
-  return '<section class="catalogue-module"><button class="module-head" type="button" aria-expanded="false"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+progress.count+' / '+progress.total+' leçons terminées</small><span class="catalogue-progress"><span style="width:'+progress.percent+'%"></span></span></span><span class="module-open"><span class="chevron">+</span><small>Voir</small></span></button><div class="lesson-list" hidden>'+lessons.map((lesson, lessonIndex) => {
+  return '<section class="catalogue-module '+(progress.total ? "" : "catalogue-module-locked")+'"><button class="module-head" type="button" aria-expanded="false"><span class="module-icon">'+(icons[index] || "📘")+'</span><span class="module-meta"><strong>'+escapeHTML(title)+'</strong><small>'+(progress.total ? progress.count+' / '+progress.total+' leçons accessibles terminées' : "Accès complet requis")+'</small><span class="catalogue-progress"><span style="width:'+progress.percent+'%"></span></span></span><span class="module-open"><span class="chevron">+</span><small>Voir</small></span></button><div class="lesson-list" hidden>'+lessons.map((lesson, lessonIndex) => {
     const id = String(lesson[0]);
     const done = Boolean(state.done[id]);
     const unlocked = isLessonUnlocked(id);
@@ -238,13 +240,14 @@ function progressionScreen() {
   setActiveTab("progression");
   const count = completedCount();
   const percent = percentage();
-  const rows = modules.map((module) => {
+  const accessibleCount = allLessons.filter((lesson) => isLessonUnlocked(lesson.id)).length;
+  const rows = modules.filter((module) => (module.l || []).some((lesson) => isLessonUnlocked(String(lesson[0])))).map((module) => {
     const p = moduleProgress(module);
     return '<div class="progress-module"><div class="progress-module-head"><span>'+escapeHTML(moduleTitle(module.n))+'</span><span>'+p.count+'/'+p.total+'</span></div><div class="progress-track"><div class="progress-fill" style="width:'+p.percent+'%"></div></div></div>';
   }).join("");
   appRoot.innerHTML = '<p class="eyebrow">VOTRE CHEMIN PARCOURU</p><h1 class="page-title">Votre progression</h1><p class="page-subtitle">Chaque leçon terminée est un pas de plus vers l’autonomie.</p>'+
-    '<section class="progress-hero"><p class="eyebrow">Votre parcours Clario</p><strong>'+percent+' %</strong><p>'+count+' leçon'+(count > 1 ? "s" : "")+' terminée'+(count > 1 ? "s" : "")+' sur '+allLessons.length+'</p><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div></section>'+
-    '<div class="overview-grid"><div class="overview-card"><strong>'+count+'</strong><small>Leçons terminées</small></div><div class="overview-card"><strong>'+Math.max(0,allLessons.length-count)+'</strong><small>Leçons à découvrir</small></div></div>'+
+    '<section class="progress-hero"><p class="eyebrow">Votre parcours Clario</p><strong>'+percent+' %</strong><p>'+count+' leçon'+(count > 1 ? "s" : "")+' terminée'+(count > 1 ? "s" : "")+' sur '+accessibleCount+' accessibles</p><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div></section>'+
+    '<div class="overview-grid"><div class="overview-card"><strong>'+count+'</strong><small>Leçons terminées</small></div><div class="overview-card"><strong>'+Math.max(0,accessibleCount-count)+'</strong><small>Leçons accessibles restantes</small></div></div>'+
     '<div class="section-head"><h2>Votre avancement par thème</h2></div>'+rows;
 }
 function buildLessonSteps(content) {

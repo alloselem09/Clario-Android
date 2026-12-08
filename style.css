@@ -695,3 +695,17 @@ body.dark .lesson-link.locked .lesson-name small,
 body.dark .lesson-link.locked .lesson-status {color:#b4c0b8}
 body.dark .lesson-link.locked {background:rgba(255,255,255,.055)}
 body.dark .gesture-caption {color:#b0bdcd}
+
+
+/* États verrouillés et messages d'erreur lisibles dans les deux thèmes */
+.module-card-locked .module-icon {background:#edf1ef;color:#586a60}
+.module-card-locked .module-meta small,
+.catalogue-module-locked .module-meta small {color:#586a60;font-weight:700}
+body.dark .module-card-locked .module-icon {background:#2b3a31;color:#c3d0c8}
+body.dark .module-card-locked .module-meta small,
+body.dark .catalogue-module-locked .module-meta small {color:#b4c0b8}
+body.dark .settings-action-danger,
+body.dark .settings-logout,
+body.dark .beta-code-error {color:#ffaaaa}
+body.dark .settings-action-danger,
+body.dark .settings-logout {border-color:rgba(255,170,170,.38)}

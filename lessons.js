@@ -47,7 +47,6 @@ window.CONTENT={
 <h2>🙂 Déverrouiller avec son visage</h2>
 <p>Le téléphone utilise la caméra avant. Réveillez l’écran, regardez le téléphone : il se déverrouille. Même chemin que l’empreinte, en choisissant <strong>Déverrouillage par reconnaissance faciale</strong>. Tous les modèles ne l’ont pas.</p><div data-practice-slot="face"></div>
 <div class="box"><p><strong>⚠️ Important :</strong> empreinte et visage confirment que c’est bien vous. Gardez votre code secret et ne le communiquez à personne.</p></div>
-<h2>🎮 À vous de jouer</h2><p>Choisissez l’un des 11 exercices. Lisez la consigne, puis faites le geste directement sur le téléphone simulé ci-dessous.</p>
 <div class="clario-practice-template" hidden><div class="clario-practice" data-clario-practice>
 <p><strong>Maintenant, c’est à vous !</strong> Pour chaque exercice, lisez la consigne puis réalisez vous-même le geste sur l’écran du téléphone simulé. Les 11 gestes sont à pratiquer : appui long, toucher, balayages, zoom, navigation et déverrouillage.</p>
 <div class="practice-task-list" aria-label="Choisir un exercice">
@@ -59,9 +58,13 @@ window.CONTENT={
 <div class="practice-screen" data-practice-screen>
 <div class="practice-wallpaper"><span class="practice-widget">MARDI · 9:41<br><strong>Bonjour !</strong></span>
 <div class="practice-app-grid"><button type="button" class="practice-app" data-practice-app="mail"><span class="app-symbol app-mail">✉</span><small>Messages</small></button><button type="button" class="practice-app" data-practice-app="camera"><span class="app-symbol app-camera">📷</span><small>Appareil photo</small></button><button type="button" class="practice-app" data-practice-app="photos"><span class="app-symbol app-photos">🌄</span><small>Photos</small></button><button type="button" class="practice-app" data-practice-app="settings"><span class="app-symbol app-settings">⚙</span><small>Paramètres</small></button></div>
+<div class="practice-app-view" data-practice-app-view><div class="practice-appbar"><button type="button" data-app-back>‹</button><strong data-app-title>Photos</strong><span>⋮</span></div><div class="practice-app-content" data-app-content></div></div>
+<div class="practice-recent-view" data-practice-recent><strong>Applications récentes</strong><div class="practice-recent-card">🌄<span>Photos</span></div><div class="practice-recent-card">⚙️<span>Paramètres</span></div></div>
+<div class="practice-lockscreen" data-practice-lock><span>9:41</span><strong>Mardi 8 décembre</strong><small>Balayez pour déverrouiller</small></div>
 <div class="practice-notifications" data-practice-notifications><strong>Notifications</strong><span>Vous n’avez pas de nouveau message.</span></div>
+<div class="practice-home-page-two" data-practice-home-two><span class="practice-widget">VOS RACCOURCIS<br><strong>Mes applications</strong></span><div class="practice-app-grid"><button type="button" class="practice-app" data-practice-app="calendar"><span class="app-symbol">📅</span><small>Agenda</small></button><button type="button" class="practice-app" data-practice-app="clock"><span class="app-symbol">⏰</span><small>Horloge</small></button><button type="button" class="practice-app" data-practice-app="files"><span class="app-symbol">📁</span><small>Fichiers</small></button><button type="button" class="practice-app" data-practice-app="maps"><span class="app-symbol">🗺️</span><small>Cartes</small></button></div></div>
 <div class="practice-app-drawer" data-practice-drawer><strong>Toutes les applications</strong><span>📞 Téléphone　✉ Messages</span><span>📷 Appareil photo　⚙ Paramètres</span></div>
-<div class="practice-photo-view" data-practice-photo>🌄</div>
+<div class="practice-photo-view" data-practice-photo aria-label="Photo de paysage"><div class="practice-photo-sky"><span class="practice-sun"></span><span class="practice-mountain mountain-back"></span><span class="practice-mountain mountain-front"></span><span class="practice-lake"></span></div><div class="practice-photo-toolbar"><span>‹</span><strong>Vacances.jpg</strong><span>♡　⋮</span></div><div class="practice-photo-hint">Écartez deux doigts pour agrandir</div></div>
 <div class="practice-context-menu" data-practice-menu><strong>Appareil photo</strong><span>ℹ️ Informations</span><span>📌 Épingler</span></div>
 <div class="practice-fingerprint" data-practice-fingerprint>◎</div>
 <div class="practice-face" data-practice-face>◡</div>
@@ -71,7 +74,7 @@ window.CONTENT={
 <div class="practice-feedback" data-practice-feedback role="status" aria-live="polite">À vous de jouer !</div>
 <div class="practice-actions"><button type="button" class="practice-reset" data-practice-reset>Recommencer cet exercice</button><span data-practice-count>0 / 11 réussis</span></div>
 </div>
-</div>
+</div></div>
 <h2>🆘 Si ça ne fonctionne pas</h2>
 <p>🔹 <strong>Le geste ne répond pas :</strong> recommencez lentement, en partant bien du bord de l’écran.<br>🔹 <strong>L’empreinte n’est pas reconnue :</strong> nettoyez le capteur et votre doigt, qui doit être sec. Sinon, utilisez votre code.<br>🔹 <strong>Vous ne trouvez pas ces options :</strong> votre modèle ne possède peut-être pas cette fonction. Ce n’est pas une panne.<br>🔹 <strong>Vos menus sont différents :</strong> utilisez la loupe 🔍 en haut des <strong>Paramètres</strong> et tapez le mot cherché (par exemple « empreinte »).</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> toucher = sélectionner ; maintenir = afficher des options ; balayer = se déplacer ; pincer ou écarter = zoomer. En cas de doute, la loupe des Paramètres retrouve presque tout.</p></div>`

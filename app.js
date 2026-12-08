@@ -405,6 +405,100 @@ function showLessonCelebration() {
     window.setTimeout(() => overlay.remove(), 350);
   }, 1850);
 }
+function initClarioGesturePractice() {
+  const root = document.querySelector("[data-clario-practice]");
+  if (!root || root.dataset.ready === "true") return;
+  root.dataset.ready = "true";
+  const screen = root.querySelector("[data-practice-screen]");
+  const instruction = root.querySelector("[data-practice-instruction]");
+  const feedback = root.querySelector("[data-practice-feedback]");
+  const count = root.querySelector("[data-practice-count]");
+  const menu = root.querySelector("[data-practice-menu]");
+  const notifications = root.querySelector("[data-practice-notifications]");
+  const drawer = root.querySelector("[data-practice-drawer]");
+  const photo = root.querySelector("[data-practice-photo]");
+  const fingerprint = root.querySelector("[data-practice-fingerprint]");
+  const face = root.querySelector("[data-practice-face]");
+  const tasks = {
+    tap: ["Touchez brièvement l’icône Appareil photo.", "Touchez l’icône Appareil photo."],
+    hold: ["Maintenez le doigt sur l’icône Appareil photo pendant environ une seconde.", "Gardez le doigt posé sans bouger."],
+    up: ["Faites glisser votre doigt du bas vers le haut pour afficher les applications.", "Partez du bas de l’écran et glissez vers le haut."],
+    down: ["Partez du haut de l’écran et faites glisser vers le bas pour ouvrir les notifications.", "Commencez tout en haut et glissez vers le bas."],
+    side: ["Faites glisser votre doigt horizontalement sur l’écran.", "Glissez franchement vers la gauche ou la droite."],
+    pinch: ["Posez deux doigts sur la photo et écartez-les pour l’agrandir.", "Utilisez deux doigts en même temps pour agrandir la photo."],
+    home: ["Touchez le bouton rond ● en bas pour revenir à l’accueil.", "Touchez le bouton Accueil en bas du téléphone."],
+    back: ["Touchez le bouton ‹ en bas pour revenir en arrière.", "Touchez le bouton Retour en bas du téléphone."],
+    buttons: ["Touchez le bouton ▮ pour afficher les applications récentes.", "Touchez le bouton des applications récentes."],
+    fingerprint: ["Touchez le symbole d’empreinte au centre pour déverrouiller.", "Touchez le capteur d’empreinte."],
+    face: ["Touchez l’écran de reconnaissance faciale pour lancer la vérification.", "Touchez le symbole du visage."]
+  };
+  const passed = new Set();
+  let active = "tap", pointers = new Map(), holdTimer = 0, holdDone = false, startPoint = null, moved = false;
+  const resetVisuals = () => {
+    [menu,notifications,drawer,photo,fingerprint,face].forEach(el=>el.classList.remove("is-visible","is-zoomed","is-success"));
+    screen.classList.remove("is-shifted");
+  };
+  const choose = (task) => {
+    if (!tasks[task]) return;
+    active = task; pointers.clear(); clearTimeout(holdTimer); holdDone = false; moved = false; startPoint = null;
+    resetVisuals();
+    root.querySelectorAll("[data-task]").forEach(b=>b.classList.toggle("is-active",b.dataset.task===task));
+    instruction.textContent = tasks[task][0];
+    feedback.textContent = "À vous de jouer !";
+    screen.dataset.task = task;
+    if (task === "pinch") photo.classList.add("is-visible");
+    if (task === "fingerprint") fingerprint.classList.add("is-visible");
+    if (task === "face") face.classList.add("is-visible");
+  };
+  const success = (message) => {
+    if (passed.has(active)) { feedback.textContent = "Déjà réussi ! Choisissez un autre geste."; return; }
+    passed.add(active); feedback.textContent = "Bravo ! " + message;
+    count.textContent = passed.size + " / 11 réussis";
+    root.querySelector('[data-task="'+active+'"]').classList.add("is-complete");
+    screen.classList.add("is-success");
+  };
+  root.querySelectorAll("[data-task]").forEach(b=>b.addEventListener("click",()=>choose(b.dataset.task)));
+  root.querySelector("[data-practice-reset]").addEventListener("click",()=>{passed.delete(active);root.querySelector('[data-task="'+active+'"]').classList.remove("is-complete");count.textContent=passed.size+" / 11 réussis";choose(active);});
+  root.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
+    if ((active==="home"&&b.dataset.nav==="home")||(active==="back"&&b.dataset.nav==="back")||(active==="buttons"&&b.dataset.nav==="recent")) {
+      success(active==="home"?"Vous êtes revenu à l’accueil.":active==="back"?"Vous avez utilisé Retour.":"Vous avez affiché les applications récentes.");
+    } else feedback.textContent = "Ce bouton est visible, mais ce n’est pas le geste demandé pour cet exercice.";
+  }));
+  [fingerprint,face].forEach(el=>el.addEventListener("click",()=>{if(active==="fingerprint"&&el===fingerprint)success("L’empreinte est reconnue dans cette simulation.");else if(active==="face"&&el===face)success("La reconnaissance faciale est simulée.");}));
+  const point = e => ({x:e.clientX,y:e.clientY});
+  screen.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"&&e.button!==0)return;
+    pointers.set(e.pointerId,point(e));
+    if(pointers.size===1){startPoint=point(e);moved=false;holdDone=false;
+      if(active==="hold"&&e.target.closest('[data-practice-app="camera"]')) holdTimer=window.setTimeout(()=>{holdDone=true;menu.classList.add("is-visible");success("Le menu de l’application apparaît après l’appui long.");},750);
+    }
+    if(active==="pinch"&&pointers.size===2){clearTimeout(holdTimer);const pts=[...pointers.values()];startPoint={distance:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y)};}
+  });
+  screen.addEventListener("pointermove",e=>{
+    if(!pointers.has(e.pointerId))return;
+    const prev=pointers.get(e.pointerId), now=point(e);
+    if(Math.hypot(now.x-prev.x,now.y-prev.y)>7)moved=true;
+    pointers.set(e.pointerId,now);
+    if(active==="pinch"&&pointers.size>=2&&startPoint&&startPoint.distance){const pts=[...pointers.values()];const d=Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y);if(d>startPoint.distance+24){photo.classList.add("is-zoomed");success("La photo a été agrandie avec deux doigts.");}}
+  });
+  const finishPointer=e=>{
+    if(!pointers.has(e.pointerId))return;
+    const end=point(e), start=pointers.get(e.pointerId);pointers.delete(e.pointerId);
+    if(active==="hold"){clearTimeout(holdTimer);if(!holdDone&&startPoint&&Math.hypot(end.x-startPoint.x,end.y-startPoint.y)>14)feedback.textContent="Essayez de garder le doigt immobile plus longtemps.";else if(!holdDone)feedback.textContent="Maintenez un peu plus longtemps sur l’icône.";}
+    if(active==="tap"&&startPoint&&!moved&&e.target.closest('[data-practice-app="camera"]'))success("L’application est sélectionnée.");
+    if(["up","down","side"].includes(active)&&startPoint&&!moved===false){
+      const dx=end.x-startPoint.x,dy=end.y-startPoint.y;
+      if(active==="up"&&dy < -35){drawer.classList.add("is-visible");success("Le tiroir des applications s’ouvre.");}
+      else if(active==="down"&&dy>35&&startPoint.y-screen.getBoundingClientRect().top<48){notifications.classList.add("is-visible");success("Le panneau des notifications descend.");}
+      else if(active==="side"&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){screen.classList.add("is-shifted");success("Vous avez changé de page.");}
+      else if(Math.abs(dx)>18||Math.abs(dy)>18)feedback.textContent="Le mouvement n’est pas tout à fait celui demandé. Réessayez.";
+    }
+  };
+  screen.addEventListener("pointerup",finishPointer);
+  screen.addEventListener("pointercancel",finishPointer);
+  choose("tap");
+}
+
 function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
   setActiveTab("catalogue");
   const current = Math.max(0, Math.min(stepIndex, steps.length - 1));
@@ -424,6 +518,7 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
     '<section class="lesson-step-card"><p class="eyebrow">'+escapeHTML(step.category || step.title)+'</p><article class="lesson-content">'+step.html+'</article></section>'+
     '<div class="lesson-step-footer">'+previous+next+'</div>'+
     (isLast && allLessons[allLessonsIndex + 1] ? '<a class="lesson-next-course" href="#/'+encodeURIComponent(allLessons[allLessonsIndex + 1].id)+'">Passer à la leçon suivante <span>→</span></a>' : (isLast ? '<a class="lesson-next-course" href="#/progression">Voir ma progression →</a>' : ''));
+  if (String(lesson.id) === "0.1") initClarioGesturePractice();
   window.scrollTo({ top: 0, behavior: "smooth" });
   const previousButton = document.getElementById("previousStep");
   if (previousButton) previousButton.addEventListener("click", () => {

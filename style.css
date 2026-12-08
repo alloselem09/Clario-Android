@@ -654,3 +654,44 @@ button[aria-disabled="true"] {cursor:not-allowed;opacity:.58}
   body.large-text .lesson-content h3,
   body.large-text .lesson-step-card .lesson-content h3 {font-size:19px !important}
 }
+
+
+/* Lisibilité et contraste : textes secondaires encore lisibles */
+:root {--muted:#66727a}
+.welcome-line {color:#66727a}
+.nav-item {color:#65736a;font-size:11px}
+.overview-card small,.next-copy small {font-size:11px}
+.module-meta small {font-size:11px}
+.catalogue-module .module-meta small {font-size:11px}
+.module-open small {font-size:11px}
+.lesson-link {font-size:12px}
+.lesson-name small {color:#65736a;font-size:11px}
+.lesson-number {font-size:11px}
+.settings-label small {font-size:12px;line-height:1.5}
+.settings-section-title {font-size:11px}
+.settings-link-row small {font-size:12px;line-height:1.5}
+.settings-logout-copy small,.settings-beta-note {font-size:12px}
+.beta-unlock-banner small {font-size:12px}
+.lesson-step-count {font-size:11px}
+.lesson-meta-pills span {font-size:11px}
+.gesture-caption {color:#586a60;font-size:11px}
+.search-wrap input::placeholder {color:#66736b}
+.lesson-link.done .lesson-name {color:#5f6b64}
+.lesson-link.done .lesson-check {color:#586a60}
+.lesson-link.locked {
+  opacity:1;
+  filter:none;
+  background:#f1f4f2;
+}
+.lesson-link.locked .lesson-name,
+.lesson-link.locked .lesson-name small,
+.lesson-link.locked .lesson-status {color:#586a60}
+body.dark .nav-item:not(.active) {color:#b4c0b8}
+body.dark .lesson-name small,
+body.dark .lesson-link.done .lesson-name,
+body.dark .lesson-link.done .lesson-check,
+body.dark .lesson-link.locked .lesson-name,
+body.dark .lesson-link.locked .lesson-name small,
+body.dark .lesson-link.locked .lesson-status {color:#b4c0b8}
+body.dark .lesson-link.locked {background:rgba(255,255,255,.055)}
+body.dark .gesture-caption {color:#b0bdcd}

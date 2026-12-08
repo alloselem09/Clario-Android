@@ -943,3 +943,50 @@ body.dark .practice-feedback,body.dark-theme .practice-feedback{background:#2636
 .clario-practice .practice-context-menu.is-visible{animation:practice-menu-pop .2s ease-out}
 @keyframes practice-menu-pop{from{opacity:0;transform:translateY(7px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.clario-practice .practice-context-menu.is-visible{animation:none}.clario-practice .practice-app.is-holding .app-symbol{transition:none}}
+
+/* Simulateur Clario 0.1 : contextes Android distincts par geste */
+.clario-practice .practice-home-page-two{position:absolute;inset:0;padding:17px 13px;opacity:0;pointer-events:none;transform:translateX(100%);transition:transform .24s,opacity .24s}
+.clario-practice .practice-screen.is-second-page .practice-home-page-two{opacity:1;pointer-events:auto;transform:translateX(0)}
+.clario-practice .practice-screen.is-second-page .practice-wallpaper{transform:translateX(-100%);transition:transform .24s}
+.clario-practice .practice-app-view{display:none;position:absolute;inset:0;z-index:3;background:#f6f8fc;color:#24354a;flex-direction:column}
+.clario-practice .practice-app-view.is-visible{display:flex}
+.clario-practice .practice-appbar{height:48px;display:flex;align-items:center;gap:12px;padding:0 12px;background:#fff;border-bottom:1px solid #e2e8f0;font-size:13px}
+.clario-practice .practice-appbar button{border:0;background:transparent;font-size:24px;color:#40536d}
+.clario-practice .practice-appbar strong{flex:1}
+.clario-practice .practice-app-content{padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.clario-practice .practice-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.clario-practice .practice-gallery-photo{height:95px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#8db9dc,#e4d4b8 52%,#6f9c82);font-size:35px}
+.clario-practice .practice-gallery p{grid-column:1/-1;font-size:11px;color:#536477}
+.clario-practice .practice-message,.clario-practice .practice-setting-row{padding:12px;border-radius:12px;background:#fff;border:1px solid #e5eaf1;font-size:12px}
+.clario-practice .practice-message{display:flex;flex-direction:column;gap:5px}
+.clario-practice .practice-message small{color:#7b8797}
+.clario-practice .practice-camera{height:245px;border-radius:14px;background:#253246;color:#fff;display:flex;align-items:center;justify-content:space-around;flex-direction:column}
+.clario-practice .practice-camera-lens{width:105px;height:105px;border:8px solid #8a9bb0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#9eb7c9,#35485c 62%)}
+.clario-practice .practice-camera button{width:48px;height:48px;border:5px solid #fff;border-radius:50%;background:#e8edf3;color:#52647a}
+.clario-practice .practice-recent-view{display:none;position:absolute;inset:0;z-index:6;background:#dce4efed;padding:20px;gap:12px;flex-direction:column;color:#26364a}
+.clario-practice .practice-recent-view.is-visible{display:flex}
+.clario-practice .practice-recent-card{height:105px;border-radius:14px;background:#fff;padding:14px;font-size:26px;box-shadow:0 3px 12px #20304022}
+.clario-practice .practice-recent-card span{display:block;font-size:11px}
+.clario-practice .practice-lockscreen{display:none;position:absolute;inset:0;z-index:4;align-items:center;justify-content:flex-start;flex-direction:column;gap:10px;padding-top:55px;background:linear-gradient(160deg,#263f62,#7397b7 55%,#d4e0e9);color:#fff;text-align:center}
+.clario-practice .practice-lockscreen.is-visible{display:flex}
+.clario-practice .practice-lockscreen>span{font-size:38px;font-weight:300}
+.clario-practice .practice-lockscreen strong{font-size:14px}
+.clario-practice .practice-lockscreen small{margin-top:auto;margin-bottom:22px;font-size:10px}
+.clario-practice .practice-photo-view{inset:0;z-index:3;transform:scale(1);overflow:hidden;background:#d8e6f0}
+.clario-practice .practice-photo-sky{position:absolute;inset:0;background:linear-gradient(#8fc1e7 0 42%,#e6d3aa 43% 52%,#7ba8a3 53% 100%);transition:transform .2s}
+.clario-practice .practice-sun{position:absolute;top:17%;right:22%;width:35px;height:35px;border-radius:50%;background:#ffe5a4;box-shadow:0 0 25px #ffe5a488}
+.clario-practice .practice-mountain{position:absolute;left:-10%;width:120%;height:48%;bottom:28%;clip-path:polygon(0 100%,28% 20%,42% 65%,63% 0,100% 100%);background:#668d91}
+.clario-practice .practice-mountain.mountain-front{bottom:15%;background:#426f6c;clip-path:polygon(0 100%,24% 35%,46% 70%,72% 10%,100% 100%)}
+.clario-practice .practice-lake{position:absolute;bottom:0;left:0;right:0;height:26%;background:linear-gradient(#6faaa9,#b6d2c8)}
+.clario-practice .practice-photo-toolbar{position:absolute;z-index:2;top:0;left:0;right:0;height:45px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:#16283b88;color:#fff;font-size:11px}
+.clario-practice .practice-photo-hint{position:absolute;bottom:15px;left:8px;right:8px;text-align:center;padding:8px;border-radius:20px;background:#14283a99;color:#fff;font-size:10px}
+.clario-practice .practice-photo-view.is-zoomed .practice-photo-sky{transform:scale(1.7)}
+.clario-practice .practice-photo-view.is-zoomed .practice-photo-hint{display:none}
+.clario-practice .practice-notifications{z-index:7;top:0;left:0;right:0;min-height:65%;border-radius:0 0 18px 18px;background:#eaf0f8f5}
+.clario-practice .practice-app-drawer{z-index:6;background:#f2f5fbf5}
+.clario-practice .practice-context-menu{z-index:8}
+.clario-practice .practice-fingerprint,.clario-practice .practice-face{z-index:8;top:68%}
+.clario-practice .practice-nav{background:#f7f9fc}
+.clario-practice .practice-nav button:active{background:#dce7f7}
+.clario-practice .practice-task-list[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.clario-practice .practice-home-page-two,.clario-practice .practice-screen.is-second-page .practice-wallpaper,.clario-practice .practice-photo-sky{transition:none}}

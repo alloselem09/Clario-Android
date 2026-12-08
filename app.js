@@ -367,7 +367,7 @@ function buildLessonSteps(content) {
 function lessonIntroScreen(lesson, content, steps) {
   setActiveTab("catalogue");
   const firstText = steps.introHtml || "";
-  const summary = steps.map((step) => '<li><span class="lesson-agenda-dot"></span><span>'+escapeHTML(step.title)+'</span></li>').join("");
+  const summary = steps.map((step) => '<li><span class="lesson-agenda-dot"></span><span>'+escapeHTML(step.title)+'</span></li>').join("") + (String(lesson.id) === "0.1" ? '<li><span class="lesson-agenda-dot"></span><span>Vous entraîner sur un téléphone simulé : toucher, maintenir, balayer et zoomer vous-même.</span></li>' : "");
   const durationMatch = content.match(/Durée\s*:\s*([^<]+)/i);
   const duration = durationMatch ? durationMatch[1].replace(/<\/?strong>/g,"").trim() : "Quelques minutes";
   const moduleIndex = Math.max(0, modules.findIndex((module) => module.n === lesson.module));

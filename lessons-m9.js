@@ -3,6 +3,16 @@ Object.assign(window.CONTENT,{
 <p>En général, <strong>oui</strong> : elle corrige des défauts et améliore la sécurité. Mais mieux vaut s’y préparer pour que tout se passe bien. ⏱ <strong>Durée : 4 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> installer une mise à jour en toute sérénité.</p></div>
 <h2>👣 Pas à pas</h2>
+<div class="clario-motion motion-phone-transfer" role="img" aria-label="Illustration animée du transfert de données entre deux téléphones">
+<div class="motion-heading"><span>LE TRANSFERT EN IMAGE</span><strong>De l’ancien téléphone vers le nouveau</strong></div>
+<div class="transfer-stage">
+<div class="transfer-phone transfer-old"><span class="transfer-phone-top"></span><span class="transfer-phone-screen"><i>▧</i><i>👤</i><i>✉</i><i>⚙</i></span><b>Ancien</b></div>
+<div class="transfer-lane"><span class="transfer-data data-photo">▧</span><span class="transfer-data data-contact">👤</span><span class="transfer-data data-message">✉</span><div class="transfer-arrow">→</div><small>Copie des éléments choisis</small></div>
+<div class="transfer-phone transfer-new"><span class="transfer-phone-top"></span><span class="transfer-phone-screen"><i>▧</i><i>👤</i><i>✉</i><i>⚙</i></span><b>Nouveau</b><span class="transfer-check">✓</span></div>
+</div>
+<div class="transfer-legend"><span>Photos</span><span>Contacts</span><span>Messages</span><span>Réglages</span></div>
+<p class="motion-caption">Le transfert dépend du modèle et des sauvegardes. Vérifiez toujours le nouveau téléphone avant d’effacer l’ancien.</p>
+</div>
 <h3>🧰 Avant : la préparation</h3>
 <p>1️⃣ 💾 Vos données importantes sont <strong>sauvegardées</strong> (leçon 30).<br>2️⃣ 🔋 La batterie est chargée à <strong>75 % au moins</strong>, ou le téléphone est branché.<br>3️⃣ 📶 Vous avez une <strong>connexion Wi-Fi fiable</strong>.</p>
 <h3>⬇️ Pendant : l’installation</h3>

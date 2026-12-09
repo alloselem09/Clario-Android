@@ -34,8 +34,16 @@ window.CONTENT={
 <h2>⬇️ Faire glisser le doigt vers le bas</h2><p>1️⃣ Posez le doigt tout en haut de l’écran.<br>2️⃣ Faites-le glisser vers le bas.</p><p>💡 Vous ouvrez les <strong>notifications</strong>. Refaites le geste une deuxième fois (ou avec deux doigts) pour afficher les <strong>réglages rapides (les boutons Wi-Fi, son, lampe torche…) (les boutons Wi-Fi, son, lampe torche…)</strong> : Wi-Fi, son, lampe torche, luminosité.</p><div data-practice-slot="down"></div>
 <h2>↔️ Faire glisser le doigt sur le côté</h2><p>Faites glisser le doigt horizontalement : vous passez d’une page d’applications à l’autre, ou d’une photo à l’autre.</p><div data-practice-slot="side"></div>
 <h2>🤏 Pincer et écarter deux doigts</h2><p>1️⃣ Posez deux doigts sur une photo ou une carte.<br>2️⃣ <strong>Écartez-les</strong> pour agrandir.<br>3️⃣ <strong>Rapprochez-les</strong> pour réduire.</p><div data-practice-slot="pinch"></div>
-<h2>🏠 Revenir à l’accueil</h2>
-<p>1️⃣ <strong>Accueil :</strong> faites glisser le doigt depuis le bord inférieur vers le haut.<br>2️⃣ <strong>Retour :</strong> faites glisser le doigt depuis le bord gauche ou droit vers le milieu de l’écran.<br>3️⃣ <strong>Applications récentes :</strong> faites glisser le doigt depuis le bas vers le milieu, faites une petite pause, puis relâchez.</p><div data-practice-slot="back"></div><div data-practice-slot="home"></div><p>1️⃣ <strong>Accueil :</strong> faites glisser le doigt depuis le bord inférieur vers le haut.</p><p>2️⃣ <strong>Retour :</strong> faites glisser le doigt depuis le bord gauche ou droit vers le milieu de l’écran.</p><p>3️⃣ <strong>Applications récentes :</strong> faites glisser le doigt depuis le bas vers le milieu, faites une petite pause, puis relâchez.</p>
+<h2>🏠 7. Revenir à l’écran d’accueil</h2>
+<p>Imaginez : vous regardez vos photos et vous voulez revenir à l’écran avec vos icônes.</p>
+<p><strong>Le geste :</strong> posez le doigt tout en bas de l’écran, sur la petite barre, puis faites-le glisser vers le haut en un seul mouvement. Relâchez : l’application se ferme et l’écran d’accueil réapparaît.</p>
+<p>💡 Vous ne supprimez rien : l’application reste ouverte en arrière-plan. Vous revenez simplement à l’accueil.</p>
+<div data-practice-slot="home"></div>
+<h2>↩️ Revenir à l’écran précédent</h2>
+<p>Pour revenir à la page précédente, faites glisser votre doigt depuis le bord gauche ou droit de l’écran vers le milieu.</p>
+<div data-practice-slot="back"></div>
+<h2>🗂️ Voir les applications ouvertes</h2>
+<p>Pour afficher les applications que vous avez utilisées récemment, faites glisser votre doigt du bas vers le haut, puis gardez-le un court instant au milieu de l’écran avant de relâcher.</p>
 <h2>🔘 Utiliser les trois boutons Android</h2>
 <p>1️⃣ <strong>◀ (triangle ou flèche) :</strong> revenir en arrière.<br>2️⃣ <strong>● (rond) :</strong> revenir à l’accueil.<br>3️⃣ <strong>▮ (trait ou carré) :</strong> voir les applications ouvertes. Sur Samsung, ce bouton est à gauche et le retour à droite.</p><div data-practice-slot="buttons"></div>
 <div class="box"><p><strong>💡 À savoir :</strong> pour passer de l’un à l’autre : <strong>Paramètres</strong> › <strong>Système</strong> › <strong>Navigation du système</strong> (Pixel), ou <strong>Paramètres</strong> › <strong>Affichage</strong> › <strong>Barre de navigation</strong> (Samsung).</p></div>
@@ -59,6 +67,7 @@ window.CONTENT={
 <div class="practice-wallpaper"><span class="practice-widget">MARDI · 9:41<br><strong>Bonjour !</strong></span>
 <div class="practice-app-grid"><button type="button" class="practice-app" data-practice-app="mail"><span class="app-symbol app-mail">✉</span><small>Messages</small></button><button type="button" class="practice-app" data-practice-app="camera"><span class="app-symbol app-camera">📷</span><small>Appareil photo</small></button><button type="button" class="practice-app" data-practice-app="photos"><span class="app-symbol app-photos">🌄</span><small>Photos</small></button><button type="button" class="practice-app" data-practice-app="settings"><span class="app-symbol app-settings">⚙</span><small>Paramètres</small></button></div>
 <div class="practice-app-view" data-practice-app-view><div class="practice-appbar"><button type="button" data-app-back>‹</button><strong data-app-title>Photos</strong><span>⋮</span></div><div class="practice-app-content" data-app-content></div></div>
+<div class="practice-home-guide" aria-hidden="true"><span class="practice-home-guide-line"></span><span class="practice-home-guide-finger">●</span><span class="practice-home-guide-label">Glissez vers le haut</span></div>
 <div class="practice-recent-view" data-practice-recent><strong>Applications récentes</strong><div class="practice-recent-card">🌄<span>Photos</span></div><div class="practice-recent-card">⚙️<span>Paramètres</span></div></div>
 <div class="practice-lockscreen" data-practice-lock><span>9:41</span><strong>Mardi 8 décembre</strong><small>Balayez pour déverrouiller</small></div>
 <div class="practice-notifications" data-practice-notifications><strong>Notifications</strong><span>Vous n’avez pas de nouveau message.</span></div>

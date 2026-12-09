@@ -1009,35 +1009,7 @@ body.dark .clario-practice .practice-home-guide-label{background:#527bd0}
 @media(prefers-reduced-motion:reduce){.clario-practice .practice-home-guide *{animation:none!important}.clario-practice .practice-home-guide-finger{bottom:55px;opacity:1}.clario-practice .practice-home-guide-line{opacity:1}.clario-practice .practice-app-view.is-closing-home{transition:none}}
 
 
-/* Mouvement global — transitions de navigation, étapes et retours tactiles */
-.main-content { view-transition-name: clario-content; }
-.lesson-welcome-card,.lesson-step-card { view-transition-name: clario-lesson-card; }
-::view-transition-old(clario-content) {
-  animation: clario-page-out .16s ease both;
-}
-::view-transition-new(clario-content) {
-  animation: clario-page-in .28s cubic-bezier(.2,.72,.22,1) both;
-}
-::view-transition-old(clario-lesson-card) {
-  animation: clario-card-out .2s ease both;
-}
-::view-transition-new(clario-lesson-card) {
-  animation: clario-card-in .32s cubic-bezier(.18,.78,.22,1) both;
-}
-@keyframes clario-page-out {
-  to { opacity:0; transform:translateY(-5px) scale(.995); }
-}
-@keyframes clario-page-in {
-  from { opacity:0; transform:translateY(12px) scale(.992); }
-  to { opacity:1; transform:translateY(0) scale(1); }
-}
-@keyframes clario-card-out {
-  to { opacity:0; transform:translateY(-7px) scale(.985); }
-}
-@keyframes clario-card-in {
-  from { opacity:0; transform:translateY(13px) scale(.975); border-radius:29px; }
-  to { opacity:1; transform:translateY(0) scale(1); border-radius:25px; }
-}
+/* Navigation stable : seule la zone centrale est animée, jamais la barre du bas. */
 #app.route-enter { animation:clario-route-forward .3s cubic-bezier(.2,.72,.22,1) both; }
 html[data-route-direction="back"] #app.route-enter { animation-name:clario-route-back; }
 @keyframes clario-route-forward {
@@ -1059,9 +1031,11 @@ html[data-route-direction="back"] #app.route-enter { animation-name:clario-route
   from { transform:scaleX(.12); }
   to { transform:scaleX(1); }
 }
-.nav-item .nav-icon { transition:background .24s ease,box-shadow .24s ease,transform .28s cubic-bezier(.2,.8,.2,1); }
-.nav-item.active .nav-icon { transform:translateY(-2px) scale(1.045); }
-.nav-item.active .nav-icon svg { animation:clario-icon-arrive .3s cubic-bezier(.2,.8,.2,1) both; }
+.bottom-nav,.bottom-nav .nav-item,.bottom-nav .nav-icon,.bottom-nav .nav-icon svg { opacity:1; visibility:visible; }
+.bottom-nav { isolation:isolate; }
+.nav-item .nav-icon { transition:background .2s ease,box-shadow .2s ease; }
+.nav-item.active .nav-icon { transform:none; }
+.nav-item.active .nav-icon svg { opacity:1; animation:none; }
 @keyframes clario-icon-arrive {
   0% { opacity:.55; transform:scale(.82); }
   70% { opacity:1; transform:scale(1.1); }
@@ -1106,7 +1080,6 @@ html[data-route-direction="back"] #app.route-enter { animation-name:clario-route
   to { opacity:1; transform:scale(1); }
 }
 @media (prefers-reduced-motion:reduce) {
-  ::view-transition-old(*),::view-transition-new(*) { animation:none!important; }
   #app.route-enter,.catalogue-module .lesson-list:not([hidden]) { animation:none!important; }
   .nav-item.active .nav-icon,.nav-item.active .nav-icon svg { animation:none!important; transform:none!important; }
   .progress-fill,.lesson-step-track span,.module-progress span { animation:none!important; transition:none!important; }
@@ -1114,7 +1087,6 @@ html[data-route-direction="back"] #app.route-enter { animation-name:clario-route
   .clario-practice .practice-lockscreen.is-visible,.clario-practice .practice-notifications.is-visible,
   .clario-practice .practice-app-drawer.is-visible,.clario-practice .practice-photo-view.is-visible { animation:none!important; }
 }
-body.motion-reduced ::view-transition-old(*),body.motion-reduced ::view-transition-new(*) { animation-duration:.12s!important; }
 body.motion-reduced #app.route-enter { animation-duration:.14s!important; }
 body.motion-reduced .clario-practice .practice-app-view.is-visible,
 body.motion-reduced .clario-practice .practice-recent-view.is-visible,
@@ -1122,5 +1094,3 @@ body.motion-reduced .clario-practice .practice-lockscreen.is-visible,
 body.motion-reduced .clario-practice .practice-notifications.is-visible,
 body.motion-reduced .clario-practice .practice-app-drawer.is-visible,
 body.motion-reduced .clario-practice .practice-photo-view.is-visible { animation-duration:.12s!important; }
-body.motion-none .main-content { view-transition-name:none; }
-body.motion-none .lesson-welcome-card,body.motion-none .lesson-step-card { view-transition-name:none; }

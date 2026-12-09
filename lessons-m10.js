@@ -59,6 +59,21 @@ Object.assign(window.CONTENT,{
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres</strong>.<br>2️⃣ 🔍 Touchez la <strong>barre de recherche</strong> ou la <strong>loupe</strong> en haut.<br>3️⃣ ⌨️ Tapez un <strong>mot simple</strong> : « Wi-Fi », « sonnerie », « texte », « photos »…<br>4️⃣ 👆 Touchez le résultat qui correspond et <strong>vérifiez son titre</strong> avant de changer un bouton.<br>5️⃣ 🔁 Rien de bon ? Essayez un <strong>synonyme</strong>.</p>
 <h2>🎮 À vous de jouer</h2>
 <p>Tapez <strong>« sonnerie »</strong> dans la recherche des Paramètres et regardez où elle vous mène. Vous venez de gagner un temps précieux pour toutes les prochaines fois ! ⏱️</p>
+<p>Essayez maintenant de trouver les autorisations d’une application dans le simulateur ci-dessous.</p>
+<div class="clario-permission-practice" data-permission-practice>
+  <div class="permission-practice-head"><span>SIMULATEUR ANDROID</span><strong>Gérer les autorisations</strong><small>Entraînez-vous sur un téléphone fictif. Aucun réglage réel ne sera modifié.</small></div>
+  <div class="permission-phone">
+    <div class="permission-statusbar"><span>9:41</span><span>● ● ▰</span></div>
+    <div class="permission-phone-title"><span data-permission-back hidden>←</span><strong data-permission-title>Paramètres</strong></div>
+    <div class="permission-phone-body" data-permission-screen>
+      <label class="permission-search">⌕ <input data-permission-search value="Autorisations" readonly aria-label="Recherche des autorisations"></label>
+      <button class="permission-result" type="button" data-permission-open>🔐 <span><b>Gestionnaire d’autorisations</b><small>Choisir ce que les applications peuvent utiliser</small></span>›</button>
+    </div>
+    <div class="permission-phone-nav"><span></span></div>
+  </div>
+  <p class="permission-feedback" data-permission-feedback aria-live="polite">Touchez « Gestionnaire d’autorisations » pour commencer.</p>
+  <button class="permission-reset" type="button" data-permission-reset>Recommencer</button>
+</div>
 <h2>🆘 Si ça ne fonctionne pas</h2>
 <p>Certains réglages dépendent du modèle, de la marque ou de votre fournisseur de téléphone. Si le résultat n’apparaît pas, cela ne veut pas dire que vous avez mal fait.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> ne changez qu’<strong>un seul réglage à la fois</strong>, puis vérifiez le résultat avant de continuer.</p></div>`,

@@ -470,7 +470,8 @@ function initClarioGesturePractice(root) {
     [menu,notifications,drawer,photo,fingerprint,face,lock,appView,recent].forEach(el => {
       if (el) el.classList.remove("is-visible","is-zoomed");
     });
-    screen.classList.remove("is-shifted","is-success","is-second-page","is-app-open");
+    screen.classList.remove("is-shifted","is-success","is-second-page","is-app-open","is-home-guide");
+    if (appView) appView.classList.remove("is-closing-home");
     root.querySelectorAll(".practice-app.is-holding").forEach(el => el.classList.remove("is-holding"));
     root.querySelectorAll("[data-nav]").forEach(el => el.classList.remove("is-used"));
   };
@@ -492,7 +493,11 @@ function initClarioGesturePractice(root) {
     feedback.textContent = "À vous de jouer !";
     count.textContent = "Exercice " + (order.indexOf(task) + 1) + " sur 11";
     if (task === "pinch") photo.classList.add("is-visible");
-    if (task === "home") setApp("Photos");
+    if (task === "home") {
+      setApp("Photos");
+      screen.classList.add("is-home-guide");
+      instruction.textContent = "Regardez la barre tout en bas du téléphone. Partez de cette barre et glissez vers le haut, sans vous arrêter.";
+    }
     if (task === "back" || task === "buttons") setApp("Paramètres", true);
     if (task === "fingerprint" || task === "face") {
       lock.classList.add("is-visible");
@@ -651,8 +656,14 @@ function initClarioGesturePractice(root) {
         screen.classList.toggle("is-second-page");
         success("Vous avez changé de page d’accueil.");
       } else if (active === "home" && sy > rect.height-48 && dy < -48) {
-        appView.classList.remove("is-visible");
-        success("Vous quittez l’application et revenez à l’accueil.");
+        screen.classList.remove("is-home-guide");
+        appView.classList.add("is-closing-home");
+        instruction.textContent = "L’application se réduit : vous retrouvez l’écran d’accueil.";
+        feedback.textContent = "Bien joué ! Regardez l’application se refermer.";
+        window.setTimeout(() => {
+          appView.classList.remove("is-visible","is-closing-home");
+          success("Vous êtes revenu à l’écran d’accueil. L’application reste ouverte en arrière-plan.");
+        }, 430);
       } else if (active === "back" && ((sx < 28 && dx > 45) || (sx > rect.width-28 && dx < -45))) {
         if (appView.dataset.detail === "true") setApp("Paramètres");
         else appView.classList.remove("is-visible");

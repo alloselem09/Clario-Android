@@ -966,27 +966,17 @@ function route() {
   }
   document.documentElement.dataset.routeDirection = direction;
 
-  const canUseViewTransition = state.motion === "all" &&
-    typeof document.startViewTransition === "function";
-  if (canUseViewTransition) {
-    try {
-      const transition = document.startViewTransition(() => renderRoute());
-      transition.finished.catch(() => {});
-    } catch {
-      renderRoute();
+  // Animate only the content area. The bottom navigation stays outside
+  // the animated layer so it never fades, gets captured, or shifts.
+  renderRoute();
+  appRoot.classList.remove("route-enter");
+  if (state.motion !== "none") {
+    void appRoot.offsetWidth;
+    appRoot.classList.add("route-enter");
+    window.clearTimeout(route.animationTimer);
+    route.animationTimer = window.setTimeout(() => {
       appRoot.classList.remove("route-enter");
-      void appRoot.offsetWidth;
-      appRoot.classList.add("route-enter");
-      window.setTimeout(() => appRoot.classList.remove("route-enter"), 360);
-    }
-  } else {
-    renderRoute();
-    if (state.motion !== "none") {
-      appRoot.classList.remove("route-enter");
-      void appRoot.offsetWidth;
-      appRoot.classList.add("route-enter");
-      window.setTimeout(() => appRoot.classList.remove("route-enter"), state.motion === "reduced" ? 180 : 360);
-    }
+    }, state.motion === "reduced" ? 170 : 340);
   }
   lastRouteInfo = nextInfo;
 }

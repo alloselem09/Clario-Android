@@ -37,6 +37,50 @@ Object.assign(window.CONTENT,{
 <h2>🆘 Si ça ne fonctionne pas</h2>
 <p>Vous ne reconnaissez pas une application ? Ouvrez <strong>Paramètres › Notifications</strong> (ou <strong>Applications</strong>) et cherchez son nom, <strong>avant</strong> de modifier ses autorisations. Pour faire taire une application bavarde, <strong>maintenez le doigt</strong> sur sa notification pour accéder à ses réglages.</p>
 <div class="box"><p><strong>⭐ À retenir :</strong> une notification peut être fausse ou trompeuse. Ne donnez jamais un mot de passe ou un code à partir d’une alerte inattendue.</p></div>`,
+'39.2':`<p><em>Vous regardez tout en haut de votre téléphone et vous voyez de petits dessins : du Wi-Fi, une batterie, une cloche, un avion… Mais que veulent-ils dire ?</em></p>
+<p>Ces petits dessins s’appellent des <strong>icônes</strong>. Ils vous renseignent sur l’état de votre téléphone. ⏱ <strong>Durée : 6 à 8 minutes</strong></p>
+<div class="box"><p><strong>🎯 Votre objectif :</strong> reconnaître les symboles les plus courants affichés en haut de votre Android.</p></div>
+<h2>📍 Où regarder ?</h2>
+<p>Les icônes apparaissent dans la <strong>barre d’état</strong>, tout en haut de l’écran. Certaines sont à gauche (messages et alertes), d’autres à droite (réseau et batterie).</p>
+<div class="android-status-demo"><div class="android-status-demo-time">9:41</div><div class="android-status-demo-icons"><span>▂▄▆</span><span>)))</span><span>ᛒ</span><span>🔋</span></div></div>
+<p><strong>Voici un exemple simplifié :</strong> les dessins exacts peuvent être un peu différents sur Samsung, Pixel ou un autre Android.</p>
+<h2>📶 Le réseau et les connexions</h2>
+<div class="android-symbol-grid">
+<article class="android-symbol-card"><span class="android-symbol">▂▄▆█</span><div><strong>Barres de réseau</strong><p>Elles indiquent la qualité du réseau mobile. Plus il y a de barres, meilleure est généralement la réception.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">4G · 5G</span><div><strong>4G ou 5G</strong><p>Votre téléphone utilise le réseau mobile pour accéder à Internet. Le chiffre indique la génération du réseau.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">)))</span><div><strong>Wi-Fi</strong><p>Vous êtes connecté à un réseau Wi-Fi, par exemple celui de la maison. Cela permet d’utiliser Internet sans passer par les données mobiles.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">✈️</span><div><strong>Mode avion</strong><p>Le mode avion est activé. Les connexions mobiles sont coupées. Le Wi-Fi et le Bluetooth peuvent parfois être réactivés séparément.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">ᛒ</span><div><strong>Bluetooth</strong><p>Le Bluetooth est actif ou un appareil est connecté, selon le téléphone. Il sert par exemple à relier des écouteurs sans fil.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">📡</span><div><strong>Point d’accès mobile</strong><p>Votre téléphone partage sa connexion Internet avec un autre appareil. Attention : cela peut utiliser votre forfait mobile.</p></div></article>
+</div>
+<h2>🔋 La batterie et l’alimentation</h2>
+<div class="android-symbol-grid">
+<article class="android-symbol-card"><span class="android-symbol">🔋</span><div><strong>Batterie</strong><p>Le dessin indique le niveau de charge restant. Si elle est presque vide, il faudra bientôt recharger le téléphone.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">🔋⚡</span><div><strong>Batterie avec éclair</strong><p>Le téléphone est en train de charger.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">🌱</span><div><strong>Économie d’énergie</strong><p>Le téléphone réduit certaines activités pour faire durer la batterie plus longtemps. Le dessin varie selon la marque.</p></div></article>
+</div>
+<h2>🔔 Le son et les modes du téléphone</h2>
+<div class="android-symbol-grid">
+<article class="android-symbol-card"><span class="android-symbol">🔕</span><div><strong>Mode silencieux</strong><p>Le téléphone ne sonne plus normalement. Vous pouvez tout de même recevoir des appels et des messages.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">📳</span><div><strong>Vibreur</strong><p>Le téléphone vous prévient en vibrant plutôt qu’en faisant sonner une mélodie.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">🌙</span><div><strong>Ne pas déranger</strong><p>Les notifications et les appels peuvent être mis en sourdine pendant un moment. Certains contacts peuvent rester autorisés.</p></div></article>
+</div>
+<h2>🧭 Les autres symboles utiles</h2>
+<div class="android-symbol-grid">
+<article class="android-symbol-card"><span class="android-symbol">📍</span><div><strong>Localisation</strong><p>Une application utilise votre position, ou le service de localisation est actif. Vérifiez quelle application en a besoin.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">🟢</span><div><strong>Petit point vert</strong><p>Sur les versions récentes d’Android, il peut indiquer que la caméra ou le micro est utilisé. Touchez ou ouvrez le panneau rapide pour voir quelle application s’en sert.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">⏰</span><div><strong>Réveil</strong><p>Une alarme est programmée. Elle pourra sonner à l’heure choisie.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">🔑</span><div><strong>Clé ou cadenas</strong><p>Elle peut signaler une connexion sécurisée spéciale, par exemple un VPN. Sa signification dépend du téléphone et de l’application.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">⬇️</span><div><strong>Téléchargement</strong><p>Un fichier ou une application est en train d’être téléchargé, ou vient de l’être.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">💬</span><div><strong>Nouveau message</strong><p>Vous avez reçu un message. L’icône exacte peut être celle de Messages, WhatsApp ou d’une autre application.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">☎️</span><div><strong>Appel manqué</strong><p>Quelqu’un a essayé de vous appeler et vous n’avez pas répondu.</p></div></article>
+<article class="android-symbol-card"><span class="android-symbol">⋯</span><div><strong>Autres icônes cachées</strong><p>Il y a trop de symboles pour tous les afficher. Faites glisser votre doigt du haut vers le bas pour voir les détails.</p></div></article>
+</div>
+<div class="box"><p><strong>💡 Important :</strong> tous les téléphones n’affichent pas exactement les mêmes dessins. Une application peut aussi avoir sa propre icône. Si vous ne reconnaissez pas un symbole, ouvrez le panneau de notifications pour en savoir plus.</p></div>
+<h2>🎮 À vous de jouer</h2>
+<p>Regardez les symboles en haut de votre téléphone. Essayez d’en retrouver au moins trois dans cette leçon. Puis faites glisser votre doigt du haut vers le bas pour afficher les réglages rapides.</p>
+<h2>⭐ À retenir</h2>
+<p>Les symboles du haut de l’écran sont de petits indicateurs : ils vous renseignent sur le réseau, la batterie, le son, les connexions et les alertes. Vous n’avez pas besoin de tous les mémoriser : vous pouvez revenir à cette leçon quand vous en voyez un nouveau.</p>`,
 '39.1':`<p><em>Vous voulez vous réveiller à 7 heures, ne pas oublier un rendez-vous ou laisser cuire un plat pendant 10 minutes ? ⏰</em></p>
 <p>Votre téléphone propose deux outils très pratiques : le <strong>réveil</strong>, pour une heure précise, et le <strong>minuteur</strong>, pour compter une durée. ⏱ <strong>Durée : 4 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> programmer une alarme pour demain matin et lancer un minuteur.</p></div>

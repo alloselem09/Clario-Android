@@ -25,13 +25,14 @@ function loadState() {
       planChoice: ["free","max"].includes(saved.planChoice) ? saved.planChoice : "",
       phoneBrand: typeof saved.phoneBrand === "string" ? saved.phoneBrand : "",
       phoneOther: typeof saved.phoneOther === "string" ? saved.phoneOther : "",
+      firstName: typeof saved.firstName === "string" ? saved.firstName.slice(0, 40) : "",
       ageRange: typeof saved.ageRange === "string" ? saved.ageRange : "",
       experience: typeof saved.experience === "string" ? saved.experience : "",
       motivations: Array.isArray(saved.motivations) ? saved.motivations.filter((item) => typeof item === "string").slice(0, 8) : [],
       betaUnlocked: Boolean(saved.betaUnlocked)
     };
   } catch {
-    return { done: {}, lastLesson: null, dark: false, largeText: false, soundEnabled: true, motion: "all", onboardingCompleted: false, planChoice: "", phoneBrand: "", phoneOther: "", ageRange: "", experience: "", motivations: [], betaUnlocked: false };
+    return { done: {}, lastLesson: null, dark: false, largeText: false, soundEnabled: true, motion: "all", onboardingCompleted: false, planChoice: "", phoneBrand: "", phoneOther: "", firstName: "", ageRange: "", experience: "", motivations: [], betaUnlocked: false };
   }
 }
 let state = loadState();
@@ -69,6 +70,15 @@ function icon(name) {
   };
   return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name] || paths.book)+'</svg>';
 }
+function updateProfileInitial() {
+  const element = document.querySelector(".profile-initial");
+  const button = document.getElementById("profileBtn");
+  const name = String(state.firstName || "").trim();
+  const initial = name ? Array.from(name)[0].toLocaleUpperCase("fr") : "C";
+  if (element) element.textContent = initial;
+  if (button) button.setAttribute("aria-label", name ? "Ouvrir le profil de " + name : "Ouvrir les réglages");
+}
+
 function setTheme() {
   document.body.classList.toggle("dark", state.dark);
   document.body.classList.toggle("large-text", state.largeText);
@@ -845,6 +855,7 @@ function settingsScreen() {
   appRoot.innerHTML = '<div class="settings-hero"><p class="eyebrow">VOTRE ESPACE</p><h1 class="page-title">Réglages</h1><p class="page-subtitle">Personnalisez Clario et gérez votre espace en toute simplicité.</p></div>' +
     '<div class="settings-section-title">Mon compte</div><section class="settings-card">' +
     '<div class="settings-row"><div class="settings-label"><strong>Mon profil</strong><small>'+escapeHTML(phone)+' · '+plan+'</small></div><button id="editOnboarding" class="settings-action" type="button">Modifier</button></div>' +
+    '<div class="settings-row profile-name-row"><label class="settings-label" for="profileFirstName"><strong>Mon prénom</strong><small>La première lettre apparaîtra dans le cercle du profil.</small></label><input id="profileFirstName" class="onboarding-input" type="text" maxlength="40" autocomplete="given-name" placeholder="Votre prénom" value="'+escapeHTML(state.firstName || "")+'"></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Offre et abonnement</strong><small>Consulter les avantages Free et Max.</small></div><button id="openOffers" class="settings-action" type="button">Voir</button></div></section>' +
     '<div class="settings-section-title">Confort et accessibilité</div><section class="settings-card">' +
     '<div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>' +
@@ -863,6 +874,7 @@ function settingsScreen() {
     '<p class="settings-beta-note">Clario est actuellement en version bêta. Les paiements et la création de comptes ne sont pas encore activés.</p>';
 
   document.getElementById("editOnboarding").addEventListener("click", () => { onboardingScreen(2); });
+  document.getElementById("profileFirstName").addEventListener("input", (event) => { state.firstName = event.target.value.slice(0, 40); saveState(); updateProfileInitial(); });
   document.getElementById("openOffers").addEventListener("click", () => { location.hash = "#/offres"; });
   document.getElementById("themeSwitch").addEventListener("click", () => { state.dark = !state.dark; saveState(); setTheme(); settingsScreen(); });
   document.getElementById("textSizeSwitch").addEventListener("click", (event) => {
@@ -936,7 +948,7 @@ function onboardingScreen(step = 0) {
   const progress = Math.round(onboardingStep / 5 * 100);
   let content = "";
   if (onboardingStep === 0) {
-    content = '<div class="onboarding-hero-art" aria-hidden="true"><div class="onboarding-phone"><span class="onboarding-phone-camera"></span><span class="onboarding-phone-screen"><i></i><i></i><i></i><b>✓</b></span></div><span class="onboarding-spark onboarding-spark-one">✦</span><span class="onboarding-spark onboarding-spark-two">✧</span></div><p class="eyebrow">LE NUMÉRIQUE EN TOUTE SIMPLICITÉ</p><h1 class="onboarding-title">Bienvenue sur <em>Clario.</em></h1><p class="onboarding-description">Apprenez à utiliser votre téléphone Android, à votre rythme, avec des explications simples et des étapes faciles à suivre.</p><button class="onboarding-primary" type="button" data-onboard-next>Commencer <span>→</span></button><p class="onboarding-footnote">Quelques questions facultatives pour mieux préparer Clario.</p><button class="onboarding-skip" type="button" data-onboard-skip>Passer et découvrir Clario</button>';
+    content = '<div class="onboarding-hero-art" aria-hidden="true"><div class="onboarding-phone"><span class="onboarding-phone-camera"></span><span class="onboarding-phone-screen"><i></i><i></i><i></i><b>✓</b></span></div><span class="onboarding-spark onboarding-spark-one">✦</span><span class="onboarding-spark onboarding-spark-two">✧</span></div><p class="eyebrow">LE NUMÉRIQUE EN TOUTE SIMPLICITÉ</p><h1 class="onboarding-title">Bienvenue sur <em>Clario.</em></h1><p class="onboarding-description">Apprenez à utiliser votre téléphone Android, à votre rythme, avec des explications simples et des étapes faciles à suivre.</p><label class="onboarding-field-label" for="firstName">Comment vous appelez-vous ? <span>(facultatif)</span></label><input id="firstName" class="onboarding-input" type="text" maxlength="40" autocomplete="given-name" placeholder="Votre prénom" value="'+escapeHTML(state.firstName || "")+'"><button class="onboarding-primary" type="button" data-onboard-next>Commencer <span>→</span></button><p class="onboarding-footnote">Quelques questions facultatives pour mieux préparer Clario.</p><button class="onboarding-skip" type="button" data-onboard-skip>Passer et découvrir Clario</button>';
   } else if (onboardingStep === 1) {
     const free = state.planChoice === "free", max = state.planChoice === "max";
     content = '<p class="eyebrow">CHOISISSEZ VOTRE FORMULE</p><h1 class="onboarding-title">Comment souhaitez-vous utiliser Clario ?</h1><p class="onboarding-description">Vous pourrez retrouver votre choix dans les réglages.</p><div class="plan-choice-grid"><button class="plan-choice-card '+(free?"selected":"")+'" type="button" data-plan="free" aria-pressed="'+free+'"><span class="plan-choice-top"><strong>Free</strong><span class="plan-choice-radio">'+(free?"✓":"")+'</span></span><strong class="plan-price">0 €</strong><span class="plan-feature">20 leçons gratuites</span><span class="plan-feature">Publicités prévues après la bêta</span><span class="plan-feature">Progression enregistrée sur cet appareil</span></button><button class="plan-choice-card plan-choice-max '+(max?"selected":"")+'" type="button" data-plan="max" aria-pressed="'+max+'"><span class="plan-choice-top"><strong>Max</strong><span class="plan-choice-radio">'+(max?"✓":"")+'</span></span><strong class="plan-price">4 € <small>prix prévu, une seule fois</small></strong><span class="plan-feature">Toutes les leçons après achat vérifié</span><span class="plan-feature">Sans publicité</span><span class="plan-feature">Aucun abonnement</span><span class="plan-recommended">ACCÈS COMPLET</span></button></div>'+(max?'<div class="onboarding-notice"><strong>Max sera bientôt disponible.</strong><p>Le paiement sécurisé Google Play sera activé dans la version Android publiée. Cette version web ne peut pas encaisser le paiement : votre accès restera gratuit jusqu’à la validation d’un achat réel.</p></div>':(free?'<p class="onboarding-inline-note">Vous pourrez passer à Max plus tard, si vous le souhaitez.</p>':'<p class="onboarding-inline-note">Sélectionnez une formule pour continuer.</p>'))+'<button class="onboarding-primary" type="button" data-onboard-next '+(!state.planChoice?"disabled":"")+'>Continuer <span>→</span></button>';
@@ -957,10 +969,12 @@ function onboardingScreen(step = 0) {
     content='<div class="onboarding-complete-icon">✓</div><p class="eyebrow">VOTRE ESPACE EST PRÊT</p><h1 class="onboarding-title">Tout est prêt !</h1><p class="onboarding-description">Clario va maintenant vous accompagner, une étape à la fois.</p><div class="onboarding-summary"><div><span>Téléphone</span><strong>'+escapeHTML(phone)+'</strong></div><div><span>Formule choisie</span><strong>'+escapeHTML(plan)+'</strong></div><div><span>Vos objectifs</span><strong>'+escapeHTML(goalsSummary)+'</strong></div></div>'+(state.planChoice==="max"?'<p class="onboarding-inline-note">Votre choix Max est enregistré, mais les fonctions payantes ne seront activées qu’après un achat Google Play vérifié.</p>':'')+'<button class="onboarding-primary" type="button" data-onboard-finish>Découvrir Clario <span>→</span></button>';
   }
   appRoot.innerHTML='<section class="onboarding-screen"><div class="onboarding-progress-wrap"><div class="onboarding-brand"><span class="onboarding-brand-mark">'+CLARIO_LOGO_MARK+'</span><strong>Clario</strong></div>'+(onboardingStep>0&&onboardingStep<5?'<span class="onboarding-step-label">ÉTAPE '+onboardingStep+' SUR 5</span>':'')+'<div class="onboarding-progress"><span style="width:'+progress+'%"></span></div></div><div class="onboarding-content">'+content+'</div>'+(onboardingStep>0&&onboardingStep<5?'<button class="onboarding-back" type="button" data-onboard-back>← Retour</button>':'')+'<p class="onboarding-privacy">Vos réponses sont enregistrées sur cet appareil. Aucune date de naissance exacte n’est demandée.</p></section>';
+  const firstNameInput = appRoot.querySelector("#firstName");
+  if (firstNameInput) firstNameInput.addEventListener("input", () => { state.firstName = firstNameInput.value.slice(0, 40); saveState(); updateProfileInitial(); });
   const skip=appRoot.querySelector("[data-onboard-skip]");
-  if(skip) skip.addEventListener("click",()=>{if(!state.planChoice)state.planChoice="free";state.onboardingCompleted=true;saveState();document.body.classList.remove("onboarding-active");document.querySelector(".topbar").hidden=false;document.querySelector(".bottom-nav").hidden=false;location.hash="#/";homeScreen();});
+  if(skip) skip.addEventListener("click",()=>{const nameField=appRoot.querySelector("#firstName");if(nameField)state.firstName=nameField.value.trim().slice(0,40);if(!state.planChoice)state.planChoice="free";state.onboardingCompleted=true;saveState();document.body.classList.remove("onboarding-active");document.querySelector(".topbar").hidden=false;document.querySelector(".bottom-nav").hidden=false;location.hash="#/";homeScreen();});
   const next=appRoot.querySelector("[data-onboard-next]");
-  if(next) next.addEventListener("click",()=>{const inp=document.getElementById("phoneOther");if(inp)state.phoneOther=inp.value.trim();if(onboardingStep===3&&!state.ageRange)state.ageRange="skip";if((onboardingStep===1&&!state.planChoice)||(onboardingStep===2&&!state.phoneBrand))return;saveState();onboardingScreen(onboardingStep+1);});
+  if(next) next.addEventListener("click",()=>{const nameField=appRoot.querySelector("#firstName");if(nameField)state.firstName=nameField.value.trim().slice(0,40);const inp=document.getElementById("phoneOther");if(inp)state.phoneOther=inp.value.trim();if(onboardingStep===3&&!state.ageRange)state.ageRange="skip";if((onboardingStep===1&&!state.planChoice)||(onboardingStep===2&&!state.phoneBrand))return;saveState();onboardingScreen(onboardingStep+1);});
   appRoot.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{state.planChoice=b.dataset.plan;saveState();onboardingScreen(1);}));
   appRoot.querySelectorAll("[data-phone]").forEach(b=>b.addEventListener("click",()=>{state.phoneBrand=b.dataset.phone;saveState();onboardingScreen(2);}));
   appRoot.querySelectorAll("[data-age]").forEach(b=>b.addEventListener("click",()=>{state.ageRange=b.dataset.age;saveState();onboardingScreen(3);}));
@@ -1034,6 +1048,7 @@ document.getElementById("profileBtn").addEventListener("click", () => { location
 document.querySelectorAll(".nav-icon[data-icon]").forEach((element) => { element.innerHTML = icon(element.dataset.icon); });
 window.addEventListener("hashchange", route);
 setTheme();
+updateProfileInitial();
 bindGlobalButtonFeedback();
 route();
 if ("serviceWorker" in navigator) {

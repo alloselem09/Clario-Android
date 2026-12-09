@@ -151,7 +151,7 @@ button { cursor: pointer; }
 .settings-select { max-width: 135px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; background: #f9faf8; color: var(--ink); font-size: 11px; }
 .switch { width: 43px; height: 25px; border: 0; border-radius: 30px; padding: 3px; background: #dce3dc; transition: background .2s ease; }
 .switch span { display: block; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px #0002; transition: transform .2s ease; }
-.switch[aria-checked="true"] { background: var(--blue); }
+.switch[aria-checked="true"] { background: transparent; }
 .switch[aria-checked="true"] span { transform: translateX(18px); }
 .loading-state { display: grid; place-items: center; padding: 70px 20px; color: var(--muted); font-size: 12px; }
 .loader { width: 25px; height: 25px; border: 2px solid #dce4dc; border-top-color: var(--blue); border-radius: 50%; animation: spin .8s linear infinite; }
@@ -795,7 +795,7 @@ body.large-text .settings-link-row small {font-size:13px;line-height:1.5}
   background:#dce3dc;
   transition:background .2s ease;
 }
-.switch span {position:relative;z-index:1;width:20px;height:20px;flex:none;transform:translateX(0)}
+.switch span {position:relative;z-index:1;width:20px;height:20px;flex:none;transform:translateX(0);background:#fff;border-radius:50%;box-shadow:0 1px 3px rgba(20,35,55,.24)}
 .switch[aria-checked="true"]::before {background:var(--blue)}
 .switch[aria-checked="true"] span {transform:translateX(20px)}
 button:focus-visible,

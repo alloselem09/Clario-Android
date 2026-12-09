@@ -921,7 +921,7 @@ function onboardingScreen(step = 0) {
   if(finish)finish.addEventListener("click",()=>{state.onboardingCompleted=true;saveState();document.body.classList.remove("onboarding-active");document.querySelector(".topbar").hidden=false;document.querySelector(".bottom-nav").hidden=false;location.hash="#/";homeScreen();});
 }
 
-function route() {
+function renderRoute() {
   if (!state.onboardingCompleted) { onboardingScreen(onboardingStep); return; }
   document.body.classList.remove("onboarding-active");
   document.querySelector(".topbar").hidden = false;
@@ -947,6 +947,48 @@ function route() {
   if (raw === "deblocage") { const params = new URLSearchParams(rawQuery); unlockScreen(params.get("id") || ""); return; }
   const params = new URLSearchParams(rawQuery);
   lessonScreen(raw, { start: params.get("start") === "1", step: params.get("step") || 0 });
+}
+
+let lastRouteInfo = null;
+function routeInfoFromHash(hash) {
+  const value = String(hash || "").replace(/^#\/?/, "");
+  const [path = "", query = ""] = value.split("?");
+  const params = new URLSearchParams(query);
+  const step = params.has("step") ? Number(params.get("step")) : null;
+  return { path: path.split("/")[0], step: Number.isFinite(step) ? step : null };
+}
+function route() {
+  const nextInfo = routeInfoFromHash(location.hash);
+  let direction = "forward";
+  if (lastRouteInfo && lastRouteInfo.path === nextInfo.path &&
+      lastRouteInfo.step !== null && nextInfo.step !== null) {
+    direction = nextInfo.step < lastRouteInfo.step ? "back" : "forward";
+  }
+  document.documentElement.dataset.routeDirection = direction;
+
+  const canUseViewTransition = state.motion === "all" &&
+    typeof document.startViewTransition === "function";
+  if (canUseViewTransition) {
+    try {
+      const transition = document.startViewTransition(() => renderRoute());
+      transition.finished.catch(() => {});
+    } catch {
+      renderRoute();
+      appRoot.classList.remove("route-enter");
+      void appRoot.offsetWidth;
+      appRoot.classList.add("route-enter");
+      window.setTimeout(() => appRoot.classList.remove("route-enter"), 360);
+    }
+  } else {
+    renderRoute();
+    if (state.motion !== "none") {
+      appRoot.classList.remove("route-enter");
+      void appRoot.offsetWidth;
+      appRoot.classList.add("route-enter");
+      window.setTimeout(() => appRoot.classList.remove("route-enter"), state.motion === "reduced" ? 180 : 360);
+    }
+  }
+  lastRouteInfo = nextInfo;
 }
 document.getElementById("profileBtn").addEventListener("click", () => { location.hash = "#/reglages"; });
 document.querySelectorAll(".nav-icon[data-icon]").forEach((element) => { element.innerHTML = icon(element.dataset.icon); });

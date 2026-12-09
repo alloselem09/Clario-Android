@@ -20,7 +20,7 @@ function loadState() {
       dark: Boolean(saved.dark),
       largeText: Boolean(saved.largeText),
       soundEnabled: saved.soundEnabled !== false,
-      motion: ["all","reduced","none"].includes(saved.motion) ? saved.motion : "all",
+      motion: "all",
       onboardingCompleted: Boolean(saved.onboardingCompleted),
       planChoice: ["free","max"].includes(saved.planChoice) ? saved.planChoice : "",
       phoneBrand: typeof saved.phoneBrand === "string" ? saved.phoneBrand : "",
@@ -72,8 +72,6 @@ function icon(name) {
 function setTheme() {
   document.body.classList.toggle("dark", state.dark);
   document.body.classList.toggle("large-text", state.largeText);
-  document.body.classList.toggle("motion-reduced", state.motion === "reduced");
-  document.body.classList.toggle("motion-none", state.motion === "none");
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) themeColor.content = state.dark ? "#151d19" : "#f7f8f5";
 }
@@ -799,7 +797,7 @@ function settingsScreen() {
     '<div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Grande police</strong><small>Agrandir le texte des leçons pour mieux le lire.</small></div><button id="textSizeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.largeText+'" aria-label="'+(state.largeText ? "Désactiver la grande police" : "Activer la grande police")+'"><span></span></button></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Effets sonores</strong><small>Petit son discret lors des pressions.</small></div><button id="soundSwitch" class="switch" type="button" role="switch" aria-checked="'+state.soundEnabled+'" aria-label="Activer les effets sonores"><span></span></button></div>' +
-    '<div class="settings-row"><div class="settings-label"><strong>Animations</strong><small>Choisir la quantité de mouvements.</small></div><select id="motionLevel" class="settings-select" aria-label="Niveau des animations"><option value="all" '+(state.motion === "all" ? "selected" : "")+'>Toutes</option><option value="reduced" '+(state.motion === "reduced" ? "selected" : "")+'>Réduites</option><option value="none" '+(state.motion === "none" ? "selected" : "")+'>Aucune</option></select></div></section>' +
+    '</section>' +
     '<div class="settings-section-title">Mes données</div><section class="settings-card">' +
     '<div class="settings-row"><div class="settings-label"><strong>Exporter ma progression</strong><small>Télécharger une copie de vos leçons terminées et préférences.</small></div><button id="exportData" class="settings-action" type="button">Exporter</button></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Réinitialiser ma progression</strong><small>Effacer les leçons terminées sur cet appareil.</small></div><button id="resetProgress" class="settings-action settings-action-danger" type="button">Réinitialiser</button></div>' +
@@ -822,7 +820,6 @@ function settingsScreen() {
     event.currentTarget.setAttribute("aria-label", state.largeText ? "Désactiver la grande police" : "Activer la grande police");
   });
   document.getElementById("soundSwitch").addEventListener("click", () => { state.soundEnabled = !state.soundEnabled; saveState(); settingsScreen(); });
-  document.getElementById("motionLevel").addEventListener("change", (event) => { state.motion = event.target.value; saveState(); setTheme(); });
   document.getElementById("openTerms").addEventListener("click", () => { location.hash = "#/cgv"; });
   document.getElementById("openPrivacy").addEventListener("click", () => { location.hash = "#/confidentialite"; });
   document.getElementById("exportData").addEventListener("click", () => {

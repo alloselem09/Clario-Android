@@ -3,6 +3,15 @@ Object.assign(window.CONTENT,{
 <p>Avant de s’inquiéter, il faut comprendre <strong>d’où vient le problème</strong> : du Wi-Fi, du réseau mobile, ou d’un seul service. ⏱ <strong>Durée : 4 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> trouver si le souci vient du Wi-Fi ou des données mobiles.</p></div>
 <h2>👣 Pas à pas</h2>
+<div class="clario-motion motion-diagnostic" role="img" aria-label="Schéma animé pour chercher l’origine d’une panne Internet">
+<div class="motion-heading"><span>LE BON RÉFLEXE</span><strong>On vérifie dans cet ordre</strong></div>
+<div class="diagnostic-path">
+<div class="diagnostic-node"><span class="diagnostic-icon">🌐</span><b>Un site s’ouvre ?</b><small>Testez avec Chrome</small></div>
+<div class="diagnostic-connector"><i></i></div>
+<div class="diagnostic-branches"><div><span class="branch-dot branch-good"></span><b>Un seul site bloque</b><small>Le site a peut-être un problème.</small></div><div><span class="branch-dot branch-check"></span><b>Rien ne s’ouvre</b><small>Vérifiez Wi-Fi et réseau mobile.</small></div></div>
+</div>
+<p class="motion-caption">Le but est de trouver où se situe le problème, pas de modifier tous les réglages.</p>
+</div>
 <h3>🧪 Le test</h3>
 <p>1️⃣ 🧭 Ouvrez <strong>Chrome</strong>.<br>2️⃣ 🌐 Essayez un site connu, comme celui de votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.).</p>
 <h3>⚡ Le coup d’œil rapide</h3>
@@ -22,6 +31,17 @@ Object.assign(window.CONTENT,{
 <p>C’est frustrant, mais fréquent. Voici comment <strong>vérifier le réseau</strong> avant de toucher à quoi que ce soit de plus compliqué. ⏱ <strong>Durée : 4 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> savoir si le problème vient du téléphone, de la box ou du site.</p></div>
 <h2>👣 Pas à pas</h2>
+<div class="clario-motion motion-wifi-check" role="img" aria-label="Schéma animé du trajet entre téléphone, box Wi-Fi et Internet">
+<div class="motion-heading"><span>COMPRENDRE LE WI-FI</span><strong>Connecté ne veut pas toujours dire Internet disponible</strong></div>
+<div class="wifi-chain">
+<div class="wifi-device"><span class="wifi-device-icon">📱</span><b>Votre téléphone</b><small>Relié au Wi-Fi</small><em class="state-pill state-ok">Connecté</em></div>
+<div class="wifi-link"><i></i><span>Wi-Fi</span></div>
+<div class="wifi-device wifi-router"><span class="wifi-device-icon">▰</span><b>Votre box</b><small>Reçoit la connexion</small><em class="state-pill state-alert">À vérifier</em><span class="router-lights"><i></i><i></i><i></i></span></div>
+<div class="wifi-link wifi-link-last"><i></i><span>Internet</span></div>
+<div class="wifi-cloud"><span>☁</span><b>Sites web</b><small>Pages et messages</small></div>
+</div>
+<p class="motion-caption">Si le Wi-Fi est connecté mais que rien ne s’ouvre, la box ou la ligne Internet peut être en cause.</p>
+</div>
 <h3>📶 Vérifier la connexion</h3>
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres › Réseau et Internet › Wi-Fi</strong> (Samsung : <strong>Connexions › Wi-Fi</strong>).<br>2️⃣ ✅ Votre réseau doit afficher <strong>« Connecté »</strong>. Un message du type « pas d’accès à Internet » signale un souci côté box ou abonnement.<br>3️⃣ 🔌 Désactivez le Wi-Fi quelques secondes, puis réactivez-le. Vous pouvez aussi activer puis désactiver le <strong>mode Avion</strong>.</p>
 <h3>🕵️ Trouver le coupable</h3>
@@ -35,6 +55,15 @@ Object.assign(window.CONTENT,{
 <p>Ce n’est pas un défaut de votre téléphone : c’est la différence entre <strong>deux façons de se connecter</strong>. Une fois comprise, tout devient plus clair. ⏱ <strong>Durée : 3 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> comprendre la différence entre Wi-Fi et données mobiles, et vérifier celle qui sert dehors.</p></div>
 <h2>🔍 Deux façons de se connecter</h2>
+<div class="clario-motion motion-home-outside" role="img" aria-label="Illustration animée comparant le Wi-Fi à la maison et les données mobiles dehors">
+<div class="motion-heading"><span>À LA MAISON OU DEHORS ?</span><strong>Votre téléphone choisit le bon réseau</strong></div>
+<div class="connection-scenes">
+<div class="connection-scene scene-home"><span class="scene-label">À LA MAISON</span><div class="scene-house">⌂<span class="scene-waves">)))</span></div><div class="scene-phone">📱<i>Wi-Fi</i></div><b>La box Internet</b><small>Le téléphone se relie au Wi-Fi.</small></div>
+<div class="connection-switch"><span>OU</span><i>↔</i></div>
+<div class="connection-scene scene-outside"><span class="scene-label">DEHORS</span><div class="scene-tower">▥<span class="scene-signal">)))</span></div><div class="scene-phone">📱<i>4G / 5G</i></div><b>Le réseau mobile</b><small>Le téléphone utilise votre forfait.</small></div>
+</div>
+<p class="motion-caption">Les deux permettent d’aller sur Internet, mais les données mobiles dépendent de votre forfait.</p>
+</div>
 <p>🏠 <strong>À la maison :</strong> le téléphone utilise le <strong>Wi-Fi</strong> de votre box Internet.<br>🚶 <strong>Dehors :</strong> il utilise les <strong>données mobiles</strong> de votre forfait.</p>
 <h2>👣 Pas à pas</h2>
 <p>1️⃣ ⚙️ Ouvrez <strong>Paramètres › Réseau et Internet</strong> (Samsung : <strong>Connexions</strong>), puis <strong>Données mobiles</strong>.<br>2️⃣ 🟢 Vérifiez que le bouton principal est <strong>activé</strong>.<br>3️⃣ ✈️ Vérifiez que le <strong>mode Avion</strong> est désactivé.<br>4️⃣ 📶 Regardez les petites <strong>barres de réseau</strong> en haut de l’écran.<br>5️⃣ 🧭 Ouvrez <strong>Chrome</strong> et testez un site. Un message parle d’une limite de données ? Contactez votre fournisseur de téléphone (Orange, SFR, Bouygues, etc.).</p>

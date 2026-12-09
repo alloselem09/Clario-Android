@@ -28,6 +28,27 @@ Object.assign(window.CONTENT,{
 <p>1️⃣ ✋ <strong>Arrêtez-vous.</strong> Ne touchez pas le lien, même si le message semble venir d’une banque ou d’un transporteur.<br>2️⃣ 🚨 <strong>Cherchez les signes d’alerte :</strong> urgence, menace de blocage, demande de paiement, adresse étrange.<br>3️⃣ 🔍 <strong>Vérifiez par vous-même :</strong> ouvrez l’application officielle, ou tapez vous-même l’adresse du site dans Chrome.<br>4️⃣ 📲 N’installez <strong>jamais</strong> une application proposée par un lien reçu par SMS : on ne télécharge que depuis le <strong>Play Store</strong>.<br>5️⃣ 📣 <strong>Signalez</strong> le SMS en le transférant gratuitement au <strong>33700</strong> (en France).<br>6️⃣ 🗑️ <strong>Supprimez-le</strong>, ou bloquez l’expéditeur avec les options de l’application Messages (⋮).</p>
 <h2>🎮 À vous de jouer</h2>
 <p><strong>Vrai ou faux ?</strong> « Si le SMS connaît mon nom, il vient forcément d’une personne sérieuse. »</p>
+<div class="clario-sms-practice" data-sms-practice>
+  <div class="sms-practice-head"><span>MISE EN SITUATION</span><strong>Un SMS inattendu</strong><small>Ce message est entièrement fictif. Ne touchez jamais un vrai lien suspect.</small></div>
+  <div class="sms-phone">
+    <div class="sms-statusbar"><span>9:41</span><span>● ● ▰</span></div>
+    <div class="sms-toolbar"><span>‹</span><strong>Messages</strong><span>⋮</span></div>
+    <div class="sms-conversation">
+      <small>Aujourd’hui · 09:41</small>
+      <div class="sms-bubble"><b>Livraison</b><p>Votre colis est bloqué. Des frais sont nécessaires pour le recevoir aujourd’hui.</p><span class="sms-fake-link">suivi-colis.exemple.invalid</span></div>
+      <small class="sms-warning">Message fictif pour l’exercice</small>
+    </div>
+    <div class="sms-phone-nav"><span></span></div>
+  </div>
+  <p class="sms-question">Que faites-vous ?</p>
+  <div class="sms-choices">
+    <button type="button" data-sms-choice="click">J’ouvre le lien pour vérifier.</button>
+    <button type="button" data-sms-choice="official">Je vérifie depuis l’application officielle du transporteur.</button>
+    <button type="button" data-sms-choice="report">Je ne touche pas au lien, puis je signale le SMS.</button>
+  </div>
+  <p class="sms-feedback" data-sms-feedback aria-live="polite">Choisissez la réaction qui vous semble la plus sûre.</p>
+  <button class="sms-reset" type="button" data-sms-reset>Recommencer</button>
+</div>
 <details><summary>Voir la réponse</summary><p><strong>Faux !</strong> Les escrocs connaissent souvent des noms et des numéros. Cela ne prouve rien.</p></details>
 <p>La prochaine fois qu’un SMS vous presse d’agir, <strong>comptez jusqu’à dix</strong>, puis montrez-le à un proche.</p>
 <h2>🆘 Si ça ne fonctionne pas</h2>

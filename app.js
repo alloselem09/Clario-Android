@@ -679,6 +679,55 @@ function initClarioGesturePractice(root) {
   screen.addEventListener("pointercancel",finish);
   prepare(active);
 }
+
+function initClarioPermissionPractice(root) {
+  if (!root || root.dataset.ready === "true") return;
+  root.dataset.ready = "true";
+  const body = root.querySelector("[data-permission-screen]");
+  const title = root.querySelector("[data-permission-title]");
+  const back = root.querySelector("[data-permission-back]");
+  const feedback = root.querySelector("[data-permission-feedback]");
+  const open = root.querySelector("[data-permission-open]");
+  const states = { Caméra:"Non autorisée", Microphone:"Non autorisé", "Position":"Non autorisée" };
+  let page = "home";
+  let selected = "";
+  const render = () => {
+    back.hidden = page === "home";
+    title.textContent = page === "home" ? "Paramètres" : page === "types" ? "Autorisations" : page === "apps" ? selected : "Autorisations";
+    if (page === "home") {
+      body.innerHTML = '<label class="permission-search">⌕ <input value="Autorisations" readonly aria-label="Recherche des autorisations"></label><button class="permission-result" type="button" data-permission-open>🔐 <span><b>Gestionnaire d’autorisations</b><small>Choisir ce que les applications peuvent utiliser</small></span>›</button>';
+      body.querySelector("[data-permission-open]").addEventListener("click", () => { page = "types"; render(); feedback.textContent = "Choisissez le type d’accès que vous souhaitez examiner."; });
+    } else if (page === "types") {
+      body.innerHTML = '<p class="permission-intro">Choisissez une autorisation :</p>'+["Caméra","Microphone","Position"].map((x,i)=>'<button class="permission-row" type="button" data-permission-type="'+x+'"><span>'+["📷","🎙️","📍"][i]+'</span><b>'+x+'</b><small>'+Object.keys(states).length+' exemples</small>›</button>').join("");
+      body.querySelectorAll("[data-permission-type]").forEach(btn=>btn.addEventListener("click",()=>{selected=btn.dataset.permissionType;page="apps";render();feedback.textContent="Choisissez une application pour voir son autorisation."; }));
+    } else {
+      body.innerHTML = '<p class="permission-intro">Accès à « '+selected+' »</p>'+["Appareil photo","Messages","Cartes"].map((x,i)=>'<div class="permission-app-row"><span>'+["📷","💬","🗺️"][i]+'</span><b>'+x+'</b><button type="button" data-permission-toggle="'+x+'">'+(states[selected]==="Autorisé"||states[selected]==="Autorisée"?"Autoriser":"Non autorisé")+'</button></div>').join("")+'<p class="permission-note">Dans Android, le choix peut être différent pour chaque application.</p>';
+      body.querySelectorAll("[data-permission-toggle]").forEach(btn=>btn.addEventListener("click",()=>{const allowed=btn.textContent!=="Autoriser";states[selected]=allowed?"Non autorisée":"Autorisé";btn.textContent=allowed?"Non autorisé":"Autoriser";feedback.textContent=allowed?"Accès refusé dans la simulation. Vous pourrez le réautoriser plus tard.":"Accès autorisé dans la simulation. L’application pourra utiliser cette fonction."; }));
+    }
+  };
+  back.addEventListener("click",()=>{page=page==="apps"?"types":"home";render();});
+  root.querySelector("[data-permission-reset]").addEventListener("click",()=>{page="home";selected="";Object.keys(states).forEach(k=>states[k]="Non autorisée");render();feedback.textContent="Simulation réinitialisée. Aucun réglage réel n’a été modifié.";});
+  render();
+}
+function initClarioSmsPractice(root) {
+  if (!root || root.dataset.ready === "true") return;
+  root.dataset.ready = "true";
+  const feedback=root.querySelector("[data-sms-feedback]");
+  const choices=[...root.querySelectorAll("[data-sms-choice]")];
+  const reset=()=>{choices.forEach(b=>{b.disabled=false;b.classList.remove("is-correct","is-wrong");});feedback.textContent="Choisissez la réaction qui vous semble la plus sûre.";};
+  choices.forEach(btn=>btn.addEventListener("click",()=>{
+    choices.forEach(b=>b.disabled=true);
+    if(btn.dataset.smsChoice==="click"){
+      btn.classList.add("is-wrong");
+      feedback.textContent="Pas cette fois : un lien inattendu peut conduire à un faux site. Ne l’ouvrez pas. Vérifiez toujours par un canal officiel.";
+    } else {
+      btn.classList.add("is-correct");
+      feedback.textContent=btn.dataset.smsChoice==="official"?"Bonne réaction ! Vous vérifiez en ouvrant vous-même l’application officielle, sans utiliser le lien du SMS.":"Excellent réflexe ! Vous ne touchez pas au lien et vous pouvez signaler le message au 33700, puis le supprimer.";
+    }
+  }));
+  root.querySelector("[data-sms-reset]").addEventListener("click",reset);
+}
+
 function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
   setActiveTab("catalogue");
   const current = Math.max(0, Math.min(stepIndex, steps.length - 1));
@@ -698,6 +747,8 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
     '<section class="lesson-step-card"><p class="eyebrow">'+escapeHTML(step.category || step.title)+'</p><article class="lesson-content">'+step.html+'</article></section>'+
     '<div class="lesson-step-footer">'+previous+next+'</div>'+
     (isLast && allLessons[allLessonsIndex + 1] ? '<a class="lesson-next-course" href="#/'+encodeURIComponent(allLessons[allLessonsIndex + 1].id)+'">Passer à la leçon suivante <span>→</span></a>' : (isLast ? '<a class="lesson-next-course" href="#/progression">Voir ma progression →</a>' : ''));
+  if (String(lesson.id) === "40") initClarioPermissionPractice(appRoot.querySelector("[data-permission-practice]"));
+  if (String(lesson.id) === "22") initClarioSmsPractice(appRoot.querySelector("[data-sms-practice]"));
   if (String(lesson.id) === "0.1") {
     const slot = appRoot.querySelector("[data-practice-slot]");
     const templateSource = new DOMParser().parseFromString((window.CONTENT || {})["0.1"] || "", "text/html").querySelector(".clario-practice-template [data-clario-practice]");

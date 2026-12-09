@@ -1144,3 +1144,19 @@ body.dark .permission-phone-title,body.dark-theme .permission-phone-title,body.d
 body.dark .permission-result,body.dark-theme .permission-result,body.dark .permission-row,body.dark-theme .permission-row,body.dark .permission-search,body.dark-theme .permission-search,body.dark .sms-bubble,body.dark-theme .sms-bubble,body.dark .sms-choices button,body.dark-theme .sms-choices button{background:#304158;color:#e5edf7;border-color:#465a73}
 body.dark .permission-feedback,body.dark-theme .permission-feedback,body.dark .sms-feedback,body.dark-theme .sms-feedback{background:#26364a;color:#dce6f2}
 @media(prefers-reduced-motion:reduce){.permission-result,.permission-row,.sms-choices button{transition:none}}
+
+
+/* Leçon 39.2 — répertoire visuel des symboles Android */
+.android-status-demo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:13px 15px;border-radius:14px;background:#1c2736;color:#fff;font-size:13px;font-weight:800}
+.android-status-demo-icons{display:flex;align-items:center;gap:13px;font-size:14px;letter-spacing:.03em}
+.android-symbol-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 18px}
+.android-symbol-card{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:12px;border:1px solid var(--border-color,#e1e7ef);border-radius:14px;background:var(--card-bg,#fff)}
+.android-symbol{display:grid;place-items:center;flex:0 0 42px;min-height:42px;padding:4px;border-radius:12px;background:#edf3ff;color:#254d9b;font-size:19px;font-weight:850;text-align:center;overflow-wrap:anywhere}
+.android-symbol-card>div{min-width:0}
+.android-symbol-card strong{display:block;margin:1px 0 4px;color:var(--text-primary,#243449);font-size:12px;line-height:1.35}
+.android-symbol-card p{margin:0;color:var(--text-secondary,#64748b);font-size:11px;line-height:1.5}
+@media(max-width:520px){.android-symbol-grid{grid-template-columns:1fr}.android-symbol-card{padding:11px}.android-symbol{flex-basis:40px}}
+body.dark .android-symbol-card,body.dark-theme .android-symbol-card{background:#202d3e;border-color:#3a4b60}
+body.dark .android-symbol-card strong,body.dark-theme .android-symbol-card strong{color:#e5edf7}
+body.dark .android-symbol-card p,body.dark-theme .android-symbol-card p{color:#b4c1d1}
+body.dark .android-symbol,body.dark-theme .android-symbol{background:#304968;color:#e5efff}

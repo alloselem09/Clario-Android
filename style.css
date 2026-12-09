@@ -1094,3 +1094,53 @@ body.motion-reduced .clario-practice .practice-lockscreen.is-visible,
 body.motion-reduced .clario-practice .practice-notifications.is-visible,
 body.motion-reduced .clario-practice .practice-app-drawer.is-visible,
 body.motion-reduced .clario-practice .practice-photo-view.is-visible { animation-duration:.12s!important; }
+
+
+/* Simulateur Clario — autorisations Android (leçon 40) */
+.clario-permission-practice,.clario-sms-practice{margin:18px 0;padding:16px;border:1px solid #dce5f0;border-radius:20px;background:#f4f7fc;color:#24354a}
+.permission-practice-head,.sms-practice-head{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.permission-practice-head>span,.sms-practice-head>span{font-size:9px;font-weight:850;letter-spacing:.12em;color:#5273a7}
+.permission-practice-head strong,.sms-practice-head strong{font-size:16px}
+.permission-practice-head small,.sms-practice-head small{font-size:11px;line-height:1.45;color:#68788c}
+.permission-phone,.sms-phone{max-width:330px;margin:0 auto;border:6px solid #26374c;border-radius:25px;overflow:hidden;background:#f8faff;box-shadow:0 8px 20px #1c2d431c}
+.permission-statusbar,.sms-statusbar{height:22px;display:flex;justify-content:space-between;padding:4px 12px;background:#fff;font-size:9px;font-weight:800}
+.permission-phone-title,.sms-toolbar{height:42px;display:flex;align-items:center;gap:12px;padding:0 13px;background:#fff;border-bottom:1px solid #e6ebf2;font-size:13px}
+.permission-phone-title strong,.sms-toolbar strong{flex:1}
+.permission-phone-title span{cursor:pointer;color:#315fce}
+.permission-phone-body{min-height:180px;padding:12px;display:flex;flex-direction:column;gap:9px}
+.permission-search{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #dbe3ef;border-radius:12px;background:#fff;color:#5a7193}
+.permission-search input{width:100%;border:0;outline:0;background:transparent;color:#30435c;font-size:11px}
+.permission-result,.permission-row{display:flex;align-items:center;gap:9px;width:100%;padding:12px;border:1px solid #e0e7f0;border-radius:12px;background:#fff;text-align:left;color:#30435c}
+.permission-result>span{display:flex;flex:1;flex-direction:column;gap:3px}
+.permission-result b,.permission-row b{font-size:11px}
+.permission-result small,.permission-row small{font-size:9px;color:#7a8798}
+.permission-row small{margin-left:auto}
+.permission-intro{font-size:11px;color:#66768b;margin:2px 0 5px}
+.permission-app-row{display:flex;align-items:center;gap:7px;padding:10px 7px;border-bottom:1px solid #e5eaf1;font-size:10px}
+.permission-app-row b{flex:1}
+.permission-app-row button{border:0;border-radius:9px;padding:7px 8px;background:#e4ecfb;color:#315fce;font-size:9px;font-weight:800}
+.permission-note{font-size:9px;line-height:1.4;color:#7b8797}
+.permission-phone-nav,.sms-phone-nav{height:18px;display:grid;place-items:center;background:#fff}
+.permission-phone-nav span,.sms-phone-nav span{width:70px;height:3px;border-radius:9px;background:#46566b}
+.permission-feedback,.sms-feedback{min-height:42px;margin:12px 0 6px;padding:10px 12px;border-radius:12px;background:#fff;color:#52647a;font-size:11px;line-height:1.5}
+.permission-reset,.sms-reset{display:block;margin:4px auto 0;border:0;background:transparent;color:#315fce;font-size:11px;font-weight:800}
+.sms-conversation{min-height:185px;padding:12px;background:#edf2f8;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sms-conversation>small{font-size:9px;color:#7a8798}
+.sms-bubble{align-self:flex-start;max-width:92%;padding:12px;border-radius:14px 14px 14px 4px;background:#fff;box-shadow:0 2px 5px #1d2c4010;font-size:11px;line-height:1.5}
+.sms-bubble b{font-size:10px;color:#536783}
+.sms-bubble p{margin:5px 0}
+.sms-fake-link{color:#315fce;text-decoration:underline;overflow-wrap:anywhere;font-size:10px}
+.sms-conversation .sms-warning{color:#a46b2d}
+.sms-question{margin:14px 0 8px;font-size:13px;font-weight:850}
+.sms-choices{display:flex;flex-direction:column;gap:8px}
+.sms-choices button{padding:11px 12px;border:1px solid #d9e2ef;border-radius:12px;background:#fff;color:#34465d;text-align:left;font-size:11px;line-height:1.4}
+.sms-choices button:disabled{opacity:.75}
+.sms-choices button.is-correct{border-color:#5b9b7a;background:#eaf6ef;color:#246044}
+.sms-choices button.is-wrong{border-color:#d58b7d;background:#fff0ed;color:#914332}
+.permission-phone-nav,.sms-phone-nav{position:relative}
+body.dark .clario-permission-practice,body.dark-theme .clario-permission-practice,body.dark .clario-sms-practice,body.dark-theme .clario-sms-practice{background:#1d2938;color:#e5edf7;border-color:#394b61}
+body.dark .permission-phone,body.dark-theme .permission-phone,body.dark .sms-phone,body.dark-theme .sms-phone{background:#243247;border-color:#50617a}
+body.dark .permission-phone-title,body.dark-theme .permission-phone-title,body.dark .permission-statusbar,body.dark-theme .permission-statusbar,body.dark .sms-toolbar,body.dark-theme .sms-toolbar,body.dark .sms-statusbar,body.dark-theme .sms-statusbar,body.dark .permission-phone-nav,body.dark-theme .permission-phone-nav,body.dark .sms-phone-nav,body.dark-theme .sms-phone-nav{background:#26364a;color:#e5edf7;border-color:#3a4b61}
+body.dark .permission-result,body.dark-theme .permission-result,body.dark .permission-row,body.dark-theme .permission-row,body.dark .permission-search,body.dark-theme .permission-search,body.dark .sms-bubble,body.dark-theme .sms-bubble,body.dark .sms-choices button,body.dark-theme .sms-choices button{background:#304158;color:#e5edf7;border-color:#465a73}
+body.dark .permission-feedback,body.dark-theme .permission-feedback,body.dark .sms-feedback,body.dark-theme .sms-feedback{background:#26364a;color:#dce6f2}
+@media(prefers-reduced-motion:reduce){.permission-result,.permission-row,.sms-choices button{transition:none}}

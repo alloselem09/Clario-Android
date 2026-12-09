@@ -20,6 +20,7 @@ function loadState() {
       dark: Boolean(saved.dark),
       largeText: Boolean(saved.largeText),
       soundEnabled: saved.soundEnabled !== false,
+      hapticsEnabled: saved.hapticsEnabled !== false,
       motion: "all",
       onboardingCompleted: Boolean(saved.onboardingCompleted),
       planChoice: ["free","max"].includes(saved.planChoice) ? saved.planChoice : "",
@@ -32,7 +33,7 @@ function loadState() {
       betaUnlocked: Boolean(saved.betaUnlocked)
     };
   } catch {
-    return { done: {}, lastLesson: null, dark: false, largeText: false, soundEnabled: true, motion: "all", onboardingCompleted: false, planChoice: "", phoneBrand: "", phoneOther: "", firstName: "", ageRange: "", experience: "", motivations: [], betaUnlocked: false };
+    return { done: {}, lastLesson: null, dark: false, largeText: false, soundEnabled: true, hapticsEnabled: true, motion: "all", onboardingCompleted: false, planChoice: "", phoneBrand: "", phoneOther: "", firstName: "", ageRange: "", experience: "", motivations: [], betaUnlocked: false };
   }
 }
 let state = loadState();
@@ -109,6 +110,20 @@ function playButtonSound() {
     oscillator.stop(now + 0.05);
   } catch {}
 }
+
+function haptic(type = "light") {
+  if (!state.hapticsEnabled || !("vibrate" in navigator)) return false;
+  const patterns = {
+    light: 10,
+    success: [14, 45, 14],
+    error: [22, 45, 22],
+    lesson: [18, 55, 24],
+    module: [20, 55, 28, 70, 38],
+    unlock: [12, 35, 18]
+  };
+  try { return navigator.vibrate(patterns[type] || patterns.light); }
+  catch { return false; }
+}
 function bindGlobalButtonFeedback() {
   const selector = 'button:not([disabled]), a[href], [role="button"], select';
   document.addEventListener("pointerdown", (event) => {
@@ -135,6 +150,10 @@ function moduleProgress(module) {
   const lessons = (module.l || []).filter((lesson) => isLessonUnlocked(String(lesson[0])));
   const count = lessons.filter((lesson) => state.done[String(lesson[0])]).length;
   return { count, total: lessons.length, percent: lessons.length ? Math.round(count / lessons.length * 100) : 0 };
+}
+function isModuleComplete(module) {
+  const progress = moduleProgress(module);
+  return progress.total > 0 && progress.count === progress.total;
 }
 function moduleTitle(name) {
   return String(name || "").replace(/^\S+\s*/, "");
@@ -784,14 +803,24 @@ function lessonStepScreen(lesson, steps, stepIndex, isDone, allLessonsIndex) {
   if (completeButton) completeButton.addEventListener("click", () => {
     const completedNow = !state.done[lesson.id];
     if (completedNow) {
+      const module = modules.find((item) => item.n === lesson.module);
+      const wasModuleComplete = module ? isModuleComplete(module) : false;
       state.done[lesson.id] = true;
       saveState();
       toast("Leçon terminée et progression enregistrée");
+      if (module && !wasModuleComplete && isModuleComplete(module)) haptic("module");
+      else haptic("lesson");
     } else {
       toast("Cette leçon est déjà terminée");
     }
     lessonStepScreen(lesson, steps, current, true, allLessonsIndex);
-    if (completedNow) showLessonCelebration();
+    if (completedNow) {
+      const module = modules.find((item) => item.n === lesson.module);
+      const wasModuleComplete = module ? isModuleComplete(module) : false;
+      if (module && !wasModuleComplete && isModuleComplete(module)) haptic("module");
+      else haptic("lesson");
+      showLessonCelebration();
+    }
   });
 }
 
@@ -806,10 +835,12 @@ function unlockScreen(lessonId = "") {
     if (entered !== BETA_UNLOCK_CODE) {
       document.getElementById("betaCodeError").hidden = false;
       document.getElementById("betaCode").setAttribute("aria-invalid", "true");
+      haptic("error");
       return;
     }
     state.betaUnlocked = true;
     saveState();
+    haptic("unlock");
     toast("Toutes les leçons sont débloquées !");
     location.hash = lesson ? "#/"+encodeURIComponent(lesson.id) : "#/catalogue";
   });
@@ -861,6 +892,7 @@ function settingsScreen() {
     '<div class="settings-row"><div class="settings-label"><strong>Thème sombre</strong><small>Une interface plus douce dans la pénombre.</small></div><button id="themeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.dark+'" aria-label="Activer le thème sombre"><span></span></button></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Grande police</strong><small>Agrandir le texte des leçons pour mieux le lire.</small></div><button id="textSizeSwitch" class="switch" type="button" role="switch" aria-checked="'+state.largeText+'" aria-label="'+(state.largeText ? "Désactiver la grande police" : "Activer la grande police")+'"><span></span></button></div>' +
     '<div class="settings-row"><div class="settings-label"><strong>Effets sonores</strong><small>Petit son discret lors des pressions.</small></div><button id="soundSwitch" class="switch" type="button" role="switch" aria-checked="'+state.soundEnabled+'" aria-label="Activer les effets sonores"><span></span></button></div>' +
+    '<div class="settings-row"><div class="settings-label"><strong>Vibrations haptiques</strong><small>Un léger retour du téléphone aux moments importants (si compatible).</small></div><button id="hapticsSwitch" class="switch" type="button" role="switch" aria-checked="'+state.hapticsEnabled+'" aria-label="Activer les vibrations haptiques"><span></span></button></div>' +
     '</section>' +
     '<div class="settings-section-title">Mes données</div><section class="settings-card">' +
     '<div class="settings-row"><div class="settings-label"><strong>Exporter ma progression</strong><small>Télécharger une copie de vos leçons terminées et préférences.</small></div><button id="exportData" class="settings-action" type="button">Exporter</button></div>' +
@@ -885,6 +917,7 @@ function settingsScreen() {
     event.currentTarget.setAttribute("aria-label", state.largeText ? "Désactiver la grande police" : "Activer la grande police");
   });
   document.getElementById("soundSwitch").addEventListener("click", () => { state.soundEnabled = !state.soundEnabled; saveState(); settingsScreen(); });
+  document.getElementById("hapticsSwitch").addEventListener("click", () => { state.hapticsEnabled = !state.hapticsEnabled; saveState(); settingsScreen(); if (state.hapticsEnabled) haptic("light"); });
   document.getElementById("openTerms").addEventListener("click", () => { location.hash = "#/cgv"; });
   document.getElementById("openPrivacy").addEventListener("click", () => { location.hash = "#/confidentialite"; });
   document.getElementById("exportData").addEventListener("click", () => {

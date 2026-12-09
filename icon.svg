@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#74184f"/><stop offset="1" stop-color="#3d0b2d"/></linearGradient></defs>
-<rect width="128" height="128" rx="24" fill="url(#bg)"/>
-<path d="M43 27h34c6 0 11 5 11 11v53c0 6-5 11-11 11H43c-6 0-11-5-11-11V38c0-6 5-11 11-11Z" fill="none" stroke="#fff" stroke-width="5.8" stroke-linejoin="round"/>
-<path d="M97 61c2.8 8.8 7.1 13.1 16 16-8.9 2.9-13.2 7.2-16 16-2.8-8.8-7.1-13.1-16-16 8.9-2.9 13.2-7.2 16-16Z" fill="#fff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="clarioBlueBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5687ed"/><stop offset="1" stop-color="#315fc2"/></linearGradient></defs><rect width="100" height="100" fill="url(#clarioBlueBg)"/><path d="M52 25.5V74.5" stroke="#9bbdff" stroke-width="5.2" opacity=".58"/><path d="M69.5 29C63.2 19.5 54.3 14.5 42.8 14.5 22.7 14.5 10.8 30.1 10.8 50S23 85.5 43 85.5C54.5 85.5 63.3 80.4 69.5 71" fill="none" stroke="#fff" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76.5" cy="49.5" r="7.2" fill="#bed6ff"/></svg>

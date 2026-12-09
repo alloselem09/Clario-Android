@@ -688,7 +688,9 @@ function initClarioPermissionPractice(root) {
   const back = root.querySelector("[data-permission-back]");
   const feedback = root.querySelector("[data-permission-feedback]");
   const open = root.querySelector("[data-permission-open]");
-  const states = { Caméra:"Non autorisée", Microphone:"Non autorisé", "Position":"Non autorisée" };
+  const apps = ["Appareil photo","Messages","Cartes"];
+  const permissions = ["Caméra","Microphone","Position"];
+  const states = Object.fromEntries(permissions.map(permission=>[permission,Object.fromEntries(apps.map(name=>[name,false]))]));
   let page = "home";
   let selected = "";
   const render = () => {
@@ -701,8 +703,8 @@ function initClarioPermissionPractice(root) {
       body.innerHTML = '<p class="permission-intro">Choisissez une autorisation :</p>'+["Caméra","Microphone","Position"].map((x,i)=>'<button class="permission-row" type="button" data-permission-type="'+x+'"><span>'+["📷","🎙️","📍"][i]+'</span><b>'+x+'</b><small>'+Object.keys(states).length+' exemples</small>›</button>').join("");
       body.querySelectorAll("[data-permission-type]").forEach(btn=>btn.addEventListener("click",()=>{selected=btn.dataset.permissionType;page="apps";render();feedback.textContent="Choisissez une application pour voir son autorisation."; }));
     } else {
-      body.innerHTML = '<p class="permission-intro">Accès à « '+selected+' »</p>'+["Appareil photo","Messages","Cartes"].map((x,i)=>'<div class="permission-app-row"><span>'+["📷","💬","🗺️"][i]+'</span><b>'+x+'</b><button type="button" data-permission-toggle="'+x+'">'+(states[selected]==="Autorisé"||states[selected]==="Autorisée"?"Autoriser":"Non autorisé")+'</button></div>').join("")+'<p class="permission-note">Dans Android, le choix peut être différent pour chaque application.</p>';
-      body.querySelectorAll("[data-permission-toggle]").forEach(btn=>btn.addEventListener("click",()=>{const allowed=btn.textContent!=="Autoriser";states[selected]=allowed?"Non autorisée":"Autorisé";btn.textContent=allowed?"Non autorisé":"Autoriser";feedback.textContent=allowed?"Accès refusé dans la simulation. Vous pourrez le réautoriser plus tard.":"Accès autorisé dans la simulation. L’application pourra utiliser cette fonction."; }));
+      body.innerHTML = '<p class="permission-intro">Accès à « '+selected+' »</p>'+apps.map((x,i)=>'<div class="permission-app-row"><span>'+["📷","💬","🗺️"][i]+'</span><b>'+x+'</b><button type="button" data-permission-toggle="'+x+'">'+(states[selected][x]?"Refuser":"Autoriser")+'</button></div>').join("")+'<p class="permission-note">Chaque application possède son propre réglage d’autorisation.</p>';
+      body.querySelectorAll("[data-permission-toggle]").forEach(btn=>btn.addEventListener("click",()=>{const appName=btn.dataset.permissionToggle;const allowed=!states[selected][appName];states[selected][appName]=allowed;btn.textContent=allowed?"Refuser":"Autoriser";feedback.textContent=allowed?"Accès autorisé dans la simulation. L’application pourra utiliser cette fonction.":"Accès refusé dans la simulation. Vous pourrez le réautoriser plus tard."; }));
     }
   };
   back.addEventListener("click",()=>{page=page==="apps"?"types":"home";render();});

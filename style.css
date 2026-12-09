@@ -992,3 +992,18 @@ body.dark .practice-feedback,body.dark-theme .practice-feedback{background:#2636
 @media(prefers-reduced-motion:reduce){.clario-practice .practice-home-page-two,.clario-practice .practice-screen.is-second-page .practice-wallpaper,.clario-practice .practice-photo-sky{transition:none}}
 
 .clario-practice .practice-context-menu button[data-menu-close]{align-self:flex-start;border:0;border-radius:8px;padding:6px 10px;background:#e8effb;color:#294d8c;font-size:11px;font-weight:750}
+
+
+/* Clario 0.1 — retour à l'accueil : repère animé et transition lisible */
+.clario-practice .practice-home-guide{display:none;position:absolute;z-index:7;left:0;right:0;bottom:5px;height:150px;pointer-events:none}
+.clario-practice .practice-screen.is-home-guide .practice-home-guide{display:block}
+.clario-practice .practice-home-guide-line{position:absolute;left:50%;bottom:18px;width:3px;height:88px;border-radius:4px;background:linear-gradient(to top,rgba(49,95,206,0),rgba(49,95,206,.78));transform:translateX(-50%);animation:home-guide-line 1.65s ease-in-out infinite}
+.clario-practice .practice-home-guide-finger{position:absolute;left:50%;bottom:12px;width:25px;height:25px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#315fce;color:#fff;font-size:10px;box-shadow:0 2px 12px #203b6a66;transform:translateX(-50%);animation:home-guide-finger 1.65s cubic-bezier(.4,0,.2,1) infinite}
+.clario-practice .practice-home-guide-label{position:absolute;left:50%;bottom:116px;padding:5px 9px;border-radius:20px;background:#315fce;color:#fff;font-size:10px;font-weight:800;white-space:nowrap;transform:translateX(-50%);animation:home-guide-label 1.65s ease-in-out infinite}
+@keyframes home-guide-finger{0%,12%{bottom:12px;opacity:0}25%{opacity:1}72%{bottom:105px;opacity:1}88%,100%{bottom:105px;opacity:0}}
+@keyframes home-guide-line{0%,15%{opacity:0;transform:translate(-50%,18px) scaleY(.35);transform-origin:bottom}35%,72%{opacity:1;transform:translate(-50%,0) scaleY(1)}100%{opacity:0}}
+@keyframes home-guide-label{0%,35%,100%{opacity:0}48%,72%{opacity:1}}
+.clario-practice .practice-app-view.is-closing-home{display:flex;opacity:0;transform:translateY(-42px) scale(.88);transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .42s ease;pointer-events:none}
+.clario-practice .practice-app-view{transform:translateY(0) scale(1);opacity:1;transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .42s ease}
+body.dark .clario-practice .practice-home-guide-label{background:#527bd0}
+@media(prefers-reduced-motion:reduce){.clario-practice .practice-home-guide *{animation:none!important}.clario-practice .practice-home-guide-finger{bottom:55px;opacity:1}.clario-practice .practice-home-guide-line{opacity:1}.clario-practice .practice-app-view.is-closing-home{transition:none}}

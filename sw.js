@@ -1,4 +1,4 @@
-const CACHE_NAME = "clario-shell-v47";
+const CACHE_NAME = "clario-shell-v48";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -18,7 +18,7 @@ const APP_SHELL = [
   "./lessons-m11.js",
   "./lessons-m12.js",
   "./manifest.json",
-  "./icon.svg?v=2"
+  "./icon.svg?v=3"
 ];
 
 self.addEventListener("install", (event) => {

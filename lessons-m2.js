@@ -48,6 +48,15 @@ Object.assign(window.CONTENT,{
 <p>On a tous connu ce moment. Le plus souvent, c’est juste un petit geste involontaire, et <strong>ça se corrige en quelques secondes</strong>. ⏱ <strong>Durée : 3 minutes</strong></p>
 <div class="box"><p><strong>🎯 Votre objectif :</strong> remettre l’écran comme avant.</p></div>
 <h2>👣 Pas à pas : trouvez votre cas</h2>
+<div class="clario-motion motion-screen-changes" role="img" aria-label="Illustration animée : icônes qui bougent, zoom et rotation de l’écran">
+<div class="motion-heading"><span>EN UN COUP D’ŒIL</span><strong>Trois changements, trois solutions</strong></div>
+<div class="screen-change-grid">
+<div class="screen-change-card"><div class="mini-home"><span class="mini-app">✉</span><span class="mini-app">▣</span><span class="mini-app">▧</span><span class="mini-app">⚙</span></div><b>Les icônes bougent</b><small>Un appui long a ouvert le mode édition.</small></div>
+<div class="screen-change-card"><div class="mini-zoom"><span>Aa</span><i>+</i></div><b>Tout est agrandi</b><small>Le zoom d’accessibilité est activé.</small></div>
+<div class="screen-change-card"><div class="mini-rotate"><span>▦</span><i>↻</i></div><b>L’écran a tourné</b><small>La rotation automatique est active.</small></div>
+</div>
+<p class="motion-caption">Regardez ce qui a changé avant de toucher aux réglages.</p>
+</div>
 <h3>🫨 Les icônes bougent ou un menu est apparu sur l’écran d’accueil</h3>
 <p>1️⃣ 👆 Vous avez gardé le doigt trop longtemps sur l’écran d’accueil.<br>2️⃣ ✅ Touchez une <strong>zone vide</strong>, ou faites le geste <strong>Retour</strong>, ou touchez <strong>« Terminé »</strong> / <strong>« Enregistrer »</strong> si le bouton existe.</p>
 <h3>🔎 Tout est agrandi, énorme</h3>

@@ -277,7 +277,8 @@ function progressionScreen() {
     '<section class="progress-hero"><p class="eyebrow">Votre parcours Clario</p><strong>'+percent+' %</strong><p>'+count+' leçon'+(count > 1 ? "s" : "")+' terminée'+(count > 1 ? "s" : "")+' sur '+accessibleCount+' accessibles</p><div class="progress-track"><div class="progress-fill" style="width:'+percent+'%"></div></div></section>'+
     '<div class="overview-grid"><div class="overview-card"><strong>'+count+'</strong><small>Leçons terminées</small></div><div class="overview-card"><strong>'+Math.max(0,accessibleCount-count)+'</strong><small>Leçons accessibles restantes</small></div></div>'+
     '<div class="section-head"><h2>Votre avancement par thème</h2></div>'+rows;
-}function buildLessonSteps(content) {
+}
+function buildLessonSteps(content) {
   const parsed = new DOMParser().parseFromString(content, "text/html");
   const steps = [];
   const introNodes = [];
@@ -556,7 +557,8 @@ function initClarioGesturePractice(root) {
       return;
     }
     const nav = button.dataset.nav;
-    const sequence = ["back","home","recent"];    let used = root.querySelectorAll("[data-nav].is-used").length;
+    const sequence = ["back","home","recent"];
+    let used = root.querySelectorAll("[data-nav].is-used").length;
     if (used === 3) {
       root.querySelectorAll("[data-nav]").forEach(item => item.classList.remove("is-used"));
       if (recent) recent.classList.remove("is-visible");
@@ -835,7 +837,8 @@ function unlockScreen(lessonId = "") {
       document.getElementById("betaCode").setAttribute("aria-invalid", "true");
       haptic("error");
       return;
-    }    state.betaUnlocked = true;
+    }
+    state.betaUnlocked = true;
     saveState();
     haptic("unlock");
     toast("Toutes les leçons sont débloquées !");
